@@ -141,7 +141,7 @@ try{const q=new URLSearchParams(location.search);const f=(q.get('form')||'').toU
 if(!CODES.includes(st.p))st.p='en';if(st.t!=='none'&&(!CODES.includes(st.t)||st.t===st.p))st.t='none';
 let dates=[];const cache={};
 const localISO=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-async function get(url){if(!cache[url]){cache[url]=fetch(url+'?v=c09d89daa9').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});cache[url].catch(()=>delete cache[url])}return cache[url]}
+async function get(url){if(!cache[url]){cache[url]=fetch(url+'?v=00da1e9ad6').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});cache[url].catch(()=>delete cache[url])}return cache[url]}
 const day=(lang,d)=>get(`data/${lang}/${d}.json`);
 function save(){try{localStorage.setItem('c2c-lectio',JSON.stringify({p:st.p,t:st.t,form:st.form}))}catch(e){}}
 function fillSelects(){const u=UI[st.p];
