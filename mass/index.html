@@ -121,7 +121,7 @@ try{const q=new URLSearchParams(location.search);const f=(q.get('form')||'').toU
 if(!CODES.includes(st.p))st.p='en';if(st.t!=='none'&&!CODES.includes(st.t))st.t='la';
 let dates=[];const cache={};
 const localISO=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-async function get(url){if(!cache[url]){cache[url]=fetch(url+'?v=b5ff79664d').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});cache[url].catch(()=>delete cache[url])}return cache[url]}
+async function get(url){if(!cache[url]){cache[url]=fetch(url+'?v=0bf84cc673').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});cache[url].catch(()=>delete cache[url])}return cache[url]}
 async function day(lang,d){const core=await get(`data/${lang}/core.json`);const mon=await get(`data/${lang}/${d.slice(0,7)}.json`);const rec=mon.days[d];if(!rec)throw new Error('no day');
   const ym=new Set();for(const f of Object.values(rec))for(const h of f.b)if(h.length>9)ym.add('20'+h.slice(0,2)+'-'+h.slice(2,4));
   const files=await Promise.all([...ym].map(m=>get(`data/${lang}/${m}.json`)));const pool=Object.assign({},core,...files.map(x=>x.blocks));
@@ -173,7 +173,7 @@ async function render(){fillSelects();save();
   $('title').textContent=P.meta.title;$('ttitle').textContent=T?T.meta.title:'';$('sub').textContent=P.meta.sub||'';$('dot').style.background=P.meta.color||'#5B2C6F';
   const labels=Object.fromEntries(SECTIONS[st.form].map(([id,l])=>[id,l[st.p]]));
   const seen=new Set();let chips='',html='';
-  P.blocks.forEach((b,bi)=>{const pm=new Map(b.rows),tm=T?new Map(T.blocks[bi].rows):new Map();
+  P.blocks.forEach((b,bi)=>{const pm=new Map(b.rows),tm=T&&T.blocks[bi]?new Map(T.blocks[bi].rows):new Map();
     let a='';if(!seen.has(b.sec)){seen.add(b.sec);a=` id="s-${b.sec}"`;chips+=`<a href="#s-${b.sec}">${esc(labels[b.sec]||b.sec)}</a>`}
     let inner='';for(let i=0;i<b.n;i++){const x=pm.get(i),y=tm.get(i);if(x)inner+=item(x,st.p,false);if(!y||(x&&x.k==='sep'))continue;if(x&&x.k==='txt'&&y.k==='txt'&&segs(x)===segs(y))continue;if(x||['txt','fallback','own'].includes(y.k))inner+=item(y,st.t,true)}
     if(inner)html+=`<section class="blk"${a}>${inner}</section>`});
