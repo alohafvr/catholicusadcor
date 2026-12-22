@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lectio Divina — Catholic to the Core</title>
+<meta name="description" content="Lectio Divina for every day of 2026–2028: the Gospel of the day in the Ordinary Form, the Extraordinary Form and the Byzantine Rite, with the Fathers of the Church from the Catena Aurea of St Thomas Aquinas, in eight languages.">
+<link rel="icon" type="image/png" href="/img/c2c-mono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FBF5EC,#1E1310);--card:light-dark(#F3E4CF,#2A1B16);--ink:light-dark(#2A1810,#F3E4CF);--mute:light-dark(#5E4632,#CDB79C);--red:light-dark(#8F2937,#F08A8F);--bordo:light-dark(#670009,#EAB674);--gold:#EAB674;--line:light-dark(#E2CDB0,#4A3328)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 'EB Garamond',Georgia,serif;overflow-x:clip}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em}
+a{color:var(--red)}
+button,select{font:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:#670009;color:#fff}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
+.top img{height:38px;width:auto}
+.top b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:19px;letter-spacing:.02em;color:var(--gold)}
+.hero{background:#670009;color:#F3E4CF;padding:6px 0 22px}
+.datebar{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.datebar button{min-width:44px;height:44px;border-radius:8px;border:1px solid #EAB67488;background:transparent;color:#EAB674;cursor:pointer;font-size:17px}
+.datebar .d{flex:1;text-align:center;font-size:17px}
+.hero h1{margin:4px 0 0;font-size:clamp(30px,7vw,44px);line-height:1.05;color:var(--gold);text-transform:uppercase}
+.hero .tt{margin:6px 0 0;font-style:italic;font-size:17px;opacity:.9}
+.hero .sub{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:16px}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid #EAB674;flex:none}
+</style>
+<body>
+<style>
+.top{background:#670009;color:#fff}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
+.top img{height:38px;width:auto}
+.top b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:19px;letter-spacing:.02em;color:var(--gold)}
+.hero{background:#670009;color:#F3E4CF;padding:6px 0 22px}
+.datebar{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.datebar button{min-width:44px;height:44px;border-radius:8px;border:1px solid #EAB67488;background:transparent;color:#EAB674;cursor:pointer;font-size:17px}
+.datebar .d{flex:1;text-align:center;font-size:17px}
+.hero h1{margin:4px 0 0;font-size:clamp(30px,7vw,44px);line-height:1.05;color:var(--gold);text-transform:uppercase}
+.hero .tt{margin:6px 0 0;font-style:italic;font-size:17px;opacity:.9}
+.hero .sub{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:16px}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid #EAB674;flex:none}
+</style>
+<header class="top"><div class="wrap"><a href="/" style="display:flex;align-items:center;gap:12px;text-decoration:none"><img src="c2c.png" alt="C2C"><b>CATHOLIC TO THE CORE</b></a><a href="/about/" id="about" style="margin-left:auto;color:#F3E4CF;font-size:16px;text-decoration:none">About</a></div></header>
+<section class="hero"><div class="wrap">
+  <div class="datebar"><button id="prev" aria-label="Previous day">‹</button><span class="d" id="dlabel"></span><button id="next" aria-label="Next day">›</button><button id="today" style="min-width:auto;padding:0 12px;font-size:15px"></button></div>
+  <h1 id="title"></h1><p class="tt" id="ttitle"></p>
+  <div class="sub"><span class="dot" id="dot"></span><span id="sub"></span></div>
+</div></section>
+
+<style>
+.ctl{background:var(--card);border-bottom:1px solid var(--line)}
+.ctl .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px 8px;padding-block:14px;align-items:end}
+.seg{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1fr;border:1.5px solid var(--red);border-radius:10px;overflow:hidden}
+.seg button{min-height:48px;border:0;background:transparent;color:var(--red);font-weight:600;line-height:1.15;padding:6px 8px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--red);color:var(--bg)}
+.seg small{display:block;font-weight:400;font-size:13px}
+@media(max-width:480px){.seg button{font-size:15px;padding:6px 4px}.seg small{font-size:12px}}
+label.sel{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute)}
+select{height:46px;border:1px solid var(--line);border-radius:8px;padding:0 8px;font-size:17px;background:var(--bg);color:var(--ink)}
+#swap:disabled{opacity:.4;cursor:default}
+#swap{height:46px;width:46px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--red);cursor:pointer;font-size:20px}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;max-width:760px;margin:0 auto;scrollbar-width:none}
+.chips a{flex:none;padding:8px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-size:15px;white-space:nowrap}
+@media(min-width:900px){.chips{position:sticky;top:0;background:var(--bg);z-index:2}}
+</style>
+<section class="ctl"><div class="wrap">
+  <div class="seg" role="group" aria-label="Form"><button id="fOF" aria-pressed="true"></button><button id="fEF" aria-pressed="false"></button><button id="fBYZ" aria-pressed="false"></button></div>
+  <label class="sel"><span id="lMain"></span><select id="main"></select></label>
+  <button id="swap" aria-label="Swap languages">⇅</button>
+  <label class="sel"><span id="lTr"></span><select id="tr"></select></label>
+</div></section>
+<nav class="chips" id="chips" aria-label="Steps"></nav>
+
+<style>
+main{padding-bottom:40px}
+.blk{padding:14px 0;border-bottom:1px solid var(--line)}
+.blk h2{margin:8px 0 6px;font-size:23px;color:var(--bordo);text-transform:uppercase}
+html[lang=el] h1,html[lang=el] .blk h2{font-family:'EB Garamond',Georgia,serif;font-weight:600;text-transform:none;letter-spacing:0}
+.blk h3{margin:6px 0;font-size:19px;font-variant:small-caps;color:var(--bordo)}
+.ln{margin:10px 0 0}
+.tr{margin:2px 0 0;font-size:15.5px;font-style:italic;color:var(--mute)}
+.tr.h{font-size:15px}
+.rub{color:var(--red);font-style:italic;font-size:16px}
+.rub.tr{font-size:14.5px;opacity:.85}
+.who{color:var(--red);font-weight:600;margin-right:6px;font-style:normal}
+.v{color:var(--red);font-size:12px;vertical-align:super;margin-right:4px;font-style:normal}
+.ref{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-top:8px}
+.conse{text-align:center;font-weight:600;letter-spacing:.03em;color:var(--bordo);font-size:20px}
+.lat{font-size:11px;font-style:normal;letter-spacing:.04em;padding:0 5px;border:1px solid var(--line);border-radius:6px;color:var(--mute);vertical-align:2px}
+.note.tr{display:block;width:max-content;max-width:100%;font-size:12.5px;margin-top:2px}
+.note{display:inline-block;margin-top:8px;font-size:13.5px;padding:3px 10px;border-radius:999px;background:var(--card);color:var(--mute)}
+.src{font-size:14px;font-style:italic;color:var(--mute);margin-top:8px}
+.box{margin-top:10px;border:1px dashed var(--red);border-radius:10px;padding:10px 14px}
+.box b{display:block;color:var(--bordo)}
+.box span{font-size:15px;color:var(--mute)}
+.load{padding:40px 0;color:var(--mute)}
+footer{background:#2A1810;color:#F3E4CF;font-size:15px;padding:28px 0}
+footer a{color:#EAB674}
+</style>
+<style>
+.step{padding:16px 0;border-bottom:1px solid var(--line)}
+.step h2{margin:4px 0 0;font-size:25px;color:var(--bordo);text-transform:uppercase}
+.step .sn{font-size:17px;color:var(--mute);font-style:italic;margin:0 0 4px}
+.step .how{background:var(--card);border-radius:10px;padding:10px 14px;margin:10px 0 6px;font-size:16.5px}
+.step .how.tr{font-size:15px;background:transparent;padding:0 14px;margin-top:-2px}
+.fa{margin:14px 0 0;padding-left:14px;border-left:3px solid var(--gold)}
+.fa .au{font-weight:600;color:var(--bordo)}
+.fa .wk{font-style:italic;color:var(--mute);font-size:15px;margin-left:6px}
+.fa p{margin:4px 0 0}
+.cat{font-size:14px;color:var(--mute);margin-top:6px}
+.cat.tr{font-style:italic}
+.msl{display:inline-block;margin-top:12px;font-size:15px}
+</style>
+<main class="wrap" id="out"><p class="load">…</p></main>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script>
+{
+const LANGS=[['la','Latina'],['it','Italiano'],['pt','Português'],['en','English'],['fr','Français'],['de','Deutsch'],['pl','Polski'],['es','Español']];
+const UI={"la": {"of": "Forma ordinaria", "ofs": "Missale Pauli VI", "ef": "Forma extraordinaria", "efs": "Missale 1962", "byz": "Ritus Byzantinus", "byzs": "Divina Liturgia (Ecclesia Ucraina)", "main": "Lingua", "tr": "Translatio", "none": "— nulla —", "today": "Hodie", "loading": "Exspecta…", "missing": "Hic dies nondum paratus est.", "nogos": "Hodie in hac forma nullum Evangelium proprium legitur.", "latin": "Textus Latinus", "lat": "Lat.", "title": "Lectio divina", "about": "De hac pagina", "prev": "Dies prior", "next": "Dies sequens", "swap": "Linguas permutare", "formg": "Forma", "parts": "Gradus", "s1": "Lectio", "s1n": "Lege", "s1t": "Lege Evangelium lente, voce si potes, et iterum. Nota verbum quod te retinet.", "s2": "Meditatio", "s2n": "Meditare cum Patribus", "s2t": "Quid Patres in hoc textu viderint considera, et quid Deus hodie tibi per eum dicat.", "cat": "Ex Catena Aurea sancti Thomae de Aquino", "s3": "Oratio", "s3n": "Ora", "s3t": "Responde Deo verbis tuis: lauda, gratias age, dole, pete. Loquere ei de eo quod legisti.", "s4": "Contemplatio", "s4n": "Contemplare", "s4t": "Quiesce in silentio coram Deo, ultra verba, ut verbum eius in te habitet. Deinde unum verbum vel propositum in diem tuum tecum fer.", "pending": "", "mass": "Missa huius diei", "foot": "Evangelium: idem textus ac in pagina Missae. Commentarius: Catena Aurea sancti Thomae de Aquino, textus Latinus (editio Marietti, ex Corpus Thomisticum); translationes a Catholic to the Core directe e Latino factae sunt."}, "it": {"of": "Forma ordinaria", "ofs": "Messale di Paolo VI", "ef": "Forma straordinaria", "efs": "Messale del 1962", "byz": "Rito bizantino", "byzs": "Divina Liturgia (UGCC)", "main": "Lingua", "tr": "Traduzione", "none": "— nessuna —", "today": "Oggi", "loading": "Caricamento…", "missing": "Questo giorno non è ancora pronto.", "nogos": "Oggi in questa forma non si legge un Vangelo proprio.", "latin": "Testo latino", "lat": "lat.", "title": "Lectio divina", "about": "Informazioni", "prev": "Giorno precedente", "next": "Giorno seguente", "swap": "Scambia le lingue", "formg": "Forma", "parts": "Passi", "s1": "Lectio", "s1n": "Leggere", "s1t": "Leggi il Vangelo lentamente, a voce alta se puoi, e più di una volta. Fermati sulla parola che ti trattiene.", "s2": "Meditatio", "s2n": "Meditare con i Padri", "s2t": "Considera ciò che i Padri hanno visto in questo testo e ciò che Dio oggi ti dice attraverso di esso.", "cat": "Dalla Catena Aurea di san Tommaso d’Aquino", "s3": "Oratio", "s3n": "Pregare", "s3t": "Rispondi a Dio con parole tue: loda, ringrazia, chiedi perdono, domanda. Parlagli di ciò che hai letto.", "s4": "Contemplatio", "s4n": "Contemplare", "s4t": "Riposa in silenzio davanti a Dio, oltre le parole, perché la sua parola abiti in te. Poi porta con te nella giornata una parola o un proposito.", "pending": "Questo commento è mostrato in latino finché la traduzione non è pronta.", "mass": "La Messa del giorno", "foot": "Vangelo: lo stesso testo della pagina della Messa. Commento: Catena Aurea di san Tommaso d’Aquino, testo latino (edizione Marietti, da Corpus Thomisticum); le traduzioni sono di Catholic to the Core, fatte direttamente dal latino."}, "pt": {"of": "Forma ordinária", "ofs": "Missal de Paulo VI", "ef": "Forma extraordinária", "efs": "Missal de 1962", "byz": "Rito bizantino", "byzs": "Divina Liturgia (UGCC)", "main": "Língua", "tr": "Tradução", "none": "— nenhuma —", "today": "Hoje", "loading": "Carregando…", "missing": "Este dia ainda não está pronto.", "nogos": "Hoje não há Evangelho próprio nesta forma.", "latin": "Texto latino", "lat": "lat.", "title": "Lectio divina", "about": "Sobre esta página", "prev": "Dia anterior", "next": "Dia seguinte", "swap": "Trocar as línguas", "formg": "Forma", "parts": "Passos", "s1": "Lectio", "s1n": "Ler", "s1t": "Lê o Evangelho devagar, em voz alta se puderes, e mais de uma vez. Repara na palavra que te detém.", "s2": "Meditatio", "s2n": "Meditar com os Padres", "s2t": "Considera o que os Padres viram neste texto e o que Deus hoje te diz por meio dele.", "cat": "Da Catena Aurea de Santo Tomás de Aquino", "s3": "Oratio", "s3n": "Rezar", "s3t": "Responde a Deus com as tuas palavras: louva, agradece, pede perdão, suplica. Fala-lhe do que leste.", "s4": "Contemplatio", "s4n": "Contemplar", "s4t": "Repousa em silêncio diante de Deus, para além das palavras, deixando que a sua palavra habite em ti. Depois leva para o teu dia uma palavra ou um propósito.", "pending": "Este comentário aparece em latim até a tradução ficar pronta.", "mass": "A Missa do dia", "foot": "Evangelho: o mesmo texto da página da Missa. Comentário: Catena Aurea de Santo Tomás de Aquino, texto latino (edição Marietti, do Corpus Thomisticum); as traduções são do Catholic to the Core, feitas diretamente do latim."}, "en": {"of": "Ordinary Form", "ofs": "Missal of Paul VI", "ef": "Extraordinary Form", "efs": "Missal of 1962", "byz": "Byzantine Rite", "byzs": "Divine Liturgy (UGCC)", "main": "Language", "tr": "Translation", "none": "— none —", "today": "Today", "loading": "Loading…", "missing": "This day is not ready yet.", "nogos": "There is no Gospel of the day in this form today.", "latin": "Latin text", "lat": "Lat.", "title": "Lectio Divina", "about": "About", "prev": "Previous day", "next": "Next day", "swap": "Swap languages", "formg": "Form", "parts": "Steps", "s1": "Lectio", "s1n": "Read", "s1t": "Read the Gospel slowly, aloud if you can, and more than once. Notice the word that holds you.", "s2": "Meditatio", "s2n": "Meditate with the Fathers", "s2t": "Consider what the Fathers saw in this text, and what God is saying to you through it today.", "cat": "From the Catena Aurea of St Thomas Aquinas", "s3": "Oratio", "s3n": "Pray", "s3t": "Answer God in your own words: praise, thank, ask forgiveness, ask. Speak to Him about what you have read.", "s4": "Contemplatio", "s4n": "Contemplate", "s4t": "Rest in silence before God, beyond words, letting His word dwell in you. Then carry one word or one resolution into your day.", "pending": "This commentary is shown in Latin until its translation is ready.", "mass": "The Mass of the day", "foot": "Gospel: the same text as on the Mass page. Commentary: the Catena Aurea of St Thomas Aquinas, Latin text (Marietti edition, from Corpus Thomisticum); the translations are by Catholic to the Core, made directly from the Latin."}, "fr": {"of": "Forme ordinaire", "ofs": "Missel de Paul VI", "ef": "Forme extraordinaire", "efs": "Missel de 1962", "byz": "Rite byzantin", "byzs": "Divine Liturgie (ÉGCU)", "main": "Langue", "tr": "Traduction", "none": "— aucune —", "today": "Aujourd’hui", "loading": "Chargement…", "missing": "Ce jour n’est pas encore prêt.", "nogos": "Il n’y a pas d’Évangile du jour dans cette forme aujourd’hui.", "latin": "Texte latin", "lat": "lat.", "title": "Lectio divina", "about": "À propos", "prev": "Jour précédent", "next": "Jour suivant", "swap": "Inverser les langues", "formg": "Forme", "parts": "Étapes", "s1": "Lectio", "s1n": "Lire", "s1t": "Lis l’Évangile lentement, à voix haute si tu le peux, et plus d’une fois. Remarque la parole qui te retient.", "s2": "Meditatio", "s2n": "Méditer avec les Pères", "s2t": "Considère ce que les Pères ont vu dans ce texte, et ce que Dieu te dit aujourd’hui à travers lui.", "cat": "De la Catena Aurea de saint Thomas d’Aquin", "s3": "Oratio", "s3n": "Prier", "s3t": "Réponds à Dieu avec tes propres mots : loue, rends grâce, demande pardon, supplie. Parle-lui de ce que tu as lu.", "s4": "Contemplatio", "s4n": "Contempler", "s4t": "Repose-toi en silence devant Dieu, au-delà des mots, en laissant sa parole habiter en toi. Puis emporte dans ta journée une parole ou une résolution.", "pending": "Ce commentaire est donné en latin jusqu’à ce que sa traduction soit prête.", "mass": "La messe du jour", "foot": "Évangile : le même texte que sur la page de la messe. Commentaire : Catena Aurea de saint Thomas d’Aquin, texte latin (édition Marietti, d’après Corpus Thomisticum) ; les traductions sont de Catholic to the Core, faites directement sur le latin."}, "de": {"of": "Ordentliche Form", "ofs": "Messbuch Pauls VI.", "ef": "Außerordentliche Form", "efs": "Messbuch von 1962", "byz": "Byzantinischer Ritus", "byzs": "Göttliche Liturgie (UGKK)", "main": "Sprache", "tr": "Übersetzung", "none": "— keine —", "today": "Heute", "loading": "Wird geladen…", "missing": "Dieser Tag ist noch nicht fertig.", "nogos": "Heute gibt es in dieser Form kein Tagesevangelium.", "latin": "Lateinischer Text", "lat": "lat.", "title": "Lectio divina", "about": "Über diese Seite", "prev": "Vorheriger Tag", "next": "Nächster Tag", "swap": "Sprachen tauschen", "formg": "Form", "parts": "Schritte", "s1": "Lectio", "s1n": "Lesen", "s1t": "Lies das Evangelium langsam, wenn möglich laut, und mehr als einmal. Achte auf das Wort, das dich festhält.", "s2": "Meditatio", "s2n": "Mit den Vätern betrachten", "s2t": "Bedenke, was die Väter in diesem Text gesehen haben und was Gott dir heute durch ihn sagt.", "cat": "Aus der Catena Aurea des hl. Thomas von Aquin", "s3": "Oratio", "s3n": "Beten", "s3t": "Antworte Gott mit deinen eigenen Worten: lobe, danke, bitte um Vergebung, bitte. Sprich mit ihm über das, was du gelesen hast.", "s4": "Contemplatio", "s4n": "Verweilen", "s4t": "Ruhe schweigend vor Gott, jenseits der Worte, und lass sein Wort in dir wohnen. Dann nimm ein Wort oder einen Vorsatz mit in deinen Tag.", "pending": "Dieser Kommentar erscheint auf Latein, bis seine Übersetzung fertig ist.", "mass": "Die Messe des Tages", "foot": "Evangelium: derselbe Text wie auf der Seite der Messe. Kommentar: Catena Aurea des hl. Thomas von Aquin, lateinischer Text (Ausgabe Marietti, aus dem Corpus Thomisticum); die Übersetzungen stammen von Catholic to the Core und sind direkt aus dem Lateinischen angefertigt."}, "pl": {"of": "Forma zwyczajna", "ofs": "Mszał Pawła VI", "ef": "Forma nadzwyczajna", "efs": "Mszał z 1962", "byz": "Obrządek bizantyjski", "byzs": "Boska Liturgia (UKGK)", "main": "Język", "tr": "Tłumaczenie", "none": "— brak —", "today": "Dziś", "loading": "Wczytywanie…", "missing": "Ten dzień nie jest jeszcze gotowy.", "nogos": "Dziś w tej formie nie ma Ewangelii dnia.", "latin": "Tekst łaciński", "lat": "łac.", "title": "Lectio divina", "about": "O tej stronie", "prev": "Poprzedni dzień", "next": "Następny dzień", "swap": "Zamień języki", "formg": "Forma", "parts": "Kroki", "s1": "Lectio", "s1n": "Czytać", "s1t": "Czytaj Ewangelię powoli, na głos, jeśli możesz, i więcej niż raz. Zauważ słowo, które cię zatrzymuje.", "s2": "Meditatio", "s2n": "Rozważać z Ojcami", "s2t": "Rozważ, co Ojcowie zobaczyli w tym tekście i co Bóg mówi do ciebie przez niego dzisiaj.", "cat": "Z Catena Aurea św. Tomasza z Akwinu", "s3": "Oratio", "s3n": "Modlić się", "s3t": "Odpowiedz Bogu własnymi słowami: uwielbiaj, dziękuj, przepraszaj, proś. Mów do Niego o tym, co przeczytałeś.", "s4": "Contemplatio", "s4n": "Kontemplować", "s4t": "Odpocznij w ciszy przed Bogiem, poza słowami, pozwalając, by Jego słowo w tobie zamieszkało. Potem zabierz w swój dzień jedno słowo lub postanowienie.", "pending": "Ten komentarz jest podany po łacinie, dopóki jego tłumaczenie nie będzie gotowe.", "mass": "Msza dnia", "foot": "Ewangelia: ten sam tekst co na stronie Mszy. Komentarz: Catena Aurea św. Tomasza z Akwinu, tekst łaciński (wydanie Marietti, z Corpus Thomisticum); tłumaczenia są dziełem Catholic to the Core, wykonane bezpośrednio z łaciny."}, "es": {"of": "Forma ordinaria", "ofs": "Misal de Pablo VI", "ef": "Forma extraordinaria", "efs": "Misal de 1962", "byz": "Rito bizantino", "byzs": "Divina Liturgia (IGCU)", "main": "Idioma", "tr": "Traducción", "none": "— ninguna —", "today": "Hoy", "loading": "Cargando…", "missing": "Este día aún no está listo.", "nogos": "Hoy no hay Evangelio del día en esta forma.", "latin": "Texto latino", "lat": "lat.", "title": "Lectio divina", "about": "Acerca de", "prev": "Día anterior", "next": "Día siguiente", "swap": "Intercambiar idiomas", "formg": "Forma", "parts": "Pasos", "s1": "Lectio", "s1n": "Leer", "s1t": "Lee el Evangelio despacio, en voz alta si puedes, y más de una vez. Fíjate en la palabra que te detiene.", "s2": "Meditatio", "s2n": "Meditar con los Padres", "s2t": "Considera lo que los Padres vieron en este texto y lo que Dios te dice hoy por medio de él.", "cat": "De la Catena Aurea de santo Tomás de Aquino", "s3": "Oratio", "s3n": "Orar", "s3t": "Responde a Dios con tus propias palabras: alaba, da gracias, pide perdón, suplica. Háblale de lo que has leído.", "s4": "Contemplatio", "s4n": "Contemplar", "s4t": "Descansa en silencio ante Dios, más allá de las palabras, dejando que su palabra habite en ti. Después lleva a tu día una palabra o un propósito.", "pending": "Este comentario aparece en latín hasta que su traducción esté lista.", "mass": "La Misa del día", "foot": "Evangelio: el mismo texto que en la página de la Misa. Comentario: Catena Aurea de santo Tomás de Aquino, texto latino (edición Marietti, de Corpus Thomisticum); las traducciones son de Catholic to the Core, hechas directamente del latín."}};
+const FORMS=['OF','EF','BYZ'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CODES=LANGS.map(x=>x[0]);
+const nav=(navigator.languages||[navigator.language||'en']).map(x=>String(x).slice(0,2).toLowerCase()).find(x=>CODES.includes(x)&&x!=='la')||'en';
+const st={form:'OF',p:nav,t:'none',date:null};
+try{const o=JSON.parse(localStorage.getItem('c2c-lectio')||'{}');if(o.p)st.p=o.p;if(o.t)st.t=o.t;if(FORMS.includes(o.form))st.form=o.form}catch(e){}
+try{const q=new URLSearchParams(location.search);const f=(q.get('form')||'').toUpperCase();if(FORMS.includes(f))st.form=f;
+  const p=q.get('p');if(CODES.includes(p))st.p=p;const t=q.get('t');if(t==='none'||CODES.includes(t))st.t=t}catch(e){}
+if(!CODES.includes(st.p))st.p='en';if(st.t!=='none'&&(!CODES.includes(st.t)||st.t===st.p))st.t='none';
+let dates=[];const cache={};
+const localISO=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+async function get(url){if(!cache[url]){cache[url]=fetch(url+'?v=4f6391440d').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});cache[url].catch(()=>delete cache[url])}return cache[url]}
+const day=(lang,d)=>get(`data/${lang}/${d}.json`);
+function save(){try{localStorage.setItem('c2c-lectio',JSON.stringify({p:st.p,t:st.t,form:st.form}))}catch(e){}}
+function fillSelects(){const u=UI[st.p];
+  $('main').innerHTML=LANGS.map(([c,n])=>`<option value="${c}"${c===st.p?' selected':''}>${n}</option>`).join('');
+  $('tr').innerHTML=`<option value="none">${esc(u.none)}</option>`+LANGS.filter(([c])=>c!==st.p).map(([c,n])=>`<option value="${c}"${c===st.t?' selected':''}>${n}</option>`).join('');
+  $('lMain').textContent=u.main;$('lTr').textContent=u.tr;$('today').textContent=u.today;
+  $('fOF').innerHTML=`${esc(u.of)}<small>${esc(u.ofs)}</small>`;$('fEF').innerHTML=`${esc(u.ef)}<small>${esc(u.efs)}</small>`;$('fBYZ').innerHTML=`${esc(u.byz)}<small>${esc(u.byzs)}</small>`;
+  for(const f of FORMS)$('f'+f).setAttribute('aria-pressed',st.form===f);
+  $('foot').textContent=u.foot;document.documentElement.lang=st.p;document.title=`${u.title} — Catholic to the Core`;
+  $('prev').setAttribute('aria-label',u.prev);$('next').setAttribute('aria-label',u.next);$('swap').setAttribute('aria-label',u.swap);$('swap').title=u.swap;
+  $('swap').disabled=st.t==='none';$('chips').setAttribute('aria-label',u.parts);document.querySelector('.seg').setAttribute('aria-label',u.formg);
+  const ab=$('about');if(ab)ab.textContent=u.about}
+const LAT_DOW=['Dominica','Feria secunda','Feria tertia','Feria quarta','Feria quinta','Feria sexta','Sabbatum'];
+const LAT_MON=['Ianuarii','Februarii','Martii','Aprilis','Maii','Iunii','Iulii','Augusti','Septembris','Octobris','Novembris','Decembris'];
+function latinDate(d){return `${LAT_DOW[d.getDay()]}, ${d.getDate()} ${LAT_MON[d.getMonth()]} ${d.getFullYear()}`}
+function latTag(lang){return lang!=='la'?` <span class="lat" title="${esc(UI[lang].latin)}">${esc(UI[lang].lat)}</span>`:''}
+function step(n,P,T){const u=UI[st.p],v=T?UI[st.t]:null;
+  return `<h2>${esc(u['s'+n])}</h2><p class="sn">${esc(u['s'+n+'n'])}${v?` · <i>${esc(v['s'+n+'n'])}</i>`:''}</p><p class="how">${esc(u['s'+n+'t'])}</p>${v?`<p class="how tr">${esc(v['s'+n+'t'])}</p>`:''}`}
+async function render(){fillSelects();save();
+  const out=$('out');out.innerHTML=`<p class="load">${esc(UI[st.p].loading)}</p>`;
+  const d=st.date;const dd=new Date(d+'T12:00:00');const u=UI[st.p];
+  $('dlabel').textContent=st.p==='la'?latinDate(dd):dd.toLocaleDateString(st.p,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  let P,T=null;
+  try{const[pp,tt]=await Promise.all([day(st.p,d),st.t!=='none'?day(st.t,d):null]);P=pp[st.form];T=tt?tt[st.form]:null;if(!P)throw 0}
+  catch(e){out.innerHTML=`<p class="load">${esc(u.missing)}</p>`;$('title').textContent='';$('ttitle').textContent='';$('sub').textContent='';$('chips').innerHTML='';return}
+  $('title').textContent=P.m.title;$('ttitle').textContent=T?T.m.title:'';$('sub').textContent=P.m.sub||'';$('dot').style.background=P.m.color||'#5B2C6F';
+  const massUrl=`/mass/?form=${st.form}&p=${st.p}${st.t!=='none'?'&t='+st.t:''}#${d}`;
+  if(!P.g.length){out.innerHTML=`<section class="step"><p class="load">${esc(u.nogos)}</p><a class="msl" href="${massUrl}">${esc(u.mass)} →</a></section>`;$('chips').innerHTML='';return}
+  let h='';
+  // Lectio
+  h+=`<section class="step" id="s-1">${step(1,P,T)}`;
+  P.g.forEach((g,gi)=>{const tg=T&&T.g[gi];h+=`<p class="ref">${esc(g.ref)}</p>`;
+    const tv=new Map(tg?tg.v.map(x=>[x[0],x]):[]);
+    g.v.forEach((x,xi)=>{const y=tg?(x[0]?tv.get(x[0]):tg.v[xi]):null;
+      h+=`<p class="ln">${x[0]?`<span class="v">${esc(x[0])}</span>`:''}${esc(x[1])}${x[2]?latTag(st.p):''}</p>`;
+      if(y&&y[1]!==x[1])h+=`<p class="ln tr">${y[0]?`<span class="v">${esc(y[0])}</span>`:''}${esc(y[1])}</p>`})});
+  h+=`<a class="msl" href="${massUrl}">${esc(u.mass)} →</a></section>`;
+  // Meditatio
+  h+=`<section class="step" id="s-2">${step(2,P,T)}<p class="cat">${esc(u.cat)}</p>${T?`<p class="cat tr">${esc(UI[st.t].cat)}</p>`:''}`;
+  const tx=new Map(T?T.x.map(x=>[x.id,x]):[]);let pend=false;
+  for(const x of P.x){const y=tx.get(x.id);if(x.lat)pend=true;
+    h+=`<div class="fa"><span class="au">${esc(x.a)}</span>${x.w?`<span class="wk">${esc(x.w)}</span>`:''}<p>${esc(x.t)}${x.lat?latTag(st.p):''}</p>`;
+    if(y&&y.t!==x.t)h+=`<p class="tr">${esc(y.t)}${y.lat?latTag(st.t):''}</p>`;h+=`</div>`}
+  if(pend&&u.pending)h+=`<p class="src">${esc(u.pending)}</p>`;
+  h+=`</section>`;
+  h+=`<section class="step" id="s-3">${step(3,P,T)}</section><section class="step" id="s-4">${step(4,P,T)}</section>`;
+  $('chips').innerHTML=[1,2,3,4].map(n=>`<a href="#s-${n}">${esc(u['s'+n])}</a>`).join('');
+  out.innerHTML=h;
+  try{history.replaceState(null,'','#'+d)}catch(e){}}
+function shift(n){const i=dates.indexOf(st.date);const j=Math.min(dates.length-1,Math.max(0,i+n));st.date=dates[j];render()}
+$('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);
+$('today').onclick=()=>{st.date=pick(localISO(new Date()));render()};
+for(const f of FORMS)$('f'+f).onclick=()=>{st.form=f;render()};
+$('main').onchange=e=>{st.p=e.target.value;if(st.t===st.p)st.t='none';render()};
+$('tr').onchange=e=>{st.t=e.target.value;render()};
+$('swap').onclick=()=>{if(st.t!=='none'){[st.p,st.t]=[st.t,st.p];render()}};
+function pick(want){if(dates.includes(want))return want;const later=dates.filter(x=>x>=want);return later[0]||dates[dates.length-1]}
+get('data/index.json').then(ix=>{dates=[];for(let t=new Date(ix.first+'T12:00:00Z');;t.setUTCDate(t.getUTCDate()+1)){const x=t.toISOString().slice(0,10);if(x>ix.last)break;dates.push(x)}const h=location.hash.slice(1);st.date=pick(/^\d{4}-\d\d-\d\d$/.test(h)?h:localISO(new Date()));render()})
+ .catch(()=>{$('out').innerHTML='<p class="load">—</p>'});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(/^\d{4}-\d\d-\d\d$/.test(h)&&h!==st.date&&dates.includes(h)){st.date=h;render()}});
+}
+</script>
+</body>
+</html>
