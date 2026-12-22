@@ -121,7 +121,7 @@ try{const q=new URLSearchParams(location.search);const f=(q.get('form')||'').toU
 if(!CODES.includes(st.p))st.p='en';if(st.t!=='none'&&!CODES.includes(st.t))st.t='la';
 let dates=[];const cache={};
 const localISO=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-async function get(url){if(!cache[url]){cache[url]=fetch(url+'?v=c74d4db99a').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});cache[url].catch(()=>delete cache[url])}return cache[url]}
+async function get(url){if(!cache[url]){cache[url]=fetch(url+'?v=cd84fb7af4').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});cache[url].catch(()=>delete cache[url])}return cache[url]}
 async function day(lang,d){const core=await get(`data/${lang}/core.json`);const mon=await get(`data/${lang}/${d.slice(0,7)}.json`);const rec=mon.days[d];if(!rec)throw new Error('no day');
   const ym=new Set();for(const f of Object.values(rec))for(const h of f.b)if(h.length>9)ym.add('20'+h.slice(0,2)+'-'+h.slice(2,4));
   const files=await Promise.all([...ym].map(m=>get(`data/${lang}/${m}.json`)));const pool=Object.assign({},core,...files.map(x=>x.blocks));
