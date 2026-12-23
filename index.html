@@ -152,7 +152,7 @@ function base(){return DAYS&&META?Promise.resolve():Promise.all([j("/mass/saints
 function tx(l){return TX[l]?Promise.resolve(TX[l]):j("/mass/saints/"+l+".json").then(function(o){TX[l]=o;return o})}
 function short(n){return n.split(",")[0]}
 function card(id,nm){var m=META[id]||{},im=m.i;
- var pic='<span class="sc-emb">'+(IC[m.c]||IC.cross)+(im?'<span class="sc-img" style="background-image:url(&quot;'+esc(im[0])+'&quot;)"></span>':'')+'</span>';
+ var pic='<span class="sc-emb">'+(IC[m.c]||IC.cross)+(im?'<span class="sc-img" style="background-image:url(&quot;'+esc(im[0])+'&quot;)'+(im[3]?';background-position:'+esc(im[3]):'')+'"></span>':'')+'</span>';
  return '<figure class="sc'+(im?' sc-p':'')+'" aria-hidden="true">'+pic+'<figcaption><i>✠</i>'+esc(short(nm))+'</figcaption></figure>'}
 function block(ids,l,o,note){var L=LB[l]||LB.en;return ids.map(function(id){var t=o[id];if(!t)return"";var m=META[id]||{};
  var cr=m.i&&m.i[2]?'<a class="sd-cr" href="'+esc(m.i[2])+'" rel="noopener" target="_blank">'+L[2]+': Wikimedia Commons</a>':'';
