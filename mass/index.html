@@ -45,7 +45,7 @@ button,select{font:inherit}
 .lt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:12px;font-size:15px}.lt-n{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:600}.lt-sw{width:12px;height:12px;border-radius:50%;border:1px solid #EAB674;flex:none}.lt-bar{position:relative;display:flex;flex:1 1 160px;max-width:340px;height:8px}.lt-bar i{display:block;height:100%}.lt-bar i:first-child{border-radius:4px 0 0 4px}.lt-bar i:last-child{border-radius:0 4px 4px 0}.lt-bar b{position:absolute;top:-5px;width:4px;height:18px;margin-left:-2px;background:#EAB674;border-radius:2px;box-shadow:0 0 0 1px #670009}.lt-m{color:#EAB674;font-size:14px}
 .sd{background:#F8EEDD;border-bottom:1px solid #E5D3B3}.sd .wrap{padding-top:18px;padding-bottom:18px;display:flex;flex-direction:column;gap:20px}.sd-it{display:flex;gap:18px;align-items:flex-start}.sc{flex:none;width:118px;margin:0;background:#FBF5E8;border:1px solid #C9A25E;border-radius:10px;padding:5px;box-shadow:0 2px 10px rgba(80,40,10,.16);display:flex;flex-direction:column}.sc-img{position:absolute;inset:0;border-radius:6px;background:transparent center top/cover no-repeat;box-shadow:inset 0 0 0 1px #C9A25E}.sc-emb{position:relative;display:flex;align-items:center;justify-content:center;height:152px;border-radius:6px;background:radial-gradient(circle at 50% 42%,#FFFBF1,#EED9B2);color:#A0732A;box-shadow:inset 0 0 0 1px #C9A25E,inset 0 0 0 4px #FBF5E8,inset 0 0 0 5px #D9BC85}.sc figcaption{font:600 12px/1.2 Georgia,"Times New Roman",serif;text-align:center;color:#670009;padding:6px 2px 2px}.sc figcaption i{display:block;font-style:normal;color:#B8862F;font-size:11px;line-height:1.1}.sd-tx{min-width:0;flex:1;max-width:860px}.sd-l{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#8F2937;font-weight:600}.sd-tx h3{margin:2px 0 6px;font-size:22px;line-height:1.2;color:#2A1810}.sd-tx p{margin:0;font-size:17px;line-height:1.55;color:#3B2A1E}.sd-cr{display:inline-block;margin-top:6px;font-size:12px;color:#875B39}.sd-go{align-self:flex-start;color:#8F2937;font-size:18px}@media(max-width:560px){.sd-it{display:block}.sd-it:after{content:"";display:block;clear:both}.sc{float:left;width:96px;margin:4px 14px 6px 0}.sc-emb{height:124px}.sc-emb svg{width:52px;height:52px}.sd-tx h3{font-size:19px}.sd-tx p{font-size:16px}}
 </style>
-<style>.near-q .nq-n{flex-basis:100%;font-size:13.5px;line-height:1.35;opacity:.9}.near-q .nq-n a,.near-q .nq-n a:hover{display:inline;padding:0;margin:0;border:0;border-radius:0;background:none;color:inherit;font-weight:inherit;font-size:inherit;min-height:0;text-decoration:underline}</style></head>
+<style>.near-q .nq-n{flex-basis:100%;font-size:13.5px;line-height:1.35;opacity:.9}.near-q .nq-n a,.near-q .nq-n a:hover{display:inline;padding:0;margin:0;border:0;border-radius:0;background:none;color:inherit;font-weight:inherit;font-size:inherit;min-height:0;text-decoration:underline}</style><style>.ctab{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.ctab button{font:inherit;font-size:16px;line-height:1.25;padding:9px 16px;border:1px solid var(--bordo);border-radius:999px;background:transparent;color:var(--bordo);cursor:pointer}.ctab button[aria-pressed=true]{background:var(--bordo);color:#fff;font-weight:600}#out [data-cr][hidden]{display:none}</style></head>
 <body>
 <noscript><div style="max-width:760px;margin:24px auto;padding:0 16px;font-family:Georgia,serif"><h1>Today’s Mass · Catholic to the Core</h1><p>The Mass of the day in the Ordinary Form, the Extraordinary Form (1962) and the Byzantine Rite, with the readings in Latin, English, Italian, Portuguese, French, German, Polish and Spanish.</p><p><a href="/">Catholic to the Core</a> · <a href="/mass/">Daily Mass</a> · <a href="/office/">Divine Office</a> · <a href="/lectio/">Lectio Divina</a> · <a href="/about/">About</a></p><p>This page needs JavaScript to show the texts of the day.</p></div></noscript>
 <style>
@@ -152,9 +152,10 @@ try{Object.assign(st,JSON.parse(localStorage.getItem('c2c-missa')||'{}'));st.dat
 try{const q=new URLSearchParams(location.search);const f=(q.get('form')||'').toUpperCase();if(['OF','EF','BYZ'].includes(f))st.form=f;
   const p=q.get('p');if(CODES.includes(p))st.p=p;const t=q.get('t');if(t==='none'||CODES.includes(t))st.t=t;if(st.t===st.p)st.t=st.p==='la'?nav:'la'}catch(e){}
 if(!CODES.includes(st.p))st.p='en';if(st.t!=='none'&&!CODES.includes(st.t))st.t='la';
+let creed='n';try{if(localStorage.getItem('c2c-credo')==='a')creed='a'}catch(e){}
 let dates=[];const cache={};
 const localISO=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-async function get(url){if(!cache[url]){cache[url]=fetch(url+'?v=56ced8abff').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});cache[url].catch(()=>delete cache[url])}return cache[url]}
+async function get(url){if(!cache[url]){cache[url]=fetch(url+'?v=b1fbb8d415').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});cache[url].catch(()=>delete cache[url])}return cache[url]}
 async function day(lang,d){const core=await get(`data/${lang}/core.json`);const mon=await get(`data/${lang}/${d.slice(0,7)}.json`);const rec=mon.days[d];if(!rec)throw new Error('no day');
   const ym=new Set();for(const f of Object.values(rec))for(const h of f.b)if(h.length>9)ym.add('20'+h.slice(0,2)+'-'+h.slice(2,4));
   const files=await Promise.all([...ym].map(m=>get(`data/${lang}/${m}.json`)));const pool=Object.assign({},core,...files.map(x=>x.blocks));
@@ -196,6 +197,9 @@ function item(it,lang,tr){const k=it.k,cls=tr?' tr':'';
     const lt=it.lat&&lang!=='la'?` <span class="lat" title="${esc(UI[lang].latin)}">${esc(UI[lang].lat)}</span>`:'';
     return `<p class="ln${cls}">${r?`<span class="who">${esc(r)}</span>`:''}${v}${segs(it)}${lt}</p>`}
   return ''}
+const mark=(h,c)=>c?`<div data-cr="${c}"${c===creed?'':' hidden'}>${h}</div>`:h;
+function setCreed(c){creed=c;try{localStorage.setItem('c2c-credo',c)}catch(e){}document.querySelectorAll('#out [data-cr]').forEach(e=>e.hidden=e.dataset.cr!==c);document.querySelectorAll('#out .ctab button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.c===c))}
+$('out').addEventListener('click',e=>{const b=e.target.closest('.ctab button');if(b)setCreed(b.dataset.c)});
 async function render(){fillSelects();save();
   const out=$('out');out.innerHTML=`<p class="load">${esc(UI[st.p].loading)}</p>`;
   const d=st.date;const dd=new Date(d+'T12:00:00');
@@ -208,7 +212,7 @@ async function render(){fillSelects();save();
   const seen=new Set();let chips='',html='';
   P.blocks.forEach((b,bi)=>{const pm=new Map(b.rows),tm=T&&T.blocks[bi]?new Map(T.blocks[bi].rows):new Map();
     let a='';if(!seen.has(b.sec)){seen.add(b.sec);a=` id="s-${b.sec}"`;chips+=`<a href="#s-${b.sec}">${esc(labels[b.sec]||b.sec)}</a>`}
-    let inner='';for(let i=0;i<b.n;i++){const x=pm.get(i),y=tm.get(i);if(x)inner+=item(x,st.p,false);if(!y||(x&&x.k==='sep'))continue;if(x&&x.k==='txt'&&y.k==='txt'&&segs(x)===segs(y))continue;if(x||['txt','fallback','own'].includes(y.k))inner+=item(y,st.t,true)}
+    let inner='',tabs='';for(let i=0;i<b.n;i++){const x=pm.get(i),y=tm.get(i);if(x&&x.k==='tab'){tabs+=`<button type="button" data-c="${x.c}" aria-pressed="${x.c===creed}">${esc(x.t)}</button>`;if(!(pm.get(i+1)||{}).k||pm.get(i+1).k!=='tab')inner+=`<div class="ctab" role="group" aria-label="${esc((pm.get(0)||{}).t)}">${tabs}</div>`;continue}if(x)inner+=mark(item(x,st.p,false),x.c);if(!y||(x&&x.k==='sep'))continue;if(x&&x.k==='txt'&&y.k==='txt'&&segs(x)===segs(y))continue;if(x||['txt','fallback','own'].includes(y.k))inner+=mark(item(y,st.t,true),y.c)}
     if(inner)html+=`<section class="blk"${a}>${inner}</section>`});
   $('chips').innerHTML=chips;out.innerHTML=html;
   try{history.replaceState(null,'','#'+d)}catch(e){}}
