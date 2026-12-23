@@ -3,8 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daily Mass — Catholic to the Core</title>
-<link rel="icon" type="image/png" href="/img/c2c-mono.png">
+<title>Today’s Mass · Catholic to the Core</title>
+<meta name="description" content="The Mass of the day in the Ordinary Form, the Extraordinary Form (1962) and the Byzantine Rite, with the readings in Latin, English, Italian, Portuguese, French, German, Polish and Spanish.">
+<link rel="canonical" href="https://catholicusadcor.com/mass/">
+<meta name="application-name" content="Catholic to the Core">
+<meta name="apple-mobile-web-app-title" content="C2C">
+<meta name="theme-color" content="#670009">
+<meta property="og:site_name" content="Catholic to the Core">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Today’s Mass · Catholic to the Core">
+<meta property="og:description" content="The Mass of the day in the Ordinary Form, the Extraordinary Form (1962) and the Byzantine Rite, with the readings in Latin, English, Italian, Portuguese, French, German, Polish and Spanish.">
+<meta property="og:url" content="https://catholicusadcor.com/mass/">
+<meta property="og:image" content="https://catholicusadcor.com/img/c2c-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Catholic to the Core logo with the Sacred Hearts of Jesus and Mary">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Today’s Mass · Catholic to the Core">
+<meta name="twitter:description" content="The Mass of the day in the Ordinary Form, the Extraordinary Form (1962) and the Byzantine Rite, with the readings in Latin, English, Italian, Portuguese, French, German, Polish and Spanish.">
+<meta name="twitter:image" content="https://catholicusadcor.com/img/c2c-share.jpg">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://catholicusadcor.com/#website", "name": "Catholic to the Core", "alternateName": ["C2C", "Catholicus ad cor", "Catholic to the Core (C2C)"], "url": "https://catholicusadcor.com/", "inLanguage": "en", "description": "Catholic to the Core (C2C) — Daily Mass, Divine Office and Lectio Divina in eight languages.", "publisher": {"@id": "https://catholicusadcor.com/#org"}}, {"@context": "https://schema.org", "@type": "WebPage", "name": "Today’s Mass · Catholic to the Core", "url": "https://catholicusadcor.com/mass/", "description": "The Mass of the day in the Ordinary Form, the Extraordinary Form (1962) and the Byzantine Rite, with the readings in Latin, English, Italian, Portuguese, French, German, Polish and Spanish.", "isPartOf": {"@id": "https://catholicusadcor.com/#website"}}]</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
@@ -20,6 +43,7 @@ button,select{font:inherit}
 </style>
 </head>
 <body>
+<noscript><div style="max-width:760px;margin:24px auto;padding:0 16px;font-family:Georgia,serif"><h1>Today’s Mass · Catholic to the Core</h1><p>The Mass of the day in the Ordinary Form, the Extraordinary Form (1962) and the Byzantine Rite, with the readings in Latin, English, Italian, Portuguese, French, German, Polish and Spanish.</p><p><a href="/">Catholic to the Core</a> · <a href="/mass/">Daily Mass</a> · <a href="/office/">Divine Office</a> · <a href="/lectio/">Lectio Divina</a> · <a href="/about/">About</a></p><p>This page needs JavaScript to show the texts of the day.</p></div></noscript>
 <style>
 .top{background:#670009;color:#fff}
 .top .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
@@ -121,7 +145,7 @@ try{const q=new URLSearchParams(location.search);const f=(q.get('form')||'').toU
 if(!CODES.includes(st.p))st.p='en';if(st.t!=='none'&&!CODES.includes(st.t))st.t='la';
 let dates=[];const cache={};
 const localISO=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-async function get(url){if(!cache[url]){cache[url]=fetch(url+'?v=e8ec8f1924').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});cache[url].catch(()=>delete cache[url])}return cache[url]}
+async function get(url){if(!cache[url]){cache[url]=fetch(url+'?v=2eb6e265be').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});cache[url].catch(()=>delete cache[url])}return cache[url]}
 async function day(lang,d){const core=await get(`data/${lang}/core.json`);const mon=await get(`data/${lang}/${d.slice(0,7)}.json`);const rec=mon.days[d];if(!rec)throw new Error('no day');
   const ym=new Set();for(const f of Object.values(rec))for(const h of f.b)if(h.length>9)ym.add('20'+h.slice(0,2)+'-'+h.slice(2,4));
   const files=await Promise.all([...ym].map(m=>get(`data/${lang}/${m}.json`)));const pool=Object.assign({},core,...files.map(x=>x.blocks));
