@@ -46,7 +46,7 @@ button,select{font:inherit}
 /* EB Garamond troca u por v em latim (locl LAT); aqui o latim litúrgico mantém o u */
 html[lang=la],html[lang=la] *,[lang=la],[lang=la] *{font-feature-settings:"locl" 0;font-language-override:"ITA ";-webkit-locale:"it"}
 </style>
-<style>.near-q .nq-n{flex-basis:100%;font-size:13.5px;line-height:1.35;opacity:.9}.near-q .nq-n a,.near-q .nq-n a:hover{display:inline;padding:0;margin:0;border:0;border-radius:0;background:none;color:inherit;font-weight:inherit;font-size:inherit;min-height:0;text-decoration:underline}</style><script>try{var o=JSON.parse(localStorage.getItem("c2c-ler")||"{}");if(o.th==="dark"||o.th==="light")document.documentElement.dataset.theme=o.th;if(o.fs>=.9&&o.fs<=2)document.documentElement.style.setProperty("--fs",o.fs)}catch(e){}</script><link rel="stylesheet" href="/css/reader.css?v=117a1262"></head>
+<style>.near-q .nq-n{flex-basis:100%;font-size:13.5px;line-height:1.35;opacity:.9}.near-q .nq-n a,.near-q .nq-n a:hover{display:inline;padding:0;margin:0;border:0;border-radius:0;background:none;color:inherit;font-weight:inherit;font-size:inherit;min-height:0;text-decoration:underline}</style><script>try{var o=JSON.parse(localStorage.getItem("c2c-ler")||"{}");if(o.th==="dark"||o.th==="light")document.documentElement.dataset.theme=o.th;if(o.fs>=.9&&o.fs<=2)document.documentElement.style.setProperty("--fs",o.fs)}catch(e){}</script><link rel="stylesheet" href="/css/reader.css?v=117a1262"><link rel="stylesheet" href="/css/mobile.css?v=502a7151"></head>
 <body>
 <noscript><div style="max-width:760px;margin:24px auto;padding:0 16px;font-family:Georgia,serif"><h1>Lectio Divina on Today’s Gospel · C2C</h1><p>Lectio Divina for every day: the Gospel of the Mass with commentary from the Fathers of the Church, in eight languages.</p><p><a href="/">Catholic to the Core</a> · <a href="/mass/">Daily Mass</a> · <a href="/office/">Divine Office</a> · <a href="/lectio/">Lectio Divina</a> · <a href="/about/">About</a></p><p>This page needs JavaScript to show the texts of the day.</p><p><a href="/lectio-divina/">English</a> · <a href="/pt/lectio-divina/">Português (Brasil)</a> · <a href="/es/lectio-divina/">Español</a> · <a href="/it/lectio-divina/">Italiano</a> · <a href="/fr/lectio-divina/">Français</a> · <a href="/de/lectio-divina/">Deutsch</a> · <a href="/pl/lectio-divina/">Polski</a></p></div></noscript>
 <style>
@@ -193,7 +193,7 @@ function step(n,P,T){const u=UI[st.p],v=T?UI[st.t]:null;
 async function render(){fillSelects();save();
   const out=$('out');out.innerHTML=`<p class="load">${esc(UI[st.p].loading)}</p>`;
   const d=st.date;const dd=new Date(d+'T12:00:00');const u=UI[st.p];
-  $('dlabel').textContent=st.p==='la'?latinDate(dd):dd.toLocaleDateString(st.p,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  {const t=st.p==='la'?latinDate(dd):dd.toLocaleDateString(st.p,{weekday:'long',day:'numeric',month:'long',year:'numeric'}),i=t.indexOf(',');$('dlabel').innerHTML=i>0&&i<20&&!/\d/.test(t.slice(0,i))?`<small>${esc(t.slice(0,i))}</small>${esc(t.slice(i+1).trim())}`:st.p==='it'?`<small>${esc(t.split(' ')[0])}</small>${esc(t.split(' ').slice(1).join(' '))}`:esc(t);$('today').hidden=d===localISO(new Date())}
   let P,T=null;
   try{const[pp,tt]=await Promise.all([day(st.p,d),st.t!=='none'?day(st.t,d):null]);P=pp[st.form];T=tt?tt[st.form]:null;if(!P)throw 0}
   catch(e){out.innerHTML=`<p class="load">${esc(u.missing)}</p>`;$('title').textContent='';$('ttitle').textContent='';$('sub').textContent='';$('chips').innerHTML='';return}
