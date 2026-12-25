@@ -5,8 +5,9 @@
 .rb button{font:inherit;color:var(--red);background:transparent;border:1px solid transparent;border-radius:10px;min-height:48px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .rb .rb-a{font-size:30px;line-height:1;border-color:var(--line);background:var(--bg)}
 .rb button:disabled{opacity:.35;cursor:default}
-.rb .rb-w{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;padding:2px 6px}
-.rb-w b{max-width:100%;font-weight:600;font-size:18px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rb .rb-w{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;padding:0 6px}
+.rb-w b,.rb-w span{max-width:100%;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rb-w b{font-weight:600;font-size:18px;color:var(--ink)}
 .rb-w span{font-size:14px;color:var(--mute)}
 .rb .rb-t{border-color:var(--line);background:var(--bg);font-size:21px;font-weight:600}
 .rb button[aria-expanded=true]{border-color:var(--red)}
