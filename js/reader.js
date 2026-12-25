@@ -32,12 +32,14 @@ function size(n){var i=FS.indexOf(cfg.fs)+n;if(i<0||i>=FS.length)return;var a=nu
  if(out.getBoundingClientRect().top<0)for(var k=0;k<q.length;k++){var r=q[k].getBoundingClientRect();if(r.height&&r.bottom>0){a=q[k];t=r.top;break}}
  cfg.fs=FS[i];apply();save();if(a)scrollBy({top:a.getBoundingClientRect().top-t,behavior:"instant"});tick()}
 mn.onclick=function(){size(-1)};mx.onclick=function(){size(1)};
-function paint(){if(!S.length)return;nm.textContent=S[cur].n;var hn=sub>=0&&H[sub].n!==S[cur].n?H[sub].n:"";ct.textContent=(cur+1)+" / "+S.length+(hn?" · "+hn:"");pv.disabled=cur===0;nx.disabled=cur===S.length-1;
+function paint(){if(!S.length)return;nm.textContent=S[cur].n;var hn=sub<0?"":H[sub].n!==S[cur].n?H[sub].n:H[sub].r;ct.textContent=(cur+1)+" / "+S.length+(hn?" · "+hn:"");pv.disabled=cur===0;nx.disabled=cur===S.length-1;
  ls.querySelectorAll("button:not(.rb-top)").forEach(function(b,i){if(i===cur)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")})}
 /* a parte pedida pelos botões vale até a página sair daquele ponto, seja como for que ela role */
-function tick(){raf=0;if(!S.length)return;if(lock!==null){if(Math.abs(scrollY-lock)<6)return;lock=null}var y=innerHeight*.35,c=0,d=-1,i;
+function tick(){raf=0;if(!S.length)return;if(lock!==null){if(Math.abs(scrollY-lock)<6)return;lock=null}
+ /* perto do fim da página a linha de leitura desce, para os últimos títulos também chegarem a ela */
+ var h=innerHeight,z=h*.6,left=Math.max(0,R.scrollHeight-h-scrollY),y=h*.35+z*Math.max(0,1-left/z),c=0,d=-1,i;
  for(i=0;i<S.length;i++)if(S[i].e.getBoundingClientRect().top<=y)c=i;
- for(i=0;i<H.length;i++)if(H[i].s<=c&&H[i].e.getBoundingClientRect().top<=y)d=i;
+ for(i=0;i<H.length;i++)if(H[i].s<=c&&H[i].e.offsetParent&&H[i].e.getBoundingClientRect().top<=y+34)d=i;
  if(d>=0&&H[d].s<c)d=-1;
  if(c!==cur||d!==sub){cur=c;sub=d;paint()}}
 function go(i){if(i<0||i>=S.length)return;cur=i;sub=H.findIndex(function(h){return h.s===i});paint();S[i].e.scrollIntoView({behavior:"instant",block:"start"});lock=scrollY}
@@ -58,7 +60,7 @@ function build(){var t=T[R.lang.slice(0,2)]||T.en,pn=chips.getAttribute("aria-la
  bar.hidden=!S.length;R.classList.toggle("has-rb",!!S.length);if(!S.length)return;
  bar.setAttribute("aria-label",pn);pv.setAttribute("aria-label",t[0]);nx.setAttribute("aria-label",t[1]);wh.title=pn;aa.setAttribute("aria-label",t[3]);aa.title=t[3];
  l1.textContent=t[4];g1.setAttribute("aria-label",t[4]);mn.setAttribute("aria-label",t[5]);mx.setAttribute("aria-label",t[6]);l2.textContent=t[7];g2.setAttribute("aria-label",t[7]);th.forEach(function(b,i){b.textContent=t[8+i]});
- hs.sort(function(a,b){return a.compareDocumentPosition(b)&4?-1:1});var q=-1;H=hs.map(function(h){while(q+1<S.length&&(S[q+1].e===h||S[q+1].e.contains(h)||S[q+1].e.compareDocumentPosition(h)&4))q++;return{e:h,s:q,n:/^H/.test(h.tagName)?h.textContent:""}}).filter(function(h){return h.n});
+ var q=-1;H=[].slice.call(out.querySelectorAll("h2,h3")).map(function(h){while(q+1<S.length&&(S[q+1].e.contains(h)||S[q+1].e.compareDocumentPosition(h)&4))q++;var f=h.parentNode.querySelector(".ref");return{e:h,s:q,n:h.textContent,r:f?f.textContent:""}});
  cur=0;sub=-1;lock=null;tick();paint()}
 new MutationObserver(function(){setTimeout(build,0)}).observe(chips,{childList:true});
 apply();open(null);build()})();
