@@ -1,4 +1,5 @@
 /* A Missa explicada (página inicial) */
+.pc-t{text-wrap:balance}
 .xm{background:#FBF5EC;color:#2A1810}
 .xm .wrap{padding-top:60px;padding-bottom:64px}
 .xm *{box-sizing:border-box}
