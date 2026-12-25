@@ -93,3 +93,29 @@ html body .rep .wrap{padding-top:22px;padding-bottom:22px}
 @media(max-width:350px){html body .seg button,html:is([lang=de],[lang=la]) body .seg button{font-size:13px;padding:8px 3px}html body .lt-m{display:none}}
 .datebar .d small{display:block;font-size:.86em;opacity:.85}
 .datebar button[hidden]{display:none}
+/* --- navegação --- */
+.an{background:#54000A}
+.an .wrap{display:flex;flex-wrap:wrap;gap:0 26px}
+.an a{color:#F3E4CF;text-decoration:none;font-size:17px;line-height:1.2;padding:13px 0 10px;border-bottom:3px solid transparent}
+.an a:hover{color:#fff;border-color:#EAB67488}
+.an a[aria-current]{color:#EAB674;font-weight:600;border-color:#EAB674}
+.an-f{background:#2A1810;border-bottom:1px solid #5E4632}
+.an a:focus-visible,.dp:focus-within{outline:2px solid #EAB674;outline-offset:2px;border-radius:6px}
+.datebar .dp{position:relative;flex:1;min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:8px}
+.datebar .dp .d{flex:0 1 auto;border-bottom:1px dashed #EAB674aa;padding-bottom:1px}
+.datebar .dp .d:after{content:" ▾";color:#EAB674}
+.datebar .dp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;padding:0;border:0;font-size:16px;-webkit-appearance:none;appearance:none}
+.datebar .dp input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.c2c-w #near-wrap,.c2c-w #rep,.c2c-w #about,.c2c-w #nearq{visibility:hidden}
+.hero .sub:has(#sub:empty){display:none}
+.rb .rb-w b:after{content:" ▴";color:var(--red);font-size:.8em}
+.c2c .hl{border-bottom:1px solid #E6D3B8}
+.c2c .hl .wrap{display:flex;flex-wrap:wrap;gap:0 24px;font-size:17px}
+.c2c .hl a{padding:11px 0;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){html body .c2c nav.main{flex-wrap:wrap;overflow:visible;gap:0 16px;font-size:17px}html body .c2c nav.main a{padding:10px 0}
+html body .c2c .lang a{display:inline-block;padding:12px 9px;margin:-12px -4px}
+html body .c2c .ft nav{gap:0}html body .c2c .ft nav a{padding:9px 0}html body .c2c .ft nav .lbl:first-child{margin-bottom:6px}html body .c2c .ft nav .lang a{padding:12px 9px;margin:0 -4px}
+.an .wrap{justify-content:space-between;gap:0 12px}html body .c2c .hl .wrap{justify-content:space-between;gap:0 10px;font-size:16.5px}}
+@media(max-width:760px){html body nav.an .wrap{padding-left:22px;padding-right:22px}html body .c2c .lang{letter-spacing:.06em;white-space:nowrap}html body .c2c .hd .lang a{padding:12px 6px;margin:-12px -2px}html body .c2c .hd .wrap{column-gap:6px}html body .c2c .hd .brand{gap:9px}html body .c2c .hd .brand .ant{font-size:17px}html body .top b{white-space:nowrap}html body .top #about{text-align:right;line-height:1.2}}
+@media(max-width:380px){.ly-cols{grid-template-columns:minmax(0,1fr)!important}html body .c2c .hd .brand .img{width:52px;height:38px}html body .c2c .hd .brand .ant{font-size:15px}html body .top b{font-size:16px}}
+@media(max-width:350px){html body .c2c .hd .brand .ant{font-size:14px}html body .c2c .lang{letter-spacing:0;font-size:13px}.an a{font-size:15.5px}html body .c2c .hl .wrap{font-size:15px}html body .c2c nav.main{font-size:16px;gap:0 13px}}
