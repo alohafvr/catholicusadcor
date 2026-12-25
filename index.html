@@ -60,11 +60,6 @@
 </div>
 </section>
 <section class="sd" id="saint-day" hidden></section>
-<section id="liturgical-year" style="background:#F3E4CF">
-<div class="wrap" style="padding-top:48px;padding-bottom:48px;display:flex;flex-direction:column;gap:18px">
-<div class="sec-h"><h2>Where we are in the liturgical year</h2></div>
-<div id="home-year"></div>
-</div></section>
 <section class="wrap pad" style="display:flex;flex-direction:column;gap:28px">
 <h2>How to follow the Mass</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px">
@@ -74,6 +69,11 @@
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="/mass/?p=en">Open today’s Mass →</a><a class="btn out" href="/daily-mass/">About the Daily Mass</a></div>
 </section>
+<section id="liturgical-year" style="background:#F3E4CF">
+<div class="wrap" style="padding-top:48px;padding-bottom:48px;display:flex;flex-direction:column;gap:18px">
+<div class="sec-h"><h2>Where we are in the liturgical year</h2></div>
+<div id="home-year"></div>
+</div></section>
 <section style="border-top:1px solid #D4B794">
 <div class="wrap" style="padding-top:40px;padding-bottom:48px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px">
 <span class="lbl" style="color:#875B39">Also for prayer</span>
@@ -177,6 +177,6 @@ else{var el=document.getElementById("saint-day");if(!el)return;var l=(document.d
    el.innerHTML='<div class="wrap">'+h+'<a class="sd-go" href="/mass/?form='+f+PQ+'#'+d+'">'+L[3]+'</a></div>';el.hidden=false})}).catch(function(){})}
 })();
 </script>
-<script src="/js/install.js?v=9b2f1139" defer></script>
+<script src="/js/install.js?v=6a4d7817" defer></script>
 </body>
 </html>
