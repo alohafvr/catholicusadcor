@@ -2,15 +2,15 @@
 (function(){
 var D=document,R=D.documentElement,out=D.getElementById("out"),chips=D.getElementById("chips");if(!out||!chips)return;
 var T={
-pt:["Parte anterior","Próxima parte","Partes da Missa","Letra e cores","Tamanho da letra","Diminuir a letra","Aumentar a letra","Fundo","Automático","Claro","Escuro"],
-en:["Previous part","Next part","Parts of the Mass","Text and colours","Text size","Smaller text","Larger text","Background","Automatic","Light","Dark"],
-es:["Parte anterior","Parte siguiente","Partes de la Misa","Letra y colores","Tamaño de la letra","Reducir la letra","Aumentar la letra","Fondo","Automático","Claro","Oscuro"],
-it:["Parte precedente","Parte successiva","Parti della Messa","Testo e colori","Dimensione del testo","Riduci il testo","Ingrandisci il testo","Sfondo","Automatico","Chiaro","Scuro"],
-fr:["Partie précédente","Partie suivante","Parties de la messe","Texte et couleurs","Taille du texte","Réduire le texte","Agrandir le texte","Fond","Automatique","Clair","Sombre"],
-de:["Vorheriger Teil","Nächster Teil","Teile der Messe","Schrift und Farben","Schriftgröße","Schrift verkleinern","Schrift vergrößern","Hintergrund","Automatisch","Hell","Dunkel"],
-pl:["Poprzednia część","Następna część","Części Mszy","Tekst i kolory","Wielkość liter","Zmniejsz litery","Powiększ litery","Tło","Automatyczne","Jasne","Ciemne"],
-la:["Pars prior","Pars sequens","Partes Missæ","Litteræ et colores","Magnitudo litterarum","Litteras minue","Litteras auge","Color paginæ","Sponte","Clarus","Obscurus"],
-el:["Προηγούμενο μέρος","Επόμενο μέρος","Μέρη","Γράμματα και χρώματα","Μέγεθος γραμμάτων","Μικρότερα γράμματα","Μεγαλύτερα γράμματα","Φόντο","Αυτόματο","Φωτεινό","Σκούρο"]};
+pt:["Parte anterior","Próxima parte","Partes da Missa","Letra e cores","Tamanho da letra","Diminuir a letra","Aumentar a letra","Fundo","Automático","Claro","Escuro","Voltar ao topo"],
+en:["Previous part","Next part","Parts of the Mass","Text and colours","Text size","Smaller text","Larger text","Background","Automatic","Light","Dark","Back to top"],
+es:["Parte anterior","Parte siguiente","Partes de la Misa","Letra y colores","Tamaño de la letra","Reducir la letra","Aumentar la letra","Fondo","Automático","Claro","Oscuro","Volver arriba"],
+it:["Parte precedente","Parte successiva","Parti della Messa","Testo e colori","Dimensione del testo","Riduci il testo","Ingrandisci il testo","Sfondo","Automatico","Chiaro","Scuro","Torna all’inizio"],
+fr:["Partie précédente","Partie suivante","Parties de la messe","Texte et couleurs","Taille du texte","Réduire le texte","Agrandir le texte","Fond","Automatique","Clair","Sombre","Retour en haut"],
+de:["Vorheriger Teil","Nächster Teil","Teile der Messe","Schrift und Farben","Schriftgröße","Schrift verkleinern","Schrift vergrößern","Hintergrund","Automatisch","Hell","Dunkel","Nach oben"],
+pl:["Poprzednia część","Następna część","Części Mszy","Tekst i kolory","Wielkość liter","Zmniejsz litery","Powiększ litery","Tło","Automatyczne","Jasne","Ciemne","Wróć na górę"],
+la:["Pars prior","Pars sequens","Partes Missæ","Litteræ et colores","Magnitudo litterarum","Litteras minue","Litteras auge","Color paginæ","Sponte","Clarus","Obscurus","Ad summam paginam"],
+el:["Προηγούμενο μέρος","Επόμενο μέρος","Μέρη","Γράμματα και χρώματα","Μέγεθος γραμμάτων","Μικρότερα γράμματα","Μεγαλύτερα γράμματα","Φόντο","Αυτόματο","Φωτεινό","Σκούρο","Επιστροφή στην κορυφή"]};
 var FS=[.9,1,1.15,1.3,1.5,1.75,2],cfg={fs:1,th:""};
 try{var o=JSON.parse(localStorage.getItem("c2c-ler")||"{}");if(FS.indexOf(o.fs)>=0)cfg.fs=o.fs;if(o.th==="light"||o.th==="dark")cfg.th=o.th}catch(e){}
 function E(t,c,p){var e=D.createElement(t);if(t==="button")e.type="button";if(c)e.className=c;if(p)p.appendChild(e);return e}
@@ -33,11 +33,12 @@ function size(n){var i=FS.indexOf(cfg.fs)+n;if(i<0||i>=FS.length)return;var a=nu
  cfg.fs=FS[i];apply();save();if(a)scrollBy({top:a.getBoundingClientRect().top-t,behavior:"instant"});tick()}
 mn.onclick=function(){size(-1)};mx.onclick=function(){size(1)};
 function paint(){if(!S.length)return;nm.textContent=S[cur].n;ct.textContent=(cur+1)+" / "+S.length;pv.disabled=cur===0;nx.disabled=cur===S.length-1;
- ls.querySelectorAll("button").forEach(function(b,i){if(i===cur)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")})}
+ ls.querySelectorAll("button:not(.rb-top)").forEach(function(b,i){if(i===cur)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")})}
 function tick(){raf=0;if(lock||!S.length)return;var y=innerHeight*.35,c=0;
  for(var i=0;i<S.length;i++)if(S[i].e.getBoundingClientRect().top<=y)c=i;
  if(c!==cur){cur=c;paint()}}
 function go(i){if(i<0||i>=S.length)return;cur=i;lock=true;paint();S[i].e.scrollIntoView({behavior:"instant",block:"start"})}
+function top(){open(null);lock=false;scrollTo({top:0,behavior:"instant"});tick()}
 ["wheel","touchmove","keydown","mousedown"].forEach(function(n){addEventListener(n,function(e){if(e.target.nodeType&&bar.contains(e.target))return;lock=false},{passive:true})});
 addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(tick)},{passive:true});addEventListener("resize",tick);
 pv.onclick=function(){go(cur-1)};nx.onclick=function(){go(cur+1)};
@@ -46,11 +47,14 @@ function open(p){[[pl,wh],[pt,aa]].forEach(function(x){var s=x[0]===p&&x[0].hidd
 wh.onclick=function(){open(pl)};aa.onclick=function(){open(pt)};
 D.addEventListener("click",function(e){if(!bar.contains(e.target))open(null)});
 D.addEventListener("keydown",function(e){if(e.key==="Escape"&&(!pl.hidden||!pt.hidden)){var b=pl.hidden?aa:wh;open(null);b.focus()}});
-function build(){var t=T[R.lang.slice(0,2)]||T.en;S=[];ls.textContent="";
+function build(){var t=T[R.lang.slice(0,2)]||T.en,pn=chips.getAttribute("aria-label")||t[2];S=[];ls.textContent="";
+ var hs=[].slice.call(out.querySelectorAll("h2"));out.querySelectorAll(".blk,.step").forEach(function(k){if(k.querySelector("h2"))return;var h=k.querySelector("h3")||(k.id&&k.firstElementChild);if(h)hs.push(h)});
+ hs.forEach(function(h){if(h.previousElementSibling&&h.previousElementSibling.className==="rb-up")return;var b=D.createElement("button");b.type="button";b.className="rb-up";b.textContent="↑";b.title=t[11];b.setAttribute("aria-label",t[11]);b.onclick=top;h.before(b)});
+ var ub=E("button","rb-top",E("li","",ls));ub.textContent="↑ "+t[11];ub.onclick=top;
  chips.querySelectorAll('a[href^="#"]').forEach(function(a){var e=D.getElementById(a.getAttribute("href").slice(1));if(!e)return;var i=S.length;S.push({e:e,n:a.textContent});
   var b=E("button","",E("li","",ls));b.textContent=a.textContent;b.onclick=function(){open(null);go(i);wh.focus({preventScroll:true})}});
  bar.hidden=!S.length;R.classList.toggle("has-rb",!!S.length);if(!S.length)return;
- bar.setAttribute("aria-label",t[2]);pv.setAttribute("aria-label",t[0]);nx.setAttribute("aria-label",t[1]);wh.title=t[2];aa.setAttribute("aria-label",t[3]);aa.title=t[3];
+ bar.setAttribute("aria-label",pn);pv.setAttribute("aria-label",t[0]);nx.setAttribute("aria-label",t[1]);wh.title=pn;aa.setAttribute("aria-label",t[3]);aa.title=t[3];
  l1.textContent=t[4];g1.setAttribute("aria-label",t[4]);mn.setAttribute("aria-label",t[5]);mx.setAttribute("aria-label",t[6]);l2.textContent=t[7];g2.setAttribute("aria-label",t[7]);th.forEach(function(b,i){b.textContent=t[8+i]});
  cur=0;lock=false;tick();paint()}
 new MutationObserver(function(){setTimeout(build,0)}).observe(chips,{childList:true});

@@ -21,6 +21,9 @@
 .rb-g button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--bg);font-weight:600}
 .rb-g output{min-width:52px;text-align:center;font-size:17px;color:var(--mute)}
 html.has-rb body{padding-bottom:calc(63px + env(safe-area-inset-bottom,0px))}
-#out .blk{scroll-margin-top:4px;overflow-wrap:break-word}
-@media(min-width:900px){#out .blk{scroll-margin-top:66px}}
-@media print{.rb{display:none}html.has-rb body{padding-bottom:0}}
+#out .blk,#out .step{scroll-margin-top:4px;overflow-wrap:break-word}
+@media(min-width:900px){#out .blk,#out .step{scroll-margin-top:66px}}
+.rb-up{float:right;width:44px;height:44px;margin:0 0 4px 10px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--red);font:600 20px/1 Georgia,serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.rb-up:hover{border-color:var(--red)}
+.rb .rb-ls .rb-top{color:var(--red);font-weight:600;border-bottom:1px solid var(--line);border-radius:0}
+@media print{.rb,.rb-up{display:none}html.has-rb body{padding-bottom:0}}
