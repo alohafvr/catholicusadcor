@@ -70,6 +70,7 @@ html body .ctl .wrap{grid-template-columns:minmax(0,1fr) 50px;gap:18px 12px;padd
 html body .seg button{min-height:58px;font-size:16.5px;line-height:1.2;padding:8px 6px}
 html body .seg{grid-template-columns:repeat(3,auto)}
 html body .seg small{display:none}
+html[lang=de] body .seg button{hyphens:auto;-webkit-hyphens:auto}
 html:is([lang=de],[lang=la]) body .seg button{font-size:15px;padding:8px 4px}
 html body label.sel{grid-column:1;font-size:15.5px;gap:6px}
 html body select{height:50px;font-size:18px;padding:0 12px;border-radius:10px}
