@@ -1,0 +1,26 @@
+/* C2C: barra de leitura (onde estamos, letra, claro/escuro) */
+.rb{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);color:var(--ink);border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(0,0,0,.14);padding-bottom:env(safe-area-inset-bottom,0)}
+.rb[hidden],.rb [hidden]{display:none}
+.rb-in{max-width:760px;margin:0 auto;padding:7px 10px;display:grid;grid-template-columns:48px minmax(0,1fr) 48px 52px;gap:6px;align-items:center}
+.rb button{font:inherit;color:var(--red);background:transparent;border:1px solid transparent;border-radius:10px;min-height:48px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.rb .rb-a{font-size:30px;line-height:1;border-color:var(--line);background:var(--bg)}
+.rb button:disabled{opacity:.35;cursor:default}
+.rb .rb-w{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;padding:2px 6px}
+.rb-w b{max-width:100%;font-weight:600;font-size:18px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rb-w span{font-size:14px;color:var(--mute)}
+.rb .rb-t{border-color:var(--line);background:var(--bg);font-size:21px;font-weight:600}
+.rb button[aria-expanded=true]{border-color:var(--red)}
+.rb-pn{max-width:760px;margin:0 auto;padding:12px 14px;border-bottom:1px solid var(--line);max-height:min(62vh,460px);overflow-y:auto;overscroll-behavior:contain}
+.rb-ls{list-style:none;margin:0;padding:0}
+.rb-ls button{width:100%;text-align:left;padding:8px 12px;font-size:18px;color:var(--ink)}
+.rb-ls button[aria-current]{background:var(--bordo);color:var(--bg);font-weight:600}
+.rb-r{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0;flex-wrap:wrap}
+.rb-r>span{font-size:17px}
+.rb-g{display:flex;gap:8px;align-items:center}
+.rb-g button{min-width:52px;padding:0 14px;border-color:var(--line);background:var(--bg);font-size:17px}
+.rb-g button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--bg);font-weight:600}
+.rb-g output{min-width:52px;text-align:center;font-size:17px;color:var(--mute)}
+html.has-rb body{padding-bottom:calc(63px + env(safe-area-inset-bottom,0px))}
+#out .blk{scroll-margin-top:4px;overflow-wrap:break-word}
+@media(min-width:900px){#out .blk{scroll-margin-top:66px}}
+@media print{.rb{display:none}html.has-rb body{padding-bottom:0}}

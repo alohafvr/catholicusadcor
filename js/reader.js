@@ -1,0 +1,57 @@
+/* C2C: barra de leitura (onde estamos, letra, claro/escuro) */
+(function(){
+var D=document,R=D.documentElement,out=D.getElementById("out"),chips=D.getElementById("chips");if(!out||!chips)return;
+var T={
+pt:["Parte anterior","Próxima parte","Partes da Missa","Letra e cores","Tamanho da letra","Diminuir a letra","Aumentar a letra","Fundo","Automático","Claro","Escuro"],
+en:["Previous part","Next part","Parts of the Mass","Text and colours","Text size","Smaller text","Larger text","Background","Automatic","Light","Dark"],
+es:["Parte anterior","Parte siguiente","Partes de la Misa","Letra y colores","Tamaño de la letra","Reducir la letra","Aumentar la letra","Fondo","Automático","Claro","Oscuro"],
+it:["Parte precedente","Parte successiva","Parti della Messa","Testo e colori","Dimensione del testo","Riduci il testo","Ingrandisci il testo","Sfondo","Automatico","Chiaro","Scuro"],
+fr:["Partie précédente","Partie suivante","Parties de la messe","Texte et couleurs","Taille du texte","Réduire le texte","Agrandir le texte","Fond","Automatique","Clair","Sombre"],
+de:["Vorheriger Teil","Nächster Teil","Teile der Messe","Schrift und Farben","Schriftgröße","Schrift verkleinern","Schrift vergrößern","Hintergrund","Automatisch","Hell","Dunkel"],
+pl:["Poprzednia część","Następna część","Części Mszy","Tekst i kolory","Wielkość liter","Zmniejsz litery","Powiększ litery","Tło","Automatyczne","Jasne","Ciemne"],
+la:["Pars prior","Pars sequens","Partes Missæ","Litteræ et colores","Magnitudo litterarum","Litteras minue","Litteras auge","Color paginæ","Sponte","Clarus","Obscurus"],
+el:["Προηγούμενο μέρος","Επόμενο μέρος","Μέρη","Γράμματα και χρώματα","Μέγεθος γραμμάτων","Μικρότερα γράμματα","Μεγαλύτερα γράμματα","Φόντο","Αυτόματο","Φωτεινό","Σκούρο"]};
+var FS=[.9,1,1.15,1.3,1.5,1.75,2],cfg={fs:1,th:""};
+try{var o=JSON.parse(localStorage.getItem("c2c-ler")||"{}");if(FS.indexOf(o.fs)>=0)cfg.fs=o.fs;if(o.th==="light"||o.th==="dark")cfg.th=o.th}catch(e){}
+function E(t,c,p){var e=D.createElement(t);if(t==="button")e.type="button";if(c)e.className=c;if(p)p.appendChild(e);return e}
+var bar=E("div","rb");bar.hidden=true;bar.setAttribute("role","region");
+var pl=E("div","rb-pn",bar),ls=E("ul","rb-ls",pl);pl.hidden=true;pl.id="rb-ls";
+var pt=E("div","rb-pn",bar);pt.hidden=true;pt.id="rb-pt";
+var r1=E("div","rb-r",pt),l1=E("span","",r1),g1=E("div","rb-g",r1),mn=E("button","",g1),val=E("output","",g1),mx=E("button","",g1);mn.textContent="A−";mx.textContent="A+";g1.setAttribute("role","group");val.setAttribute("aria-live","polite");
+var r2=E("div","rb-r",pt),l2=E("span","",r2),g2=E("div","rb-g",r2);g2.setAttribute("role","group");
+var th=["","light","dark"].map(function(v){var b=E("button","",g2);b.onclick=function(){cfg.th=v;apply();save()};b.v=v;return b});
+var row=E("div","rb-in",bar),pv=E("button","rb-a",row),wh=E("button","rb-w",row),nx=E("button","rb-a",row),aa=E("button","rb-t",row);
+pv.textContent="‹";nx.textContent="›";aa.textContent="Aa";var nm=E("b","",wh),ct=E("span","",wh);
+wh.setAttribute("aria-controls","rb-ls");aa.setAttribute("aria-controls","rb-pt");D.body.appendChild(bar);
+var S=[],cur=0,lock=false,raf=0;
+function save(){try{localStorage.setItem("c2c-ler",JSON.stringify(cfg))}catch(e){}}
+function apply(){R.style.setProperty("--fs",cfg.fs);if(cfg.th)R.dataset.theme=cfg.th;else delete R.dataset.theme;
+ val.textContent=Math.round(cfg.fs*100)+" %";mn.disabled=cfg.fs===FS[0];mx.disabled=cfg.fs===FS[FS.length-1];th.forEach(function(b){b.setAttribute("aria-pressed",b.v===cfg.th)})}
+/* a linha que se lê fica no mesmo lugar quando a letra muda */
+function size(n){var i=FS.indexOf(cfg.fs)+n;if(i<0||i>=FS.length)return;var a=null,t=0,q=out.querySelectorAll("p,h2,h3");
+ if(out.getBoundingClientRect().top<0)for(var k=0;k<q.length;k++){var r=q[k].getBoundingClientRect();if(r.height&&r.bottom>0){a=q[k];t=r.top;break}}
+ cfg.fs=FS[i];apply();save();if(a)scrollBy({top:a.getBoundingClientRect().top-t,behavior:"instant"});tick()}
+mn.onclick=function(){size(-1)};mx.onclick=function(){size(1)};
+function paint(){if(!S.length)return;nm.textContent=S[cur].n;ct.textContent=(cur+1)+" / "+S.length;pv.disabled=cur===0;nx.disabled=cur===S.length-1;
+ ls.querySelectorAll("button").forEach(function(b,i){if(i===cur)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")})}
+function tick(){raf=0;if(lock||!S.length)return;var y=innerHeight*.35,c=0;
+ for(var i=0;i<S.length;i++)if(S[i].e.getBoundingClientRect().top<=y)c=i;
+ if(c!==cur){cur=c;paint()}}
+function go(i){if(i<0||i>=S.length)return;cur=i;lock=true;paint();S[i].e.scrollIntoView({behavior:"instant",block:"start"})}
+["wheel","touchmove","keydown","mousedown"].forEach(function(n){addEventListener(n,function(e){if(e.target.nodeType&&bar.contains(e.target))return;lock=false},{passive:true})});
+addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(tick)},{passive:true});addEventListener("resize",tick);
+pv.onclick=function(){go(cur-1)};nx.onclick=function(){go(cur+1)};
+function open(p){[[pl,wh],[pt,aa]].forEach(function(x){var s=x[0]===p&&x[0].hidden;x[0].hidden=!s;x[1].setAttribute("aria-expanded",s)});
+ if(p===pl&&!pl.hidden){var c=ls.querySelector("[aria-current]");if(c)pl.scrollTop=c.offsetTop-pl.offsetTop-80}}
+wh.onclick=function(){open(pl)};aa.onclick=function(){open(pt)};
+D.addEventListener("click",function(e){if(!bar.contains(e.target))open(null)});
+D.addEventListener("keydown",function(e){if(e.key==="Escape"&&(!pl.hidden||!pt.hidden)){var b=pl.hidden?aa:wh;open(null);b.focus()}});
+function build(){var t=T[R.lang.slice(0,2)]||T.en;S=[];ls.textContent="";
+ chips.querySelectorAll('a[href^="#"]').forEach(function(a){var e=D.getElementById(a.getAttribute("href").slice(1));if(!e)return;var i=S.length;S.push({e:e,n:a.textContent});
+  var b=E("button","",E("li","",ls));b.textContent=a.textContent;b.onclick=function(){open(null);go(i);wh.focus({preventScroll:true})}});
+ bar.hidden=!S.length;R.classList.toggle("has-rb",!!S.length);if(!S.length)return;
+ bar.setAttribute("aria-label",t[2]);pv.setAttribute("aria-label",t[0]);nx.setAttribute("aria-label",t[1]);wh.title=t[2];aa.setAttribute("aria-label",t[3]);aa.title=t[3];
+ l1.textContent=t[4];g1.setAttribute("aria-label",t[4]);mn.setAttribute("aria-label",t[5]);mx.setAttribute("aria-label",t[6]);l2.textContent=t[7];g2.setAttribute("aria-label",t[7]);th.forEach(function(b,i){b.textContent=t[8+i]});
+ cur=0;lock=false;tick();paint()}
+new MutationObserver(function(){setTimeout(build,0)}).observe(chips,{childList:true});
+apply();open(null);build()})();
