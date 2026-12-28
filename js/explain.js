@@ -8,5 +8,5 @@ if(s)window.scrollTo(0,pn[i].getBoundingClientRect().top+window.pageYOffset-24)}
 tb.forEach(function(b,k){b.onclick=function(){go(k)};b.onkeydown=function(e){var d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(d){e.preventDefault();go((k+d+5)%5);tb[cur].focus()}}});
 mv.forEach(function(g,k){g.addEventListener("click",function(){go(k,1)})});
 pv.onclick=function(){go(cur-1,1)};nx.onclick=function(){go(cur+1,1)};go(0)})();
-/* pv: exploded chalice, pieces spread apart when first seen */
-(function(){var s=document.querySelector('.pv-xa svg');if(!s||!('IntersectionObserver' in window))return;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;s.classList.add('pre');var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();requestAnimationFrame(function(){requestAnimationFrame(function(){s.classList.remove('pre')})})}},{threshold:.25});o.observe(s)})();
+/* cx: exploded drawing, pieces spread apart when first seen */
+(function(){var s=document.querySelector('.xm-cxa svg');if(!s||!('IntersectionObserver' in window))return;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;s.classList.add('pre');var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();setTimeout(function(){s.classList.remove('pre')},120)}},{threshold:.2});o.observe(s)})();
