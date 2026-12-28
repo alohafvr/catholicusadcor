@@ -1,0 +1,81 @@
+S_light|Lucernarium
+S_gloria|Gloria et Epistola
+S_baptism|Liturgia baptismalis
+s|Textus antiquus: Præconium paschale
+a.h|Initium Vigiliæ: lucernarium
+a.r1|Luminaria ecclesiæ exstinguuntur. Extra ecclesiam populus circa ignem congregatur, candelas nondum accensas gestans.
+a.r2|Sacerdos breviter explicat noctem hanc, in qua Dominus de morte transivit ad vitam, et ignem novum benedicit.
+a.f|Deus, qui per Fílium tuum claritátis tuæ ignem fidélibus contulísti, novum hunc ignem ✠ sanctífica, et concéde nobis, ita per hæc festa paschália cæléstibus desidériis inflammári, ut ad perpétuæ claritátis, puris méntibus, valeámus festa pertíngere. Per Christum Dóminum nostrum.
+c.h|Cereus paschalis
+c.r1|Sacerdos in cereo incidit crucem, litteras Græcas Α et Ω et numeros anni currentis.
+c.1|Christus heri et hódie, Princípium et Finis, Alpha et Omega. Ipsíus sunt témpora et sǽcula. Ipsi glória et impérium per univérsa æternitátis sǽcula. Amen.
+c.r2|Potest quinque grana incensi in modum crucis infigere.
+c.2|Per sua sancta vúlnera gloriósa custódiat et consérvet nos Christus Dóminus. Amen.
+c.r3|Cereum de igne novo accendit.
+c.3|Lumen Christi glorióse resurgéntis díssipet ténebras cordis et mentis.
+p.h|Processio
+p.r1|Diaconus vel sacerdos cereum accensum fert, omnes sequuntur in ecclesiam. Ter consistit, cereum elevat et cantat:
+p.v|Lumen Christi.
+p.a|Deo grátias.
+p.r2|Post secundam vicem omnes candelas suas de cereo accendunt; post tertiam accenduntur luminaria ecclesiæ.
+x.h|Præconium paschale (Exsultet)
+x.r1|Omnes stant, candelas accensas tenentes. Exstat etiam forma brevior.
+x.r4|Quæ sequuntur omittuntur, si laicus cantat:
+x.1|Exsúltet jam angélica turba cælórum: exsúltent divína mystéria: et pro tanti Regis victória tuba ínsonet salutáris.
+x.2|Gáudeat et tellus tantis irradiáta fulgóribus: et, ætérni Regis splendóre illustráta, totíus orbis se séntiat amisísse calíginem.
+x.3|Lætétur et mater Ecclésia, tanti lúminis adornáta fulgóribus: et magnis populórum vócibus hæc aula resúltet.
+x.4|Quaprópter astántes vos, fratres caríssimi, ad tam miram hujus sancti lúminis claritátem, una mecum, quæso, Dei omnipoténtis misericórdiam invocáte. Ut, qui me non meis méritis intra Levitárum númerum dignátus est aggregáre, lúminis sui claritátem infúndens, cérei hujus laudem implére perfíciat.
+x.5|Vere dignum et justum est, invisíbilem Deum Patrem omnipoténtem Filiúmque ejus unigénitum, Dóminum nostrum Jesum Christum, toto cordis ac mentis afféctu et vocis ministério personáre.
+x.6|Qui pro nobis ætérno Patri Adæ débitum solvit, et véteris piáculi cautiónem pio cruóre detérsit.
+x.7|Hæc sunt enim festa paschália, in quibus verus ille Agnus occíditur, cujus sánguine postes fidélium consecrántur.
+x.8|Hæc nox est, in qua primum patres nostros, fílios Israel edúctos de Ægýpto, Mare Rubrum sicco vestígio transíre fecísti.
+x.9|Hæc ígitur nox est, quæ peccatórum ténebras colúmnæ illuminatióne purgávit.
+x.10|Hæc nox est, quæ hódie per univérsum mundum in Christo credéntes, a vítiis sǽculi et calígine peccatórum segregátos, reddit grátiæ, sóciat sanctitáti.
+x.11|Hæc nox est, in qua, destrúctis vínculis mortis, Christus ab ínferis victor ascéndit. Nihil enim nobis nasci prófuit, nisi rédimi profuísset.
+x.12|O mira circa nos tuæ pietátis dignátio! O inæstimábilis diléctio caritátis: ut servum redímeres, Fílium tradidísti!
+x.13|O certe necessárium Adæ peccátum, quod Christi morte delétum est! O felix culpa, quæ talem ac tantum méruit habére Redemptórem!
+x.14|O vere beáta nox, quæ sola méruit scire tempus et horam, in qua Christus ab ínferis resurréxit!
+x.15|Hæc nox est, de qua scriptum est: Et nox sicut dies illuminábitur: et nox illuminátio mea in delíciis meis.
+x.16|Hujus ígitur sanctificátio noctis fugat scélera, culpas lavat: et reddit innocéntiam lapsis et mæstis lætítiam. Fugat ódia, concórdiam parat et curvat impéria.
+x.17|In hujus ígitur noctis grátia, súscipe, sancte Pater, laudis hujus sacrifícium vespertínum, quod tibi in hac cérei oblatióne sollémni, per ministrórum manus de opéribus apum, sacrosáncta reddit Ecclésia.
+x.18|Sed jam colúmnæ hujus præcónia nóvimus, quam in honórem Dei rútilans ignis accéndit. Qui, licet sit divísus in partes, mutuáti tamen lúminis detriménta non novit. Alitur enim liquántibus ceris, quas in substántiam pretiósæ hujus lámpadis apis mater edúxit.
+x.19|O vere beáta nox, in qua terrénis cæléstia, humánis divína jungúntur!
+x.20|Orámus ergo te, Dómine, ut céreus iste in honórem tui nóminis consecrátus, ad noctis hujus calíginem destruéndam, indefíciens persevéret.
+x.21|Et in odórem suavitátis accéptus, supérnis lumináribus misceátur. Flammas ejus lúcifer matutínus invéniat: ille, inquam, lúcifer, qui nescit occásum:
+x.22|Christus Fílius tuus, qui, regréssus ab ínferis, humáno géneri serénus illúxit, et tecum vivit et regnat in sǽcula sæculórum.
+w.r|Candelæ exstinguuntur et omnes sedent. Sacerdos populum invitat ad audiendam historiam salutis. Septem sunt lectiones Veteris Testamenti; ob rationes pastorales numerus minui potest, sed tres saltem leguntur, et lectio Exodi numquam omittitur.
+o.t|Oratio post lectionem
+g.r|Post ultimam lectionem Veteris Testamenti accenduntur cerei altaris. Sacerdos intonat Glória et, secundum locorum consuetudines, pulsantur campanæ.
+b.h|Liturgia baptismalis
+b.r|Si adsunt baptizandi, ad fontem accedunt et cantantur Litaniæ. Si neque baptizandi adsunt neque fons benedicitur, Litaniæ omittuntur.
+l.1|Sancta María, Mater Dei; sancte Míchael; sancti Angeli Dei; sancte Joánnes Baptísta; sancte Joseph;
+l.2|sancti Petre et Paule; sancte Andréa; sancte Joánnes; sancta María Magdaléna; sancte Stéphane; sancte Ignáti Antiochéne; sancte Laurénti; sanctæ Perpétua et Felícitas; sancta Agnes;
+l.3|sancte Gregóri; sancte Augustíne; sancte Athanási; sancte Basíli; sancte Martíne; sancte Benedícte; sancti Francísce et Domínice; sancte Francísce Xavier; sancte Joánnes María Vianney; sancta Catharína Senénsis; sancta Terésia a Jesu; omnes Sancti et Sanctæ Dei:
+l.a|ora pro nobis.
+l.4|Propítius esto; ab omni malo; ab omni peccáto; a morte perpétua; per incarnatiónem tuam; per mortem et resurrectiónem tuam; per effusiónem Spíritus Sancti:
+l.b|líbera nos, Dómine.
+l.5|Peccatóres; ut hos eléctos per grátiam Baptísmi regeneráre dignéris; Jesu, Fili Dei vivi:
+l.c|te rogámus, audi nos.
+l.6|Christe, audi nos.
+l.7|Christe, exáudi nos.
+q.h|Benedictio aquæ
+q.r1|Sacerdos memorat aquam in historia salutis: creationem, diluvium, Mare Rubrum, Jordanem, latus Christi apertum. Potest cereum in aquam demittere, petens ut Spiritus Sanctus descendat.
+q.t|Benedictio aquæ baptismalis
+q.r2|Cereus de aqua tollitur et populus acclamat:
+q.a|Benedícite, fontes, Dómino, laudáte et superexaltáte eum in sǽcula.
+q.r3|Si adsunt baptizandi, nunc baptizantur; adulti etiam Confirmationem recipiunt. Si non adsunt, sacerdos aquam benedicit ad populum aspergendum.
+n.h|Renovatio promissionum baptismalium
+n.r|Omnes stant, candelas accensas tenentes. Aliæ quoque formulæ abrenuntiationis adhiberi possunt.
+n.1|Abrenuntiátis Sátanæ?
+n.a|Abrenúntio.
+n.2|Et ómnibus opéribus ejus?
+n.3|Et ómnibus pompis ejus?
+n.4|Créditis in Deum Patrem omnipoténtem, creatórem cæli et terræ?
+n.c|Credo.
+n.5|Créditis in Jesum Christum, Fílium ejus únicum, Dóminum nostrum, natum ex María Vírgine, passum et sepúltum, qui a mórtuis resurréxit et sedet ad déxteram Patris?
+n.6|Créditis in Spíritum Sanctum, sanctam Ecclésiam cathólicam, sanctórum communiónem, remissiónem peccatórum, carnis resurrectiónem et vitam ætérnam?
+n.7|Et Deus omnípotens, Pater Dómini nostri Jesu Christi, qui nos regenerávit ex aqua et Spíritu Sancto, quique nobis dedit remissiónem peccatórum, ipse nos custódiat grátia sua, in Christo Jesu Dómino nostro, in vitam ætérnam.
+v.h|Aspersio
+v.r1|Sacerdos populum aqua benedicta aspergit, dum omnes cantant:
+v.a|Vidi aquam egrediéntem de templo, a látere dextro, allelúia: et omnes, ad quos pervénit aqua ista, salvi facti sunt, et dicent: allelúia, allelúia.
+v.r2|Credo omittitur. Sequitur oratio universalis, quam neophyti primum participant.

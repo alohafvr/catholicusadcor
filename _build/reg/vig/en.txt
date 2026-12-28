@@ -1,0 +1,81 @@
+S_light|Service of light
+S_gloria|Gloria and Epistle
+S_baptism|Liturgy of Baptism
+s|C2C translation from the Latin
+a.h|The Vigil begins: the light
+a.r1|The lights of the church are out. Outside, the people gather around a fire, holding candles that are not yet lit.
+a.r2|The priest says briefly what this night means, when the Lord passed from death to life, and he blesses the new fire.
+a.f|O God, who through your Son gave the faithful the fire of your brightness, make holy ✠ this new fire, and grant that this Easter feast may so kindle in us the longing for heaven that we may come, pure in mind, to the feast of unending light. Through Christ our Lord.
+c.h|The Paschal candle
+c.r1|The priest cuts into the candle a cross, the Greek letters Α and Ω, and the numbers of the year.
+c.1|Christ yesterday and today, the Beginning and the End, the Alpha and the Omega. To him belong time and the ages; to him be glory and power through all the ages of eternity. Amen.
+c.r2|He may set five grains of incense in the candle in the form of a cross.
+c.2|Through his holy and glorious wounds may Christ the Lord guard us and keep us. Amen.
+c.r3|He lights the candle from the new fire.
+c.3|May the light of Christ, rising in glory, scatter the darkness of heart and mind.
+p.h|Procession
+p.r1|The deacon or the priest carries the lighted candle, and all follow him into the church. Three times he stops, lifts the candle and sings:
+p.v|The Light of Christ.
+p.a|Thanks be to God.
+p.r2|After the second time, all light their candles from the Paschal candle and pass on the flame. After the third, the lights of the church are lit.
+x.h|The Easter Proclamation (Exsultet)
+x.r1|All stand, holding lighted candles. There is also a shorter form.
+x.r4|The next part is left out if the singer is not an ordained minister:
+x.1|Let the throng of angels in heaven now rejoice; let the mysteries of God be glad; and for the victory of so great a King let the trumpet of salvation ring out.
+x.2|Let the earth rejoice as well, bathed in such radiance; lit up by the splendour of the everlasting King, let it know that the darkness has left the whole world.
+x.3|Let Mother Church be joyful too, adorned with the brightness of so great a light, and let this place resound with the great voices of the peoples.
+x.4|And so, dearest brothers and sisters, who stand before the wondrous clearness of this holy light, call with me, I ask you, upon the mercy of almighty God: that he who, through no merit of mine, was pleased to count me among his ministers, may pour into me the brightness of his light and let me complete the praise of this candle.
+x.5|Truly it is fitting and right to proclaim, with all the love of heart and mind and with the service of the voice, the unseen God, the almighty Father, and his only-begotten Son, our Lord Jesus Christ.
+x.6|For us he paid Adam’s debt to the eternal Father, and with the blood he shed in love he wiped away the bond of the ancient sin.
+x.7|This is the feast of the Passover, in which the true Lamb is slain, whose blood hallows the doorposts of the faithful.
+x.8|This is the night in which, long ago, you led our fathers, the children of Israel, out of Egypt and made them pass dry-shod over the Red Sea.
+x.9|This is the night that swept away the darkness of sin with the light of the pillar of fire.
+x.10|This is the night that today, all over the earth, parts those who believe in Christ from the vices of the world and the gloom of sin, gives them back to grace and joins them to holiness.
+x.11|This is the night in which Christ undid the chains of death and went up in victory from the realm of the dead. To be born would have been no use to us, if we had not been redeemed.
+x.12|How wonderful the kindness with which you stooped to us! How priceless the tenderness of your love: to redeem a slave, you handed over your Son!
+x.13|O sin of Adam, needful indeed, which the death of Christ blotted out! O happy fault, which was worthy to have such and so great a Redeemer!
+x.14|O night truly blessed, which alone was worthy to know the time and the hour when Christ rose from the realm of the dead!
+x.15|This is the night of which it is written: And the night shall be as bright as day, and the night is my light in my delights.
+x.16|The holiness of this night drives out crimes and washes faults away; it gives innocence back to the fallen and joy to the sorrowful; it banishes hatred, prepares concord and bows down empires.
+x.17|In the grace of this night, then, holy Father, receive the evening sacrifice of this praise, which the holy Church offers you by the hands of her ministers in the solemn offering of this candle, the work of bees.
+x.18|Now we know what this pillar proclaims, which the glowing fire kindles in honour of God. Though it is divided into parts, the flame loses nothing by lending its light, for it feeds on the melting wax that the mother bee brought forth to make this precious lamp.
+x.19|O night truly blessed, in which heaven is joined to earth, and the divine to the human!
+x.20|And so we pray to you, Lord: let this candle, hallowed in honour of your name, go on burning without fail, to do away with the darkness of this night.
+x.21|Welcomed as a sweet fragrance, let it mingle with the lights of heaven. May the morning star find its flame alight: that star which knows no setting,
+x.22|Christ your Son, who, coming back from the realm of the dead, shone serene upon the human race, and lives and reigns with you for ever and ever.
+w.r|The candles are put out and all sit. The priest invites the people to listen to the history of salvation. There are seven readings from the Old Testament; for pastoral reasons there may be fewer, but at least three, and the one from Exodus is never left out.
+o.t|Prayer after the reading
+g.r|After the last reading from the Old Testament, the altar candles are lit. The priest intones the Gloria and, according to local custom, the bells are rung.
+b.h|Liturgy of Baptism
+b.r|If there are baptisms, those to be baptized come to the font and the litany is sung. If there is no one to be baptized and the font is not blessed, the litany is left out.
+l.1|Holy Mary, Mother of God; Saint Michael; Holy Angels of God; Saint John the Baptist; Saint Joseph;
+l.2|Saint Peter and Saint Paul; Saint Andrew; Saint John; Saint Mary Magdalene; Saint Stephen; Saint Ignatius of Antioch; Saint Lawrence; Saint Perpetua and Saint Felicity; Saint Agnes;
+l.3|Saint Gregory; Saint Augustine; Saint Athanasius; Saint Basil; Saint Martin; Saint Benedict; Saint Francis and Saint Dominic; Saint Francis Xavier; Saint John Vianney; Saint Catherine of Siena; Saint Teresa of Jesus; all holy men and women, Saints of God:
+l.a|pray for us.
+l.4|Lord, be merciful; from all evil; from every sin; from everlasting death; by your Incarnation; by your Death and Resurrection; by the outpouring of the Holy Spirit:
+l.b|Lord, deliver us, we pray.
+l.5|Be merciful to us sinners; bring these chosen ones to new birth through the grace of Baptism; Jesus, Son of the living God:
+l.c|Lord, we ask you, hear our prayer.
+l.6|Christ, hear us.
+l.7|Christ, graciously hear us.
+q.h|Blessing of water
+q.r1|The priest recalls water in the history of salvation: creation, the flood, the Red Sea, the Jordan and the open side of Christ. He may lower the candle into the water, asking that the Holy Spirit come down upon it.
+q.t|Blessing of baptismal water
+q.r2|The candle is lifted out of the water, and the people acclaim:
+q.a|Springs of water, bless the Lord; praise and exalt him above all for ever.
+q.r3|If there are baptisms, they are celebrated now; adults also receive Confirmation. If there are none, the priest blesses the water for sprinkling the people.
+n.h|Renewal of baptismal promises
+n.r|All stand, holding lighted candles. The priest may use other words for the renunciations.
+n.1|Do you renounce Satan?
+n.a|I do.
+n.2|And all his works?
+n.3|And all his empty show?
+n.4|Do you believe in God, the Father almighty, Creator of heaven and earth?
+n.c|I do.
+n.5|Do you believe in Jesus Christ, his only Son, our Lord, who was born of the Virgin Mary, suffered and was buried, rose again from the dead and is seated at the right hand of the Father?
+n.6|Do you believe in the Holy Spirit, the holy Catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body, and life everlasting?
+n.7|And may almighty God, the Father of our Lord Jesus Christ, who gave us new birth from water and the Holy Spirit and forgave us our sins, keep us by his grace in Christ Jesus our Lord, for eternal life.
+v.h|Sprinkling
+v.r1|The priest sprinkles the people with the blessed water, while all sing this antiphon or another baptismal chant:
+v.a|I saw water flowing from the temple, from its right side, alleluia; and all to whom this water came were saved, and they shall say: alleluia, alleluia.
+v.r2|The Creed is left out. The universal prayer follows, in which the newly baptized take part for the first time.

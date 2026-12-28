@@ -1,0 +1,81 @@
+S_light|Liturgia światła
+S_gloria|Gloria i Epistoła
+S_baptism|Liturgia chrzcielna
+s|Przekład C2C z łaciny
+a.h|Początek Wigilii: światło
+a.r1|Światła w kościele są zgaszone. Na zewnątrz lud gromadzi się wokół ogniska, trzymając niezapalone jeszcze świece.
+a.r2|Kapłan krótko wyjaśnia sens tej nocy, w której Pan przeszedł ze śmierci do życia, i błogosławi nowy ogień.
+a.f|Boże, który przez Twojego Syna dałeś wiernym ogień Twojej jasności, uświęć ✠ ten nowy ogień i spraw, aby te święta paschalne rozpaliły w nas takie pragnienie nieba, byśmy z czystym sercem doszli do świąt światłości bez końca. Przez Chrystusa, Pana naszego.
+c.h|Paschał
+c.r1|Kapłan żłobi na paschale krzyż, greckie litery Α i Ω oraz cyfry bieżącego roku.
+c.1|Chrystus wczoraj i dziś, początek i koniec, Alfa i Omega. Do Niego należą czas i wieki; Jemu chwała i panowanie przez wszystkie wieki wieczności. Amen.
+c.r2|Może umieścić w paschale pięć ziaren kadzidła w kształcie krzyża.
+c.2|Przez swoje święte, chwalebne rany niech nas strzeże i zachowuje Chrystus Pan. Amen.
+c.r3|Zapala paschał od nowego ognia.
+c.3|Światło Chrystusa, który chwalebnie zmartwychwstaje, niech rozproszy ciemności serca i umysłu.
+p.h|Procesja
+p.r1|Diakon lub kapłan niesie zapalony paschał, a wszyscy idą za nim do kościoła. Trzy razy zatrzymuje się, podnosi paschał i śpiewa:
+p.v|Światło Chrystusa.
+p.a|Bogu niech będą dzięki.
+p.r2|Po drugim razie wszyscy zapalają świece od paschału i podają sobie płomień. Po trzecim zapala się światła w kościele.
+x.h|Orędzie wielkanocne (Exsultet)
+x.r1|Wszyscy stoją z zapalonymi świecami. Istnieje także forma krótsza.
+x.r4|Poniższy fragment opuszcza się, jeśli śpiewa osoba bez święceń:
+x.1|Niech się już raduje w niebiosach rzesza aniołów, niech się radują Boże tajemnice, a na zwycięstwo tak wielkiego Króla niech zabrzmi trąba zbawienia.
+x.2|Niech się cieszy także ziemia, zalana takim blaskiem, i oświecona jasnością wiecznego Króla niech poczuje, że ciemność opuściła cały świat.
+x.3|Niech się weseli i Kościół, nasza matka, przyozdobiony blaskiem tak wielkiego światła, a to miejsce niech rozbrzmiewa potężnymi głosami ludów.
+x.4|Dlatego, najdrożsi bracia i siostry, którzy stoicie tu wobec przedziwnej jasności tego świętego światła, wzywajcie razem ze mną, proszę, miłosierdzia Boga wszechmogącego, aby Ten, który bez mojej zasługi raczył zaliczyć mnie do swoich sług, wlał we mnie jasność swego światła i pozwolił mi dopełnić pochwały tej świecy.
+x.5|Prawdziwie godne to i słuszne, abyśmy z całą miłością serca i umysłu i posługą głosu sławili niewidzialnego Boga, Ojca wszechmogącego, i Jego jednorodzonego Syna, naszego Pana Jezusa Chrystusa.
+x.6|On za nas spłacił wiecznemu Ojcu dług Adama i krwią przelaną z miłości zmazał wyrok za dawną winę.
+x.7|Oto święta Paschy, w których zostaje zabity prawdziwy Baranek, a Jego krew uświęca drzwi wierzących.
+x.8|Oto noc, w której niegdyś wywiodłeś z Egiptu naszych ojców, synów Izraela, i przeprowadziłeś ich suchą stopą przez Morze Czerwone.
+x.9|Oto noc, która światłem ognistego słupa zmiotła ciemności grzechów.
+x.10|Oto noc, która dziś na całej ziemi oddziela wierzących w Chrystusa od występków świata i od mroku grzechu, przywraca ich łasce i łączy ze świętością.
+x.11|Oto noc, w której Chrystus rozwiązał więzy śmierci i jako zwycięzca wyszedł z otchłani. Na nic by się nam nie zdało narodzić, gdybyśmy nie zostali odkupieni.
+x.12|O przedziwna dobroci, z jaką pochyliłeś się nad nami! O bezcenna czułości Twojej miłości: aby odkupić sługę, wydałeś Syna!
+x.13|O grzechu Adama, zaiste konieczny, który zmazała śmierć Chrystusa! O szczęśliwa wino, która zasłużyłaś mieć takiego i tak wielkiego Odkupiciela!
+x.14|O nocy prawdziwie szczęśliwa, jedyna, która zasłużyłaś znać czas i godzinę, gdy Chrystus powstał z otchłani!
+x.15|Oto noc, o której napisano: A noc zajaśnieje jak dzień i noc jest światłem moim w rozkoszach moich.
+x.16|Świętość tej nocy przepędza zbrodnie i obmywa winy; upadłym przywraca niewinność, a smutnym radość; wypędza nienawiść, przygotowuje zgodę i zgina mocarstwa.
+x.17|W łasce tej nocy przyjmij więc, Ojcze święty, wieczorną ofiarę tej chwały, którą święty Kościół składa Ci przez ręce swoich sług w uroczystym darze tej świecy, pracy pszczół.
+x.18|Znamy już orędzie tej kolumny, którą lśniący ogień zapala na cześć Boga. Choć się dzieli, niczego nie traci, gdy użycza swego światła, bo karmi się topniejącym woskiem, który wydała pszczoła matka, aby powstała ta cenna lampa.
+x.19|O nocy prawdziwie szczęśliwa, w której niebo łączy się z ziemią, a to, co Boże, z tym, co ludzkie!
+x.20|Prosimy Cię zatem, Panie: niech ta świeca, poświęcona na cześć Twojego imienia, płonie nieustannie, aby zniszczyć mrok tej nocy.
+x.21|Przyjęta jako miła woń, niech się zmiesza ze światłami nieba. Niech jej płomień zastanie jeszcze gwiazda poranna: ta gwiazda, która nie zna zachodu,
+x.22|Chrystus, Twój Syn, który powrócił z otchłani i pogodnie zajaśniał ludzkości, i z Tobą żyje i króluje na wieki wieków.
+w.r|Gasi się świece i wszyscy siadają. Kapłan zaprasza do słuchania historii zbawienia. Jest siedem czytań ze Starego Testamentu; z powodów duszpasterskich może ich być mniej, ale co najmniej trzy, a czytania z Księgi Wyjścia nigdy się nie opuszcza.
+o.t|Modlitwa po czytaniu
+g.r|Po ostatnim czytaniu ze Starego Testamentu zapala się świece na ołtarzu. Kapłan intonuje Gloria i zgodnie z miejscowym zwyczajem biją dzwony.
+b.h|Liturgia chrzcielna
+b.r|Jeśli są chrzty, przyjmujący chrzest podchodzą do chrzcielnicy i śpiewa się litanię. Jeśli nie ma chrztów i nie błogosławi się chrzcielnicy, litanię się opuszcza.
+l.1|Święta Maryjo, Matko Boża; święty Michale; święci Aniołowie Boży; święty Janie Chrzcicielu; święty Józefie;
+l.2|święci Piotrze i Pawle; święty Andrzeju; święty Janie; święta Mario Magdaleno; święty Szczepanie; święty Ignacy Antiocheński; święty Wawrzyńcze; święte Perpetuo i Felicyto; święta Agnieszko;
+l.3|święty Grzegorzu; święty Augustynie; święty Atanazy; święty Bazyli; święty Marcinie; święty Benedykcie; święci Franciszku i Dominiku; święty Franciszku Ksawery; święty Janie Mario Vianneyu; święta Katarzyno Sieneńska; święta Tereso od Jezusa; wszyscy święci i święte Boże:
+l.a|módl się za nami. / módlcie się za nami.
+l.4|Bądź nam miłościw; od wszelkiego zła; od każdego grzechu; od śmierci wiecznej; przez Twoje wcielenie; przez Twoją śmierć i zmartwychwstanie; przez zesłanie Ducha Świętego:
+l.b|wybaw nas, Panie.
+l.5|My, grzesznicy; abyś tych wybranych odrodził łaską chrztu; Jezu, Synu Boga żywego:
+l.c|Ciebie prosimy, wysłuchaj nas, Panie.
+l.6|Chryste, usłysz nas.
+l.7|Chryste, wysłuchaj nas.
+q.h|Błogosławieństwo wody
+q.r1|Kapłan przypomina wodę w historii zbawienia: stworzenie, potop, Morze Czerwone, Jordan i otwarty bok Chrystusa. Może zanurzyć paschał w wodzie, prosząc, aby zstąpił na nią Duch Święty.
+q.t|Błogosławieństwo wody chrzcielnej
+q.r2|Wyjmuje się paschał z wody, a lud woła:
+q.a|Źródła wód, błogosławcie Pana, chwalcie Go i wywyższajcie na wieki.
+q.r3|Jeśli są chrzty, udziela się ich teraz; dorośli przyjmują także bierzmowanie. Jeśli ich nie ma, kapłan błogosławi wodę do pokropienia ludu.
+n.h|Odnowienie przyrzeczeń chrzcielnych
+n.r|Wszyscy stoją z zapalonymi świecami. Kapłan może użyć innych formuł wyrzeczenia.
+n.1|Czy wyrzekacie się szatana?
+n.a|Wyrzekam się.
+n.2|I wszystkich spraw jego?
+n.3|I wszystkich pokus jego?
+n.4|Czy wierzycie w Boga, Ojca wszechmogącego, Stworzyciela nieba i ziemi?
+n.c|Wierzę.
+n.5|Czy wierzycie w Jezusa Chrystusa, Jego jedynego Syna, a naszego Pana, który narodził się z Maryi Dziewicy, został umęczony i pogrzebany, powstał z martwych i zasiada po prawicy Ojca?
+n.6|Czy wierzycie w Ducha Świętego, święty Kościół katolicki, świętych obcowanie, odpuszczenie grzechów, zmartwychwstanie ciała i życie wieczne?
+n.7|A Bóg wszechmogący, Ojciec naszego Pana Jezusa Chrystusa, który nas odrodził z wody i z Ducha Świętego i odpuścił nam grzechy, niech nas strzeże swoją łaską w Chrystusie Jezusie, naszym Panu, na życie wieczne.
+v.h|Pokropienie
+v.r1|Kapłan kropi lud pobłogosławioną wodą, a wszyscy śpiewają tę antyfonę lub inną pieśń chrzcielną:
+v.a|Ujrzałem wodę wypływającą ze świątyni, z prawej strony, alleluja; a wszyscy, do których dotarła ta woda, zostali zbawieni i powiedzą: alleluja, alleluja.
+v.r2|Opuszcza się Credo. Następuje modlitwa powszechna, w której nowo ochrzczeni uczestniczą po raz pierwszy.

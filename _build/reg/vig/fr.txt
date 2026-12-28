@@ -1,0 +1,81 @@
+S_light|Office de la lumière
+S_gloria|Gloria et Épître
+S_baptism|Liturgie baptismale
+s|Traduction C2C du latin
+a.h|Début de la Vigile : la lumière
+a.r1|Les lumières de l’église sont éteintes. Dehors, le peuple se rassemble autour d’un feu, avec des cierges encore éteints.
+a.r2|Le prêtre explique en peu de mots le sens de cette nuit, où le Seigneur est passé de la mort à la vie, et il bénit le feu nouveau.
+a.f|Ô Dieu, qui as donné aux fidèles, par ton Fils, le feu de ta clarté, sanctifie ✠ ce feu nouveau, et accorde-nous que ces fêtes pascales allument en nous un tel désir du ciel que nous parvenions, l’âme pure, aux fêtes de la clarté sans fin. Par le Christ notre Seigneur.
+c.h|Cierge pascal
+c.r1|Le prêtre grave sur le cierge une croix, les lettres grecques Α et Ω et les chiffres de l’année.
+c.1|Le Christ hier et aujourd’hui, commencement et fin, Alpha et Oméga. À lui le temps et les siècles ; à lui la gloire et la puissance dans tous les siècles de l’éternité. Amen.
+c.r2|Il peut fixer dans le cierge cinq grains d’encens en forme de croix.
+c.2|Par ses saintes plaies glorieuses, que le Christ Seigneur nous garde et nous protège. Amen.
+c.r3|Il allume le cierge au feu nouveau.
+c.3|Que la lumière du Christ, qui ressuscite glorieux, dissipe les ténèbres du cœur et de l’esprit.
+p.h|Procession
+p.r1|Le diacre ou le prêtre porte le cierge allumé et tous le suivent dans l’église. Trois fois il s’arrête, élève le cierge et chante :
+p.v|Lumière du Christ.
+p.a|Nous rendons grâce à Dieu.
+p.r2|Après la deuxième fois, tous allument leur cierge au cierge pascal et se transmettent la flamme. Après la troisième, on allume les lumières de l’église.
+x.h|Annonce de la Pâque (Exsultet)
+x.r1|Tous sont debout, le cierge allumé à la main. Il existe aussi une forme plus brève.
+x.r4|On omet ce qui suit si le chantre n’est pas un ministre ordonné :
+x.1|Qu’exulte désormais dans les cieux la foule des anges ; qu’exultent les mystères divins, et que, pour la victoire d’un si grand Roi, retentisse la trompette du salut.
+x.2|Que la terre aussi se réjouisse, inondée d’une telle clarté ; illuminée par la splendeur du Roi éternel, qu’elle sente que l’obscurité a quitté le monde entier.
+x.3|Que la mère Église soit dans la joie, parée de l’éclat d’une si grande lumière, et que ce lieu résonne des grandes voix des peuples.
+x.4|C’est pourquoi, frères très chers, qui vous tenez devant l’admirable clarté de cette sainte lumière, invoquez avec moi, je vous le demande, la miséricorde du Dieu tout-puissant : lui qui, sans mérite de ma part, a daigné me compter parmi ses ministres, qu’il répande en moi la clarté de sa lumière et me donne d’accomplir la louange de ce cierge.
+x.5|Il est vraiment digne et juste de proclamer, de toute l’ardeur du cœur et de l’esprit et par le service de la voix, le Dieu invisible, Père tout-puissant, et son Fils unique, notre Seigneur Jésus Christ.
+x.6|Pour nous, il a payé au Père éternel la dette d’Adam, et du sang versé par amour il a effacé la sentence de la faute ancienne.
+x.7|Voici les fêtes de la Pâque, où est immolé le véritable Agneau, dont le sang consacre les portes des fidèles.
+x.8|Voici la nuit où jadis tu as fait sortir d’Égypte nos pères, les fils d’Israël, et leur as fait passer à pied sec la mer Rouge.
+x.9|Voici la nuit qui, par la lumière de la colonne de feu, a balayé les ténèbres du péché.
+x.10|Voici la nuit qui aujourd’hui, par toute la terre, sépare des vices du monde et de l’obscurité du péché ceux qui croient au Christ, les rend à la grâce et les unit à la sainteté.
+x.11|Voici la nuit où le Christ, ayant défait les liens de la mort, est remonté victorieux du séjour des morts. Il ne nous aurait servi à rien de naître, si nous n’avions été rachetés.
+x.12|Ô bonté admirable avec laquelle tu t’es penché vers nous ! Ô tendresse inestimable de ton amour : pour racheter le serviteur, tu as livré le Fils !
+x.13|Ô péché d’Adam, certes nécessaire, que la mort du Christ a effacé ! Ô heureuse faute, qui a mérité d’avoir un tel et si grand Rédempteur !
+x.14|Ô nuit vraiment heureuse, qui seule a mérité de savoir le temps et l’heure où le Christ est ressuscité du séjour des morts !
+x.15|Voici la nuit dont il est écrit : Et la nuit brillera comme le jour, et la nuit est ma lumière dans mes délices.
+x.16|La sainteté de cette nuit met les crimes en fuite et lave les fautes ; elle rend l’innocence à ceux qui sont tombés et la joie aux affligés ; elle chasse les haines, prépare la concorde et fait plier les empires.
+x.17|En la grâce de cette nuit, reçois donc, Père saint, le sacrifice du soir de cette louange, que la sainte Église te présente par les mains de ses ministres dans l’offrande solennelle de ce cierge, travail des abeilles.
+x.18|Nous connaissons maintenant l’annonce de cette colonne, que le feu rutilant allume en l’honneur de Dieu. Bien que partagé, il ne perd rien à prêter sa lumière, car il se nourrit de la cire qui fond et que la mère abeille a produite pour former cette précieuse lampe.
+x.19|Ô nuit vraiment heureuse, où le ciel s’unit à la terre et le divin à l’humain !
+x.20|Nous te prions donc, Seigneur : que ce cierge, consacré en l’honneur de ton nom, continue de brûler sans faiblir pour détruire l’obscurité de cette nuit.
+x.21|Accueilli comme un parfum suave, qu’il se mêle aux lumières du ciel. Que l’étoile du matin trouve encore sa flamme : cette étoile qui ne connaît pas de couchant,
+x.22|le Christ, ton Fils, qui, revenu du séjour des morts, a brillé, serein, sur le genre humain, et qui vit et règne avec toi pour les siècles des siècles.
+w.r|On éteint les cierges et tous s’assoient. Le prêtre invite à écouter l’histoire du salut. Il y a sept lectures de l’Ancien Testament ; pour des raisons pastorales, il peut y en avoir moins, mais au moins trois, et celle de l’Exode n’est jamais omise.
+o.t|Prière après la lecture
+g.r|Après la dernière lecture de l’Ancien Testament, on allume les cierges de l’autel. Le prêtre entonne le Gloria et, selon l’usage du lieu, on sonne les cloches.
+b.h|Liturgie baptismale
+b.r|S’il y a des baptêmes, ceux qui vont être baptisés s’approchent de la fontaine et l’on chante les litanies. S’il n’y a pas de baptême et que l’on ne bénit pas la fontaine, on omet les litanies.
+l.1|Sainte Marie, Mère de Dieu ; saint Michel ; saints anges de Dieu ; saint Jean Baptiste ; saint Joseph ;
+l.2|saint Pierre et saint Paul ; saint André ; saint Jean ; sainte Marie Madeleine ; saint Étienne ; saint Ignace d’Antioche ; saint Laurent ; sainte Perpétue et sainte Félicité ; sainte Agnès ;
+l.3|saint Grégoire ; saint Augustin ; saint Athanase ; saint Basile ; saint Martin ; saint Benoît ; saint François et saint Dominique ; saint François Xavier ; saint Jean-Marie Vianney ; sainte Catherine de Sienne ; sainte Thérèse d’Avila ; vous tous, saints et saintes de Dieu :
+l.a|priez pour nous.
+l.4|Montre-toi favorable ; de tout mal ; de tout péché ; de la mort éternelle ; par ton incarnation ; par ta mort et ta résurrection ; par le don de l’Esprit Saint :
+l.b|délivre-nous, Seigneur.
+l.5|Nous qui sommes pécheurs ; pour que tu fasses renaître ces élus par la grâce du Baptême ; Jésus, Fils du Dieu vivant :
+l.c|de grâce, écoute-nous.
+l.6|Ô Christ, écoute-nous.
+l.7|Ô Christ, exauce-nous.
+q.h|Bénédiction de l’eau
+q.r1|Le prêtre rappelle l’eau dans l’histoire du salut : la création, le déluge, la mer Rouge, le Jourdain et le côté ouvert du Christ. Il peut plonger le cierge dans l’eau, en demandant que l’Esprit Saint descende sur elle.
+q.t|Bénédiction de l’eau baptismale
+q.r2|On retire le cierge de l’eau et le peuple acclame :
+q.a|Sources des eaux, bénissez le Seigneur ; louez-le et exaltez-le à jamais.
+q.r3|S’il y a des baptêmes, on les célèbre maintenant ; les adultes reçoivent aussi la Confirmation. S’il n’y en a pas, le prêtre bénit l’eau pour l’aspersion du peuple.
+n.h|Renouvellement des promesses du Baptême
+n.r|Tous sont debout, le cierge allumé à la main. Le prêtre peut employer d’autres formules pour la renonciation.
+n.1|Rejetez-vous Satan ?
+n.a|Oui, je le rejette.
+n.2|Et toutes ses œuvres ?
+n.3|Et toutes ses séductions ?
+n.4|Croyez-vous en Dieu, le Père tout-puissant, créateur du ciel et de la terre ?
+n.c|Je crois.
+n.5|Croyez-vous en Jésus Christ, son Fils unique, notre Seigneur, qui est né de la Vierge Marie, a souffert et a été enseveli, est ressuscité d’entre les morts et est assis à la droite du Père ?
+n.6|Croyez-vous en l’Esprit Saint, à la sainte Église catholique, à la communion des saints, au pardon des péchés, à la résurrection de la chair et à la vie éternelle ?
+n.7|Et que Dieu tout-puissant, Père de notre Seigneur Jésus Christ, qui nous a fait renaître de l’eau et de l’Esprit Saint et nous a donné le pardon des péchés, nous garde par sa grâce, dans le Christ Jésus notre Seigneur, pour la vie éternelle.
+v.h|Aspersion
+v.r1|Le prêtre asperge le peuple d’eau bénite, tandis que tous chantent cette antienne ou un autre chant baptismal :
+v.a|J’ai vu l’eau sortir du temple, du côté droit, alléluia ; et tous ceux que cette eau a atteints ont été sauvés, et ils diront : alléluia, alléluia.
+v.r2|On omet le Credo. Suit la prière universelle, à laquelle les nouveaux baptisés prennent part pour la première fois.

@@ -1,0 +1,81 @@
+S_light|Lucernario
+S_gloria|Gloria y Epístola
+S_baptism|Liturgia bautismal
+s|Traducción C2C del latín
+a.h|Comienzo de la Vigilia: la luz
+a.r1|Las luces de la iglesia están apagadas. Fuera, el pueblo se reúne alrededor de una hoguera, con las velas todavía apagadas.
+a.r2|El sacerdote explica brevemente el sentido de esta noche, en que el Señor pasó de la muerte a la vida, y bendice el fuego nuevo.
+a.f|Oh Dios, que por tu Hijo diste a los fieles el fuego de tu claridad, santifica ✠ este fuego nuevo y concédenos que estas fiestas pascuales enciendan en nosotros tal deseo del cielo que lleguemos, con el alma limpia, a las fiestas de la claridad eterna. Por Cristo, nuestro Señor.
+c.h|Cirio pascual
+c.r1|El sacerdote graba en el cirio una cruz, las letras griegas Α y Ω y las cifras del año.
+c.1|Cristo ayer y hoy, principio y fin, Alfa y Omega. Suyos son el tiempo y los siglos; a él la gloria y el poder por todos los siglos de la eternidad. Amén.
+c.r2|Puede clavar en el cirio cinco granos de incienso en forma de cruz.
+c.2|Por sus santas llagas gloriosas nos proteja y nos guarde Cristo el Señor. Amén.
+c.r3|Enciende el cirio con el fuego nuevo.
+c.3|La luz de Cristo, que resucita glorioso, disipe las tinieblas del corazón y de la mente.
+p.h|Procesión
+p.r1|El diácono o el sacerdote lleva el cirio encendido y todos lo siguen al interior de la iglesia. Tres veces se detiene, eleva el cirio y canta:
+p.v|Luz de Cristo.
+p.a|Demos gracias a Dios.
+p.r2|Después de la segunda vez, todos encienden sus velas en el cirio y se pasan la llama unos a otros. Después de la tercera se encienden las luces de la iglesia.
+x.h|Pregón pascual (Exsultet)
+x.r1|Todos de pie, con las velas encendidas. Existe también una forma más breve.
+x.r4|Lo que sigue se omite si quien canta no es ministro ordenado:
+x.1|Exulte ya en los cielos la multitud de los ángeles; exulten los misterios divinos, y por la victoria de tan gran Rey resuene la trompeta de la salvación.
+x.2|Alégrese también la tierra, inundada de tanta claridad, y, alumbrada por el esplendor del Rey eterno, sienta que la oscuridad ha dejado el mundo entero.
+x.3|Alégrese también la madre Iglesia, adornada con los fulgores de luz tan grande, y resuene este recinto con las grandes voces de los pueblos.
+x.4|Por eso, queridos hermanos, que estáis aquí ante la admirable claridad de esta santa luz, invocad conmigo, os lo ruego, la misericordia de Dios todopoderoso, para que él, que sin mérito mío se dignó contarme entre sus ministros, derrame en mí la claridad de su luz y me haga cantar por entero la alabanza de este cirio.
+x.5|Es verdaderamente digno y justo proclamar, con todo el afecto del corazón y de la mente y con el servicio de la voz, al Dios invisible, Padre omnipotente, y a su Hijo unigénito, nuestro Señor Jesucristo.
+x.6|Él pagó por nosotros al eterno Padre la deuda de Adán, y con la sangre derramada por amor borró la sentencia de la antigua culpa.
+x.7|Estas son las fiestas de la Pascua, en que es inmolado el verdadero Cordero, cuya sangre consagra las puertas de los fieles.
+x.8|Esta es la noche en que antaño sacaste de Egipto a nuestros padres, los hijos de Israel, y los hiciste atravesar a pie enjuto el mar Rojo.
+x.9|Esta es la noche que, con la luz de la columna de fuego, barrió las tinieblas del pecado.
+x.10|Esta es la noche que hoy, por toda la tierra, aparta de los vicios del mundo y de la oscuridad del pecado a los que creen en Cristo, los devuelve a la gracia y los une a la santidad.
+x.11|Esta es la noche en que Cristo, deshechos los lazos de la muerte, subió victorioso del lugar de los muertos. De nada nos habría servido nacer si no hubiéramos sido redimidos.
+x.12|¡Oh admirable bondad con que te inclinaste hacia nosotros! ¡Oh inestimable ternura de tu amor: para redimir al siervo entregaste al Hijo!
+x.13|¡Oh pecado de Adán, ciertamente necesario, que la muerte de Cristo borró! ¡Oh feliz culpa, que mereció tener tal y tan grande Redentor!
+x.14|¡Oh noche verdaderamente feliz, la única que mereció saber el tiempo y la hora en que Cristo resurgió del lugar de los muertos!
+x.15|Esta es la noche de la que está escrito: Y la noche brillará como el día, y la noche es mi luz en mis delicias.
+x.16|La santidad de esta noche ahuyenta los crímenes y lava las culpas; devuelve la inocencia a los caídos y la alegría a los tristes; expulsa los odios, prepara la concordia y doblega los imperios.
+x.17|En la gracia de esta noche recibe, Padre santo, el sacrificio vespertino de esta alabanza, que la santa Iglesia te presenta por manos de sus ministros en la ofrenda solemne de este cirio, trabajo de las abejas.
+x.18|Ya conocemos el anuncio de esta columna, que el fuego rutilante enciende en honor de Dios. Aunque dividido en partes, nada pierde al prestar su luz, porque se alimenta de la cera derretida que la madre abeja produjo para formar esta preciosa lámpara.
+x.19|¡Oh noche verdaderamente feliz, en que el cielo se une a la tierra y lo divino a lo humano!
+x.20|Por eso te pedimos, Señor, que este cirio, consagrado en honor de tu nombre, siga ardiendo sin apagarse, para destruir la oscuridad de esta noche.
+x.21|Aceptado como suave perfume, se mezcle con las luces del cielo. Que el lucero de la mañana encuentre todavía encendida su llama: aquel lucero que no conoce ocaso,
+x.22|Cristo, tu Hijo, que al volver del lugar de los muertos brilló sereno sobre el género humano, y vive y reina contigo por los siglos de los siglos.
+w.r|Se apagan las velas y todos se sientan. El sacerdote invita a escuchar la historia de la salvación. Son siete lecturas del Antiguo Testamento; por razones pastorales pueden ser menos, pero al menos tres, y la del Éxodo no se omite nunca.
+o.t|Oración después de la lectura
+g.r|Después de la última lectura del Antiguo Testamento se encienden las velas del altar. El sacerdote entona el Gloria y, según la costumbre del lugar, se tocan las campanas.
+b.h|Liturgia bautismal
+b.r|Si hay bautizos, los que van a ser bautizados se acercan a la fuente y se cantan las letanías. Si no hay bautizos ni se bendice la fuente, se omiten las letanías.
+l.1|Santa María, Madre de Dios; san Miguel; santos ángeles de Dios; san Juan Bautista; san José;
+l.2|santos Pedro y Pablo; san Andrés; san Juan; santa María Magdalena; san Esteban; san Ignacio de Antioquía; san Lorenzo; santas Perpetua y Felicidad; santa Inés;
+l.3|san Gregorio; san Agustín; san Atanasio; san Basilio; san Martín; san Benito; santos Francisco y Domingo; san Francisco Javier; san Juan María Vianney; santa Catalina de Siena; santa Teresa de Jesús; santos y santas de Dios:
+l.a|ruega por nosotros.
+l.4|Muéstrate propicio; de todo mal; de todo pecado; de la muerte eterna; por tu encarnación; por tu muerte y resurrección; por el envío del Espíritu Santo:
+l.b|líbranos, Señor.
+l.5|Nosotros, que somos pecadores; para que hagas renacer a estos elegidos por la gracia del Bautismo; Jesús, Hijo de Dios vivo:
+l.c|te rogamos, óyenos.
+l.6|Cristo, óyenos.
+l.7|Cristo, escúchanos.
+q.h|Bendición del agua
+q.r1|El sacerdote recuerda el agua en la historia de la salvación: la creación, el diluvio, el mar Rojo, el Jordán y el costado abierto de Cristo. Puede sumergir el cirio en el agua, pidiendo que el Espíritu Santo descienda sobre ella.
+q.t|Bendición del agua bautismal
+q.r2|Se saca el cirio del agua y el pueblo aclama:
+q.a|Manantiales, bendecid al Señor, ensalzadlo con himnos por los siglos.
+q.r3|Si hay bautizos, se celebran ahora; los adultos reciben también la Confirmación. Si no los hay, el sacerdote bendice el agua para la aspersión del pueblo.
+n.h|Renovación de las promesas del Bautismo
+n.r|Todos de pie, con las velas encendidas. El sacerdote puede usar otras fórmulas para las renuncias.
+n.1|¿Renunciáis a Satanás?
+n.a|Sí, renuncio.
+n.2|¿Y a todas sus obras?
+n.3|¿Y a todas sus seducciones?
+n.4|¿Creéis en Dios, Padre todopoderoso, creador del cielo y de la tierra?
+n.c|Sí, creo.
+n.5|¿Creéis en Jesucristo, su único Hijo, nuestro Señor, que nació de la Virgen María, padeció y fue sepultado, resucitó de entre los muertos y está sentado a la derecha del Padre?
+n.6|¿Creéis en el Espíritu Santo, en la santa Iglesia católica, en la comunión de los santos, en el perdón de los pecados, en la resurrección de la carne y en la vida eterna?
+n.7|Y que Dios todopoderoso, Padre de nuestro Señor Jesucristo, que nos hizo renacer del agua y del Espíritu Santo y nos dio el perdón de los pecados, nos guarde con su gracia, en Cristo Jesús, nuestro Señor, para la vida eterna.
+v.h|Aspersión
+v.r1|El sacerdote rocía al pueblo con el agua bendita, mientras todos cantan esta antífona u otro canto bautismal:
+v.a|Vi el agua que salía del templo, del lado derecho, aleluya; y todos aquellos a quienes llegó esta agua se salvaron y dirán: aleluya, aleluya.
+v.r2|Se omite el Credo. Sigue la oración universal, en la que los recién bautizados participan por primera vez.

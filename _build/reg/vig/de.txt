@@ -1,0 +1,81 @@
+S_light|Lichtfeier
+S_gloria|Gloria und Epistel
+S_baptism|Tauffeier
+s|C2C-Übersetzung aus dem Lateinischen
+a.h|Beginn der Osternacht: das Licht
+a.r1|Die Lichter der Kirche sind gelöscht. Draußen versammelt sich das Volk um ein Feuer, die Kerzen in der Hand brennen noch nicht.
+a.r2|Der Priester erklärt kurz den Sinn dieser Nacht, in der der Herr vom Tod zum Leben hinübergegangen ist, und segnet das neue Feuer.
+a.f|O Gott, durch deinen Sohn hast du den Gläubigen das Feuer deiner Klarheit gebracht. Heilige ✠ dieses neue Feuer und gib, dass dieses Osterfest in uns eine solche Sehnsucht nach dem Himmel entfacht, dass wir mit reinem Herzen zum Fest des unvergänglichen Lichtes gelangen. Durch Christus, unseren Herrn.
+c.h|Osterkerze
+c.r1|Der Priester ritzt in die Kerze ein Kreuz, die griechischen Buchstaben Α und Ω und die Ziffern der Jahreszahl.
+c.1|Christus gestern und heute, Anfang und Ende, Alpha und Omega. Ihm gehören die Zeit und die Jahrhunderte; ihm sei die Herrlichkeit und die Macht durch alle Zeiten der Ewigkeit. Amen.
+c.r2|Er kann fünf Weihrauchkörner in Form eines Kreuzes in die Kerze einfügen.
+c.2|Durch seine heiligen, glorreichen Wunden behüte und bewahre uns Christus, der Herr. Amen.
+c.r3|Er entzündet die Kerze am neuen Feuer.
+c.3|Das Licht Christi, der in Herrlichkeit aufersteht, vertreibe das Dunkel aus Herz und Sinn.
+p.h|Prozession
+p.r1|Der Diakon oder der Priester trägt die brennende Kerze, und alle folgen ihm in die Kirche. Dreimal bleibt er stehen, erhebt die Kerze und singt (oft lateinisch: Lumen Christi – Deo gratias):
+p.v|Christus, das Licht.
+p.a|Dank sei Gott.
+p.r2|Nach dem zweiten Ruf entzünden alle ihre Kerzen an der Osterkerze und geben das Licht weiter. Nach dem dritten Ruf werden die Lichter der Kirche angezündet.
+x.h|Osterlob (Exsultet)
+x.r1|Alle stehen mit brennenden Kerzen. Es gibt auch eine kürzere Form.
+x.r4|Das Folgende entfällt, wenn kein geweihter Amtsträger singt:
+x.1|Es jauchze nun in den Himmeln die Schar der Engel, es jauchzen die göttlichen Geheimnisse, und zum Sieg eines so großen Königs erklinge die Posaune des Heils.
+x.2|Auch die Erde freue sich, überstrahlt von solchem Glanz; erleuchtet vom Licht des ewigen Königs, spüre sie, dass die Finsternis vom ganzen Erdkreis gewichen ist.
+x.3|Es freue sich auch die Mutter Kirche, geschmückt mit dem Glanz eines so großen Lichtes, und dieser Raum halle wider von den mächtigen Stimmen der Völker.
+x.4|Darum, liebste Brüder und Schwestern, die ihr hier vor der wunderbaren Klarheit dieses heiligen Lichtes steht, ruft mit mir, ich bitte euch, die Barmherzigkeit des allmächtigen Gottes an: Er, der mich ohne mein Verdienst unter seine Diener aufgenommen hat, gieße die Klarheit seines Lichtes in mich ein und lasse mich das Lob dieser Kerze vollenden.
+x.5|Es ist wahrhaft würdig und recht, mit der ganzen Liebe des Herzens und des Geistes und mit dem Dienst der Stimme den unsichtbaren Gott, den allmächtigen Vater, zu verkünden und seinen eingeborenen Sohn, unseren Herrn Jesus Christus.
+x.6|Er hat für uns beim ewigen Vater die Schuld Adams bezahlt und mit dem Blut, das er aus Liebe vergossen hat, den Schuldspruch der alten Sünde ausgelöscht.
+x.7|Dies ist das Fest der Ostern, an dem das wahre Lamm geschlachtet wird, dessen Blut die Türpfosten der Gläubigen heiligt.
+x.8|Dies ist die Nacht, in der du einst unsere Väter, die Söhne Israels, aus Ägypten herausgeführt und trockenen Fußes durch das Rote Meer geleitet hast.
+x.9|Dies ist die Nacht, die mit dem Licht der Feuersäule die Finsternis der Sünden hinweggefegt hat.
+x.10|Dies ist die Nacht, die heute auf der ganzen Erde alle, die an Christus glauben, von den Lastern der Welt und vom Dunkel der Sünde trennt, sie der Gnade zurückgibt und mit der Heiligkeit verbindet.
+x.11|Dies ist die Nacht, in der Christus die Fesseln des Todes gelöst hat und als Sieger aus dem Reich der Toten heraufgestiegen ist. Geboren zu sein hätte uns nichts genützt, wären wir nicht erlöst worden.
+x.12|O wunderbare Güte, mit der du dich zu uns herabgeneigt hast! O unschätzbare Zärtlichkeit deiner Liebe: Um den Knecht zu erlösen, hast du den Sohn hingegeben!
+x.13|O gewiss notwendige Sünde Adams, die der Tod Christi getilgt hat! O selige Schuld, die einen solchen und so großen Erlöser zu haben verdiente!
+x.14|O wahrhaft selige Nacht, die allein die Zeit und die Stunde wissen durfte, in der Christus aus dem Reich der Toten erstanden ist!
+x.15|Dies ist die Nacht, von der geschrieben steht: Und die Nacht wird leuchten wie der Tag, und die Nacht ist mein Licht in meiner Wonne.
+x.16|Die Heiligkeit dieser Nacht verscheucht die Freveltaten und wäscht die Schuld ab; sie gibt den Gefallenen die Unschuld und den Betrübten die Freude zurück; sie vertreibt den Hass, bereitet die Eintracht und beugt die Reiche.
+x.17|In der Gnade dieser Nacht nimm also an, heiliger Vater, das Abendopfer dieses Lobes, das die heilige Kirche dir durch die Hände ihrer Diener darbringt in der feierlichen Gabe dieser Kerze, der Arbeit der Bienen.
+x.18|Schon kennen wir die Botschaft dieser Säule, die das leuchtende Feuer zur Ehre Gottes entzündet. Obwohl es sich teilt, verliert es nichts, wenn es sein Licht verleiht; denn es nährt sich vom schmelzenden Wachs, das die Mutter Biene hervorgebracht hat, um diese kostbare Leuchte zu bilden.
+x.19|O wahrhaft selige Nacht, in der sich der Himmel mit der Erde verbindet und das Göttliche mit dem Menschlichen!
+x.20|So bitten wir dich, Herr: Diese Kerze, zur Ehre deines Namens geweiht, brenne unvermindert weiter, um das Dunkel dieser Nacht zu vernichten.
+x.21|Als lieblicher Duft angenommen, mische sie sich unter die Lichter des Himmels. Noch brennend finde sie der Morgenstern: jener Stern, der keinen Untergang kennt,
+x.22|Christus, dein Sohn, der, aus dem Reich der Toten zurückgekehrt, dem Menschengeschlecht heiter aufgeleuchtet ist und mit dir lebt und herrscht in alle Ewigkeit.
+w.r|Die Kerzen werden gelöscht, und alle setzen sich. Der Priester lädt ein, die Geschichte des Heils zu hören. Es gibt sieben Lesungen aus dem Alten Testament; aus seelsorglichen Gründen können es weniger sein, mindestens aber drei, und die aus dem Buch Exodus entfällt nie.
+o.t|Gebet nach der Lesung
+g.r|Nach der letzten Lesung aus dem Alten Testament werden die Altarkerzen entzündet. Der Priester stimmt das Gloria an, und je nach Ortsbrauch läuten die Glocken.
+b.h|Tauffeier
+b.r|Wenn getauft wird, treten die Täuflinge an den Taufbrunnen, und die Litanei wird gesungen. Wird nicht getauft und der Taufbrunnen nicht gesegnet, entfällt die Litanei.
+l.1|Heilige Maria, Mutter Gottes; heiliger Michael; heilige Engel Gottes; heiliger Johannes der Täufer; heiliger Josef;
+l.2|heiliger Petrus und heiliger Paulus; heiliger Andreas; heiliger Johannes; heilige Maria Magdalena; heiliger Stephanus; heiliger Ignatius von Antiochien; heiliger Laurentius; heilige Perpetua und heilige Felizitas; heilige Agnes;
+l.3|heiliger Gregor; heiliger Augustinus; heiliger Athanasius; heiliger Basilius; heiliger Martin; heiliger Benedikt; heiliger Franziskus und heiliger Dominikus; heiliger Franz Xaver; heiliger Johannes Maria Vianney; heilige Katharina von Siena; heilige Teresa von Jesus; alle Heiligen Gottes:
+l.a|bitte für uns. / bittet für uns.
+l.4|Sei uns gnädig; von allem Bösen; von aller Sünde; vom ewigen Tod; durch deine Menschwerdung; durch deinen Tod und deine Auferstehung; durch die Sendung des Heiligen Geistes:
+l.b|Herr, befreie uns.
+l.5|Wir armen Sünder; schenke diesen Erwählten durch die Gnade der Taufe neues Leben; Jesus, Sohn des lebendigen Gottes:
+l.c|wir bitten dich, erhöre uns.
+l.6|Christus, höre uns.
+l.7|Christus, erhöre uns.
+q.h|Segnung des Wassers
+q.r1|Der Priester erinnert an das Wasser in der Heilsgeschichte: die Schöpfung, die Sintflut, das Rote Meer, den Jordan und die geöffnete Seite Christi. Er kann die Kerze in das Wasser senken und bittet, dass der Heilige Geist darauf herabkomme.
+q.t|Segnung des Taufwassers
+q.r2|Die Kerze wird aus dem Wasser gehoben, und das Volk ruft:
+q.a|Ihr Quellen, preist den Herrn, lobt und erhebt ihn in Ewigkeit.
+q.r3|Wenn getauft wird, geschieht es jetzt; Erwachsene empfangen auch die Firmung. Wird nicht getauft, segnet der Priester das Wasser zum Besprengen des Volkes.
+n.h|Erneuerung des Taufversprechens
+n.r|Alle stehen mit brennenden Kerzen. Der Priester kann für die Absage auch andere Worte wählen.
+n.1|Widersagt ihr dem Satan?
+n.a|Ich widersage.
+n.2|Und all seinen Werken?
+n.3|Und all seinen Verlockungen?
+n.4|Glaubt ihr an Gott, den Vater, den Allmächtigen, den Schöpfer des Himmels und der Erde?
+n.c|Ich glaube.
+n.5|Glaubt ihr an Jesus Christus, seinen eingeborenen Sohn, unseren Herrn, der geboren ist von der Jungfrau Maria, gelitten hat und begraben wurde, von den Toten auferstand und zur Rechten des Vaters sitzt?
+n.6|Glaubt ihr an den Heiligen Geist, die heilige katholische Kirche, die Gemeinschaft der Heiligen, die Vergebung der Sünden, die Auferstehung der Toten und das ewige Leben?
+n.7|Und der allmächtige Gott, der Vater unseres Herrn Jesus Christus, der uns aus dem Wasser und dem Heiligen Geist neu geboren und uns die Sünden vergeben hat, bewahre uns durch seine Gnade in Christus Jesus, unserem Herrn, zum ewigen Leben.
+v.h|Besprengung
+v.r1|Der Priester besprengt das Volk mit dem gesegneten Wasser, während alle diese Antiphon oder ein anderes Tauflied singen:
+v.a|Ich sah Wasser ausgehen vom Tempel, von der rechten Seite, Halleluja; und alle, zu denen dieses Wasser kam, wurden gerettet, und sie werden sagen: Halleluja, Halleluja.
+v.r2|Das Credo entfällt. Es folgen die Fürbitten, an denen die Neugetauften zum ersten Mal teilnehmen.

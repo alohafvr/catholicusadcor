@@ -1,0 +1,81 @@
+S_light|Lucernario
+S_gloria|Gloria ed Epistola
+S_baptism|Liturgia battesimale
+s|Traduzione C2C dal latino
+a.h|Inizio della Veglia: la luce
+a.r1|Le luci della chiesa sono spente. Fuori, il popolo si raccoglie attorno a un fuoco, con le candele ancora spente.
+a.r2|Il sacerdote spiega in breve il senso di questa notte, in cui il Signore passò dalla morte alla vita, e benedice il fuoco nuovo.
+a.f|O Dio, che per mezzo del tuo Figlio hai dato ai fedeli il fuoco della tua chiarezza, santifica ✠ questo fuoco nuovo e concedi che queste feste pasquali accendano in noi un tale desiderio del cielo, da farci giungere, con l’animo puro, alle feste della luce senza fine. Per Cristo nostro Signore.
+c.h|Cero pasquale
+c.r1|Il sacerdote incide sul cero una croce, le lettere greche Α e Ω e le cifre dell’anno.
+c.1|Cristo ieri e oggi, principio e fine, Alfa e Omega. A lui appartengono il tempo e i secoli; a lui la gloria e il potere per tutti i secoli dell’eternità. Amen.
+c.r2|Può infiggere nel cero cinque grani d’incenso in forma di croce.
+c.2|Per le sue sante piaghe gloriose ci custodisca e ci conservi Cristo Signore. Amen.
+c.r3|Accende il cero dal fuoco nuovo.
+c.3|La luce di Cristo, che risorge glorioso, disperda le tenebre del cuore e della mente.
+p.h|Processione
+p.r1|Il diacono o il sacerdote porta il cero acceso e tutti lo seguono in chiesa. Tre volte si ferma, innalza il cero e canta:
+p.v|La luce di Cristo.
+p.a|Rendiamo grazie a Dio.
+p.r2|Dopo la seconda volta tutti accendono le candele dal cero e si passano la fiamma. Dopo la terza si accendono le luci della chiesa.
+x.h|Annunzio pasquale (Exsultet)
+x.r1|Tutti in piedi, con le candele accese. Esiste anche una forma più breve.
+x.r4|La parte che segue si omette se chi canta non è un ministro ordinato:
+x.1|Esulti ormai nei cieli la schiera degli angeli; esultino i misteri divini, e per la vittoria di un così grande Re risuoni la tromba della salvezza.
+x.2|Si rallegri anche la terra, inondata di tanta chiarezza, e, illuminata dallo splendore del Re eterno, senta che l’oscurità ha lasciato il mondo intero.
+x.3|Si allieti anche la madre Chiesa, ornata dei fulgori di una luce così grande, e questo luogo risuoni delle grandi voci dei popoli.
+x.4|Perciò, fratelli carissimi, che state qui davanti alla mirabile chiarezza di questa santa luce, invocate con me, vi prego, la misericordia di Dio onnipotente, perché egli, che senza merito mio si è degnato di contarmi fra i suoi ministri, versi in me la chiarezza della sua luce e mi faccia cantare per intero la lode di questo cero.
+x.5|È veramente degno e giusto proclamare, con tutto l’affetto del cuore e della mente e con il servizio della voce, il Dio invisibile, Padre onnipotente, e il suo Figlio unigenito, il Signore nostro Gesù Cristo.
+x.6|Egli ha pagato per noi all’eterno Padre il debito di Adamo, e con il sangue sparso per amore ha cancellato la condanna della colpa antica.
+x.7|Queste sono le feste della Pasqua, in cui è immolato il vero Agnello, il cui sangue consacra le porte dei fedeli.
+x.8|Questa è la notte in cui un tempo hai fatto uscire dall’Egitto i nostri padri, i figli d’Israele, e li hai fatti passare a piedi asciutti il Mar Rosso.
+x.9|Questa è la notte che, con la luce della colonna di fuoco, ha spazzato via le tenebre del peccato.
+x.10|Questa è la notte che oggi, su tutta la terra, separa dai vizi del mondo e dall’oscurità del peccato quelli che credono in Cristo, li rende alla grazia e li unisce alla santità.
+x.11|Questa è la notte in cui Cristo, sciolti i lacci della morte, è salito vittorioso dagli inferi. A nulla ci sarebbe servito nascere, se non fossimo stati riscattati.
+x.12|O mirabile bontà con cui ti sei chinato su di noi! O inestimabile tenerezza del tuo amore: per riscattare il servo hai consegnato il Figlio!
+x.13|O peccato di Adamo, certo necessario, che la morte di Cristo ha cancellato! O colpa felice, che ha meritato di avere un tale e così grande Redentore!
+x.14|O notte veramente beata, la sola che ha meritato di sapere il tempo e l’ora in cui Cristo è risorto dagli inferi!
+x.15|Questa è la notte di cui è scritto: E la notte splenderà come il giorno, e la notte è mia luce nelle mie delizie.
+x.16|La santità di questa notte mette in fuga i delitti e lava le colpe; rende l’innocenza ai caduti e la gioia agli afflitti; scaccia gli odi, prepara la concordia e piega gli imperi.
+x.17|Nella grazia di questa notte ricevi, Padre santo, il sacrificio vespertino di questa lode, che la santa Chiesa ti presenta per le mani dei suoi ministri, nell’offerta solenne di questo cero, lavoro delle api.
+x.18|Ormai conosciamo l’annuncio di questa colonna, che il fuoco rutilante accende in onore di Dio. Pur diviso in parti, esso nulla perde nel prestare la sua luce, perché si nutre della cera che si scioglie, prodotta dall’ape madre per formare questa preziosa lampada.
+x.19|O notte veramente beata, in cui il cielo si unisce alla terra e il divino all’umano!
+x.20|Ti preghiamo dunque, Signore: questo cero, consacrato in onore del tuo nome, continui ad ardere senza spegnersi, per distruggere l’oscurità di questa notte.
+x.21|Accolto come soave profumo, si mescoli alle luci del cielo. Trovi ancora accesa la sua fiamma la stella del mattino: quella stella che non conosce tramonto,
+x.22|Cristo, tuo Figlio, che, tornato dagli inferi, ha brillato sereno sul genere umano, e vive e regna con te nei secoli dei secoli.
+w.r|Si spengono le candele e tutti siedono. Il sacerdote invita ad ascoltare la storia della salvezza. Le letture dell’Antico Testamento sono sette; per ragioni pastorali possono essere meno, ma almeno tre, e quella dell’Esodo non si omette mai.
+o.t|Orazione dopo la lettura
+g.r|Dopo l’ultima lettura dell’Antico Testamento si accendono le candele dell’altare. Il sacerdote intona il Gloria e, secondo l’uso del luogo, si suonano le campane.
+b.h|Liturgia battesimale
+b.r|Se ci sono battesimi, i battezzandi si avvicinano al fonte e si cantano le litanie. Se non ci sono battesimi e non si benedice il fonte, le litanie si omettono.
+l.1|Santa Maria, Madre di Dio; san Michele; santi angeli di Dio; san Giovanni Battista; san Giuseppe;
+l.2|santi Pietro e Paolo; sant’Andrea; san Giovanni; santa Maria Maddalena; santo Stefano; sant’Ignazio di Antiochia; san Lorenzo; sante Perpetua e Felicita; sant’Agnese;
+l.3|san Gregorio; sant’Agostino; sant’Atanasio; san Basilio; san Martino; san Benedetto; santi Francesco e Domenico; san Francesco Saverio; san Giovanni Maria Vianney; santa Caterina da Siena; santa Teresa di Gesù; santi e sante di Dio:
+l.a|prega per noi.
+l.4|Nella tua misericordia; da ogni male; da ogni peccato; dalla morte eterna; per la tua incarnazione; per la tua morte e risurrezione; per il dono dello Spirito Santo:
+l.b|salvaci, Signore.
+l.5|Noi peccatori; perché tu faccia rinascere questi eletti con la grazia del Battesimo; Gesù, Figlio del Dio vivente:
+l.c|ascoltaci, Signore.
+l.6|Cristo, ascoltaci.
+l.7|Cristo, esaudiscici.
+q.h|Benedizione dell’acqua
+q.r1|Il sacerdote ricorda l’acqua nella storia della salvezza: la creazione, il diluvio, il Mar Rosso, il Giordano e il fianco aperto di Cristo. Può immergere il cero nell’acqua, chiedendo che lo Spirito Santo discenda su di essa.
+q.t|Benedizione dell’acqua battesimale
+q.r2|Il cero è tolto dall’acqua e il popolo acclama:
+q.a|Sorgenti delle acque, benedite il Signore: lodatelo ed esaltatelo nei secoli.
+q.r3|Se ci sono battesimi, si celebrano ora; gli adulti ricevono anche la Confermazione. Se non ce ne sono, il sacerdote benedice l’acqua per l’aspersione del popolo.
+n.h|Rinnovazione delle promesse battesimali
+n.r|Tutti in piedi, con le candele accese. Il sacerdote può usare altre formule per le rinunce.
+n.1|Rinunciate a Satana?
+n.a|Rinuncio.
+n.2|E a tutte le sue opere?
+n.3|E a tutte le sue seduzioni?
+n.4|Credete in Dio, Padre onnipotente, creatore del cielo e della terra?
+n.c|Credo.
+n.5|Credete in Gesù Cristo, suo unico Figlio, nostro Signore, che nacque da Maria Vergine, patì e fu sepolto, è risuscitato dai morti e siede alla destra del Padre?
+n.6|Credete nello Spirito Santo, la santa Chiesa cattolica, la comunione dei santi, la remissione dei peccati, la risurrezione della carne e la vita eterna?
+n.7|E Dio onnipotente, Padre del Signore nostro Gesù Cristo, che ci ha fatti rinascere dall’acqua e dallo Spirito Santo e ci ha dato il perdono dei peccati, ci custodisca con la sua grazia, in Cristo Gesù nostro Signore, per la vita eterna.
+v.h|Aspersione
+v.r1|Il sacerdote asperge il popolo con l’acqua benedetta, mentre tutti cantano questa antifona o un altro canto battesimale:
+v.a|Ho visto l’acqua uscire dal tempio, dal lato destro, alleluia; e tutti quelli a cui è giunta quest’acqua sono stati salvati e diranno: alleluia, alleluia.
+v.r2|Il Credo si omette. Segue la preghiera universale, alla quale i neobattezzati partecipano per la prima volta.

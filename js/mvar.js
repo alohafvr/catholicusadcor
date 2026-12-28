@@ -14,7 +14,11 @@ var M={ptPT:{
 "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!":"Anunciamos, Senhor, a vossa morte, proclamamos a vossa ressurreição. Vinde, Senhor Jesus!",
 "Vosso é o reino, o poder e a glória para sempre!":"Vosso é o reino e o poder e a glória para sempre.",
 "Irmãos e irmãs, saudai-vos em Cristo Jesus.":"Saudai-vos na paz de Cristo.",
-"Louvor e glória a ti, Senhor Jesus Cristo!":"Louvor e glória a Vós, Jesus Cristo, Senhor."},
+"Louvor e glória a ti, Senhor Jesus Cristo!":"Louvor e glória a Vós, Jesus Cristo, Senhor.",
+"Eis a luz de Cristo!":"A luz de Cristo!",
+"Demos graças a Deus!":"Graças a Deus!",
+"Renuncio.":"Sim, renuncio.",
+"Creio.":"Sim, creio."},
 es419:{
 "La gracia de nuestro Señor Jesucristo, el amor del Padre y la comunión del Espíritu Santo estén con todos vosotros.":"La gracia de nuestro Señor Jesucristo, el amor del Padre y la comunión del Espíritu Santo estén con todos ustedes.",
 "Confieso a Dios omnipotente y a vosotros, hermanos, que he pecado mucho de pensamiento, palabra, obra y omisión: por mi culpa, por mi culpa, por mi máxima culpa. Por eso ruego a la bienaventurada María siempre Virgen, a todos los ángeles y santos, y a vosotros, hermanos, que oréis por mí al Señor nuestro Dios.":"Yo confieso ante Dios todopoderoso y ante ustedes, hermanos, que he pecado mucho de pensamiento, palabra, obra y omisión. Por mi culpa, por mi culpa, por mi gran culpa. Por eso ruego a santa María, siempre Virgen, a los ángeles, a los santos y a ustedes, hermanos, que intercedan por mí ante Dios, nuestro Señor.",
@@ -27,6 +31,12 @@ es419:{
 "Señor Jesucristo, que dijiste a tus Apóstoles: La paz os dejo, mi paz os doy; no mires nuestros pecados, sino la fe de tu Iglesia, y según tu voluntad concédele la paz y la unidad. Tú que vives y reinas por los siglos de los siglos.":"Señor Jesucristo, que dijiste a tus Apóstoles: La paz les dejo, mi paz les doy; no mires nuestros pecados, sino la fe de tu Iglesia, y según tu voluntad concédele la paz y la unidad. Tú que vives y reinas por los siglos de los siglos.",
 "Podéis ir en paz, aleluya, aleluya.":"Pueden ir en paz, aleluya, aleluya.",
 "La bendición de Dios todopoderoso, Padre, Hijo ✠ y Espíritu Santo, descienda sobre vosotros y os acompañe siempre.":"La bendición de Dios todopoderoso, Padre, Hijo ✠ y Espíritu Santo, descienda sobre ustedes.",
+"Por eso, queridos hermanos, que estáis aquí ante la admirable claridad de esta santa luz, invocad conmigo, os lo ruego, la misericordia de Dios todopoderoso, para que él, que sin mérito mío se dignó contarme entre sus ministros, derrame en mí la claridad de su luz y me haga cantar por entero la alabanza de este cirio.":"Por eso, queridos hermanos, que están aquí ante la admirable claridad de esta santa luz, invoquen conmigo, se lo ruego, la misericordia de Dios todopoderoso, para que él, que sin mérito mío se dignó contarme entre sus ministros, derrame en mí la claridad de su luz y me haga cantar por entero la alabanza de este cirio.",
+"Manantiales, bendecid al Señor, ensalzadlo con himnos por los siglos.":"Manantiales, bendigan al Señor, ensálcenlo con himnos por los siglos.",
+"¿Renunciáis a Satanás?":"¿Renuncian ustedes a Satanás?",
+"¿Creéis en Dios, Padre todopoderoso, creador del cielo y de la tierra?":"¿Creen ustedes en Dios, Padre todopoderoso, creador del cielo y de la tierra?",
+"¿Creéis en Jesucristo, su único Hijo, nuestro Señor, que nació de la Virgen María, padeció y fue sepultado, resucitó de entre los muertos y está sentado a la derecha del Padre?":"¿Creen ustedes en Jesucristo, su único Hijo, nuestro Señor, que nació de la Virgen María, padeció y fue sepultado, resucitó de entre los muertos y está sentado a la derecha del Padre?",
+"¿Creéis en el Espíritu Santo, en la santa Iglesia católica, en la comunión de los santos, en el perdón de los pecados, en la resurrección de la carne y en la vida eterna?":"¿Creen ustedes en el Espíritu Santo, en la santa Iglesia católica, en la comunión de los santos, en el perdón de los pecados, en la resurrección de la carne y en la vida eterna?",
 "Podéis ir en paz.":"Pueden ir en paz."}};
 function tv(l,s){var v=window.C2CR?C2CR.vr(l):"";if(!v)return s;var m=M[l+v];if(m&&m[s])return m[s];
  if(l==="pt"&&s.indexOf("Proclamação do Evangelho de Jesus Cristo ✠ segundo ")===0)return s.replace("Proclamação do Evangelho de Jesus Cristo ✠ segundo ","Evangelho de Nosso Senhor Jesus Cristo ✠ segundo São ");return s}
