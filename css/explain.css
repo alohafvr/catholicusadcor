@@ -96,3 +96,9 @@
 .xm-cxl h4 i{flex:none;min-width:16px;font:italic 600 24px/1 'EB Garamond',Georgia,serif;color:#8F2937}
 .xm-cxl p{font-size:18px;line-height:1.45;color:#3B2A1E;margin-top:6px!important}
 @media(max-width:900px){.xm-cx{grid-template-columns:minmax(0,1fr)}.xm-cxa{border-right:0;border-bottom:1px solid #E6D3B8;justify-content:center}.xm-cxi{max-width:460px}.xm-cx figcaption{padding:20px 18px 22px}}
+/* home style pass: one size for every section title, real font weights, matching hero buttons */
+.c2c .wrap.pad>h2,#explaining-the-mass>.wrap>h2,#rites .home h2,#liturgical-year .sec-h h2{font-size:40px;line-height:1.08;text-wrap:balance}
+@media(max-width:760px){.c2c .wrap.pad>h2,#explaining-the-mass>.wrap>h2,#rites .home h2,#liturgical-year .sec-h h2{font-size:32px}}
+.c2c b,.c2c strong{font-weight:600}
+.xm-lead{font-size:20px}
+.hero .c2c-in{font-size:20px;padding:15px 26px;border-radius:6px}
