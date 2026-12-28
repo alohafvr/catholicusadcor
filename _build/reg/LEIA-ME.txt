@@ -1,0 +1,6 @@
+Gera os dados do calendário (memórias com leitura da féria, títulos), dos países (mass/reg) e dos refrões do salmo.
+Os scripts esperam estar em /tmp/reg, com lib.py e vm.py em /tmp, e a Vulgata e o LitCal em /tmp/ext.
+Rodar: bash /tmp/reg/rebuild.sh ; depois python3 _build/feasts.py
+ATENÇÃO: o passo inicial faz "git checkout" de mass/data, mass/cal e lectio/data; partir do commit e9aa9620a para esses diretórios.
+Faltam: traduções de miss_memB.json (26 memórias ainda com leituras do comum; a página mostra as referências da féria).
+Refrões: refr.txt (texto em 8 línguas) e refr_map.py (salmo/data -> refrão).

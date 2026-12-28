@@ -7,7 +7,8 @@ var RT={en:"/rites/",pt:"/pt/ritos/",es:"/es/ritos/",it:"/it/riti/",fr:"/fr/rite
 var HM={en:"/",pt:"/pt/",es:"/es/misa-de-hoy/",it:"/it/messa-del-giorno/",fr:"/fr/messe-du-jour/",de:"/de/messe-des-tages/",pl:"/pl/msza-dnia/"};
 var nv=(navigator.languages||["en"]).map(function(x){return String(x).slice(0,2).toLowerCase()}).filter(function(x){return RT[x]})[0]||"en";
 function val(i){var e=D.getElementById(i);return e&&e.value||""}
-function lang(){var p=val("main");if(p)return p;try{p=new URLSearchParams(location.search).get("p")}catch(e){}if(T[p])return p;try{p=JSON.parse(localStorage.getItem(F[W]||"")||"{}").p}catch(e){p=""}return T[p]?p:nv}
+function l2(v){return v==="none"?v:v.slice(0,2)}
+function lang(){var p=l2(val("main"));if(p)return p;try{p=new URLSearchParams(location.search).get("p")}catch(e){}if(T[p])return p;try{p=JSON.parse(localStorage.getItem(F[W]||"")||"{}").p}catch(e){p=""}return T[p]?p:nv}
 var top=D.createElement("nav"),foot=D.createElement("nav");top.className="an";foot.className="an an-f";H.insertAdjacentElement("afterend",top);
 D.documentElement.classList.add("c2c-w");
 function links(p,home){var L=RT[p]?p:nv,t=T[p]||T.en,q=p==="el"?"":"?p="+p,d=/^#\d{4}-\d\d-\d\d$/.test(location.hash)?location.hash:"";
@@ -18,7 +19,7 @@ var inp;
 function upd(){var p=lang(),L=RT[p]?p:nv,t=T[p]||T.en;top.setAttribute("aria-label",t[5]);foot.setAttribute("aria-label",t[5]);top.innerHTML=links(p);foot.innerHTML=links(p,1);
  var h=H.querySelector("a:not(#about)");if(h)h.setAttribute("href",HM[L]);
  if(inp){inp.setAttribute("aria-label",t[6]);inp.title=t[6];if(location.hash.length===11)inp.value=location.hash.slice(1)}
- try{var u=new URL(location.href),s=u.searchParams,c=0,v={p:val("main"),t:val("tr"),form:W==="mass"?["OF","EF","BYZ"].filter(function(f){var b=D.getElementById("f"+f);return b&&b.getAttribute("aria-pressed")==="true"})[0]:""};
+ try{var u=new URL(location.href),s=u.searchParams,c=0,v={p:l2(val("main")),t:l2(val("tr")),form:W==="mass"?["OF","EF","BYZ"].filter(function(f){var b=D.getElementById("f"+f);return b&&b.getAttribute("aria-pressed")==="true"})[0]:""};
   for(var k in v)if(v[k]&&s.has(k)&&s.get(k)!==v[k]){s.set(k,v[k]);c=1}if(c)history.replaceState(null,"",u)}catch(e){}}
 top.innerHTML=links(lang());
 D.addEventListener("DOMContentLoaded",function(){
