@@ -24,6 +24,8 @@ es419:{
 "TOMAD Y BEBED DE ÉL TODOS: PORQUE ESTE ES EL CÁLIZ DE MI SANGRE, DE LA ALIANZA NUEVA Y ETERNA, QUE SERÁ DERRAMADA POR VOSOTROS Y POR MUCHOS PARA EL PERDÓN DE LOS PECADOS. HACED ESTO EN MEMORIA MÍA.":"TOMEN Y BEBAN DE ÉL TODOS: PORQUE ESTE ES EL CÁLIZ DE MI SANGRE, DE LA ALIANZA NUEVA Y ETERNA, QUE SERÁ DERRAMADA POR USTEDES Y POR MUCHOS PARA EL PERDÓN DE LOS PECADOS. HAGAN ESTO EN MEMORIA MÍA.",
 "La paz del Señor esté siempre con vosotros.":"La paz del Señor esté siempre con ustedes.",
 "Daos fraternalmente la paz.":"Dense fraternalmente la paz.",
+"Señor Jesucristo, que dijiste a tus Apóstoles: La paz os dejo, mi paz os doy; no mires nuestros pecados, sino la fe de tu Iglesia, y según tu voluntad concédele la paz y la unidad. Tú que vives y reinas por los siglos de los siglos.":"Señor Jesucristo, que dijiste a tus Apóstoles: La paz les dejo, mi paz les doy; no mires nuestros pecados, sino la fe de tu Iglesia, y según tu voluntad concédele la paz y la unidad. Tú que vives y reinas por los siglos de los siglos.",
+"Podéis ir en paz, aleluya, aleluya.":"Pueden ir en paz, aleluya, aleluya.",
 "La bendición de Dios todopoderoso, Padre, Hijo ✠ y Espíritu Santo, descienda sobre vosotros y os acompañe siempre.":"La bendición de Dios todopoderoso, Padre, Hijo ✠ y Espíritu Santo, descienda sobre ustedes.",
 "Podéis ir en paz.":"Pueden ir en paz."}};
 function tv(l,s){var v=window.C2CR?C2CR.vr(l):"";if(!v)return s;var m=M[l+v];if(m&&m[s])return m[s];
