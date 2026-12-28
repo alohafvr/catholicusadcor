@@ -100,7 +100,7 @@
 .pv-c h3{font-family:'EB Garamond',Georgia,serif;font-weight:600;font-size:29px;line-height:1.12;color:#670009;margin-top:6px!important}
 .pv-c p{font-size:19px;line-height:1.5;color:#3B2A1E;margin-top:8px!important}
 .pv-c small{display:block;margin-top:auto;padding-top:14px;font-size:17px;line-height:1.42;font-style:italic;color:#875B39}
-.pv-h{font:400 30px/1.15 'Anton',Impact,sans-serif!important;text-transform:uppercase;color:#670009;margin-top:64px!important}
+.pv h3.pv-h{font:400 30px/1.15 'Anton',Impact,sans-serif!important;text-transform:uppercase;color:#670009;margin-top:64px!important}
 .pv-sub{font-size:21px;line-height:1.5;color:#5E4632;max-width:760px;margin:12px 0 28px!important}
 .pv-h+.pv-g{margin-top:24px}
 .pv-x{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:start;background:#fff;border:1px solid #E6D3B8;border-radius:20px;padding:32px 36px}
