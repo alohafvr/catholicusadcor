@@ -1,6 +1,11 @@
 from base import *
 O1=json.load(open(LC+'feriale_per_annum_I/en.json'));O2=json.load(open(LC+'feriale_per_annum_II/en.json'))
 NT=json.load(open(LC+'feriale_tempus_nativitatis/en.json'));PA=json.load(open(LC+'feriale_tempus_paschatis/en.json'));AD=json.load(open(LC+'feriale_tempus_adventus/en.json'));QU=json.load(open(LC+'feriale_tempus_quadragesimae/en.json'))
+#vulg: numeração da Vulgata
+O1['OrdWeekday18Wednesday']['first_reading']='Numbers 13:2-3, 26-14:1, 26-29, 34-35'
+O1['OrdWeekday32Wednesday']['first_reading']='Wisdom 6:2-12'
+O1['OrdWeekday9Thursday']['first_reading']='Tobit 6:10-11; 7:1, 9-17; 8:4-10'
+O1['OrdWeekday27Monday']['first_reading']='Jonah 1:1-2:2, 11'
 EAS={2026:D.date(2026,4,5),2027:D.date(2027,3,28),2028:D.date(2028,4,16)}
 DOW=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']
 def adv1(y):

@@ -32,6 +32,8 @@ for l in LG: NAME[l]['Esther']=ES_[l]
 VUL={}
 for r in csv.reader(open('/tmp/ext/vul/vul.tsv'),delimiter='\t',quoting=csv.QUOTE_NONE):
   if len(r)>=6: VUL.setdefault((r[0],int(r[3]),int(r[4])),r[5].replace(' :',':').replace(' ;',';').replace(' ?','?').replace(' !','!').strip())
+_k=('Ezechiel',1,28)
+if _k in VUL: VUL[_k]=VUL[_k].rstrip()+' Hæc visio similitudinis gloriæ Domini.'
 def parse_en(r):
   """'Hebrews 3:7-14, 16; 4:1a' -> livro,[(c,v)..]"""
   r=re.sub(r'\bcf\.? ','',r,flags=re.I).replace(' and ',', ').replace('+',', ').replace('—','-').replace('–','-')
@@ -77,7 +79,54 @@ def vps(n):
 def latv(b,c,v):
   if b=='Psalm':
     if c==147: return VUL.get(('Psalmi',147,v-11)) if v>=12 else VUL.get(('Psalmi',146,v))
-    if c==116: return VUL.get(('Psalmi',114,v)) if v<=9 else VUL.get(('Psalmi',115,v))
+    if c==116: return VUL.get(('Psalmi',114,v)) if v<=9 else VUL.get(('Psalmi',115,v-9))
     c=vps(c)
   t=VUL.get((BKS[b],c,v))
   return re.sub(r'\s+',' ',t.replace('[','').replace(']','').replace('/','').replace('\\','')).strip() if t else None
+# ---- salmos: só vale a tradução cujo latim é mesmo o do versículo (o rito bizantino e a Vulgata numeram diferente)
+import difflib as _dl
+from vm import blk as _blk,groups as _groups,txt as _txt
+_n=lambda t:re.sub(r'\W+','',t or '').lower()
+def _ok(a,b):
+  a,b=_n(a),_n(b)
+  return bool(a and b) and (a in b or b in a or _dl.SequenceMatcher(None,a,b,autojunk=False).ratio()>.6)
+def _psalms():
+  R={l:{} for l in LG};done=set();d=D.date(2026,1,1);rej=0
+  while d.year<2029:
+    s=str(d);d+=D.timedelta(1)
+    for f in('OF','BYZ'):
+      G={l:_groups(l,s,f) for l in LG}
+      for gi,g in enumerate(G['la']):
+        for bi,h in enumerate(g['b']):
+          if h in done: continue
+          done.add(h);a=_blk('la',s,h)
+          if not a or not any(x['k']=='ref' and x['t'].startswith('Psalm') for i,x in a['rows']): continue
+          O={l:dict(_blk(l,s,G[l][gi]['b'][bi])['rows']) for l in LG}
+          for i,x in a['rows']:
+            if x['k']!='txt' or not re.match(r'\d+:\d+$',x.get('v') or ''): continue
+            c,v=map(int,x['v'].split(':'));t=_txt(x)
+            K=[(c,v)]+([(c+1,v)] if 9<=c<147 else [])
+            if f=='OF' and latv('Psalm',c,v) is None:
+              for l in LG:
+                y=O[l].get(i)
+                if y and y['k']=='txt' and len(_txt(y))>len(R[l].get(('Psalmus',f'{c}:{v}'),'')): R[l][('Psalmus',f'{c}:{v}')]=_txt(y)
+              continue
+            for (c2,v2) in K:
+              w=latv('Psalm',c2,v2)
+              if w and _ok(t,w):
+                for l in LG:
+                  y=O[l].get(i)
+                  if y and y['k']=='txt':
+                    q=_txt(y);k=('Psalmus',f'{c2}:{v2}')
+                    if len(q)>len(R[l].get(k,'')) and (len(q)<900): R[l][k]=q
+                break
+            else: rej+=1
+  return R,rej
+_R,_rej=_psalms()
+_old={l:{k:v for k,v in VM[l].items() if k[0]=='Psalmus'} for l in LG}
+for l in LG:
+  for k in list(VM[l]):
+    if k[0]=='Psalmus': del VM[l][k]
+  VM[l].update(_R[l])
+  for k in(('Psalmus','103:1'),('Psalmus','139:1')):
+    if k in _old[l]: VM[l][k]=_old[l][k]

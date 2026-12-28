@@ -92,6 +92,9 @@ def verses(l,en):
     if k not in VM[l] and latv(p[0],c,v) is None: continue
     if k not in VM[l]: raise Falta(f'{l} {p[0]} {c}:{v}')
     o.append((f'{c}:{v}',VM[l][k]))
+  X=expand(*p[:2])
+  if p[0]=='Psalm' and (16,11) in X and (16,10) not in X:   #16:11 está na Vulgata dentro do v. 10
+    t=VM[l][('Psalmus','16:10')];o.append(('16:11',re.split(r'(?<=[.!]) ',t,maxsplit=1)[1]))
   if not o: raise Falta('vazio '+en)
   return o
 T=lambda t,w='',v=None: ({'k':'txt','w':w,'v':v,'s':[{'t':t,'r':False}]} if v else {'k':'txt','w':w,'s':[{'t':t,'r':False}]})
