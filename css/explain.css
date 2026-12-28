@@ -84,31 +84,27 @@
 .xm-dt .xm-in{padding:8px 26px 28px}
 .xm-dt .xm-cr{margin-top:24px!important}
 @media(max-width:640px){.xm-dt{margin-top:36px}.xm-dt summary{padding:18px 16px 18px 18px;gap:14px}.xm-dt .xm-h{font-size:23px}.xm-dt .xm-in{padding:4px 12px 20px}}
-@media(prefers-reduced-motion:reduce){.xm-dt summary i:after{transition:none}}/* cx: what goes to the altar (engraving-style exploded view) */
-.xm-cx{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px;align-items:start;margin-top:8px}
-.xm-cxa{margin:0;background:#FFF6EB;border:1px solid #E6D3B8;border-radius:16px;padding:22px 12px 16px;position:sticky;top:20px}
-.xm-cxa svg{display:block;width:100%;height:auto;max-height:calc(100vh - 80px);margin:0 auto}
-.xm-cxa .o{fill:none;stroke:#3A0B0A;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+@media(prefers-reduced-motion:reduce){.xm-dt summary i:after{transition:none}}/* cx: what goes to the altar (woodcut-style exploded view, card like the posture figures) */
+.xm-cx{margin:8px 0 0;display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);background:#fff;border:1px solid #E6D3B8;border-radius:16px;overflow:hidden}
+.xm-cxa{background:#FFF6EB;border-right:1px solid #E6D3B8;display:flex;align-items:center}
+.xm-cxa svg{display:block;width:100%;height:auto}
+.xm-cxa .o{fill:none;stroke:#3A0B0A;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
 .xm-cxa .p{fill:#FFF6EB}
-.xm-cxa .t{fill:none;stroke:#3A0B0A;stroke-width:1;stroke-linecap:round}
-.xm-cxa .t2{stroke-width:1.25}
-.xm-cxa .f{opacity:.4}
-.xm-cxa .h{fill:none;stroke:#3A0B0A;stroke-width:.85;stroke-linecap:round;opacity:.85}
-.xm-cxa .h.d{stroke-width:1.05;opacity:.95}
-.xm-cxa .ax{fill:none;stroke:#3A0B0A;stroke-width:1.1;stroke-dasharray:.5 7;stroke-linecap:round;opacity:.5}
-.xm-cxa .lb path{fill:none;stroke:#3A0B0A;stroke-width:.8}
-.xm-cxa .lb circle{fill:#FFF6EB;stroke:#3A0B0A;stroke-width:1.4}
-.xm-cxa .lb text{fill:#3A0B0A;font:600 21px 'EB Garamond',Georgia,serif;text-anchor:middle;dominant-baseline:central}
+.xm-cxa .t{fill:none;stroke:#3A0B0A;stroke-width:1.4;stroke-linecap:round}
+.xm-cxa .f{opacity:.5}
+.xm-cxa .h{fill:none;stroke:#3A0B0A;stroke-width:1.15;stroke-linecap:round}
+.xm-cxa .h.l{stroke-width:.9}
+.xm-cxa .k{fill:#3A0B0A}
+.xm-cxa .g{fill:none;stroke:#FFF6EB;stroke-width:2.4;stroke-linecap:round}
+.xm-cxa .nm{fill:#3A0B0A;stroke:#FFF6EB;stroke-width:7px;paint-order:stroke;stroke-linejoin:round;font:italic 600 28px 'EB Garamond',Georgia,serif;dominant-baseline:central}
 .xm-cxa .ly{transition:transform 1.2s cubic-bezier(.2,.75,.25,1) var(--t,0s)}
-.xm-cxa .lb{transition:opacity .5s ease calc(var(--t,0s) + .9s)}
+.xm-cxa .nm{transition:opacity .5s ease calc(var(--t,0s) + .9s)}
 .xm-cxa svg.pre .ly{transform:translateY(var(--d,0));transition:none}
-.xm-cxa svg.pre .lb{opacity:0;transition:none}
-.xm-cxl{list-style:none;margin:0;padding:0}
-.xm-cxl li{padding:16px 0 18px;border-bottom:1px solid #EFE2CC}
-.xm-cxl li:first-child{padding-top:4px}
-.xm-cxl li:last-child{border-bottom:0}
-.xm-cxl h4{display:flex;align-items:center;gap:12px}
-.xm-cxl h4 i{flex:none;width:32px;height:32px;box-sizing:border-box;border:1.4px solid #3A0B0A;border-radius:50%;font:600 18px/29px 'EB Garamond',Georgia,serif;text-align:center;font-style:normal;color:#3A0B0A;background:#FFF6EB}
-.xm-cxl p{font-size:18px;line-height:1.5;color:#3B2A1E;margin-top:6px!important}
-@media(max-width:760px){.xm-cx{grid-template-columns:minmax(0,1fr);gap:16px}.xm-cxa{position:static;max-width:420px;width:100%;margin:0 auto;box-sizing:border-box}.xm-cxa svg{max-height:none}}
-@media(prefers-reduced-motion:reduce){.xm-cxa .ly,.xm-cxa .lb{transition:none}}
+.xm-cxa svg.pre .nm{opacity:0;transition:none}
+.xm-cx figcaption{padding:24px 26px 26px}
+.xm-cxl{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.xm-cxl h4{display:flex;align-items:baseline;gap:10px}
+.xm-cxl h4 i{flex:none;min-width:16px;font:italic 600 24px/1 'EB Garamond',Georgia,serif;color:#8F2937}
+.xm-cxl p{font-size:18px;line-height:1.45;color:#3B2A1E;margin-top:6px!important}
+@media(max-width:900px){.xm-cx{grid-template-columns:minmax(0,1fr)}.xm-cxa{border-right:0;border-bottom:1px solid #E6D3B8;justify-content:center}.xm-cxa svg{max-width:460px}.xm-cx figcaption{padding:20px 18px 22px}}
+@media(prefers-reduced-motion:reduce){.xm-cxa .ly,.xm-cxa .nm{transition:none}}
