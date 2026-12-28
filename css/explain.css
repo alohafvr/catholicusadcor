@@ -74,3 +74,19 @@
 @media(max-width:350px){.xm-tabs{gap:4px}.xm-tabs b{font-size:13px}.xm-nav button{padding:12px 14px;font-size:17px}}
 @media(prefers-reduced-motion:reduce){.xm-mv{transition:none}}
 #xp0 header h3{color:#8A5A1C}
+/* posições: fechado, abre com um toque */
+.xm-dt{margin-top:44px;border:1.5px solid #D4B794;border-radius:14px;background:#fff}
+.xm-dt summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 26px;cursor:pointer;list-style:none;border-radius:13px}
+.xm-dt summary::-webkit-details-marker{display:none}
+.xm-dt summary:hover{background:#FDF8EF}
+.xm-dt summary:focus-visible{outline:3px solid #8F2937;outline-offset:2px}
+.xm-dt .xm-h{margin:0}
+.xm-dt summary p{font-size:18px;line-height:1.4;color:#5E4632;margin-top:6px}
+.xm-dt summary i{flex:none;width:44px;height:44px;border-radius:50%;background:#8F2937;position:relative}
+.xm-dt summary i:before,.xm-dt summary i:after{content:"";position:absolute;left:13px;top:21px;width:18px;height:2.5px;border-radius:2px;background:#fff}
+.xm-dt summary i:after{transform:rotate(90deg);transition:transform .2s}
+.xm-dt[open] summary i:after{transform:none}
+.xm-dt .xm-in{padding:8px 26px 28px}
+.xm-dt .xm-cr{margin-top:24px!important}
+@media(max-width:640px){.xm-dt{margin-top:36px}.xm-dt summary{padding:18px 16px 18px 18px;gap:14px}.xm-dt .xm-h{font-size:23px}.xm-dt .xm-in{padding:4px 12px 20px}}
+@media(prefers-reduced-motion:reduce){.xm-dt summary i:after{transition:none}}
