@@ -84,4 +84,29 @@
 .xm-dt .xm-in{padding:8px 26px 28px}
 .xm-dt .xm-cr{margin-top:24px!important}
 @media(max-width:640px){.xm-dt{margin-top:36px}.xm-dt summary{padding:18px 16px 18px 18px;gap:14px}.xm-dt .xm-h{font-size:23px}.xm-dt .xm-in{padding:4px 12px 20px}}
-@media(prefers-reduced-motion:reduce){.xm-dt summary i:after{transition:none}}
+@media(prefers-reduced-motion:reduce){.xm-dt summary i:after{transition:none}}/* pv: what the priest uses (real photos) */
+.pv{background:#FFFCF6;color:#2A1810;border-top:1px solid #E5D3B3}
+.pv .wrap{padding-top:64px;padding-bottom:60px}
+.pv h2,.pv h3,.pv p,.pv figure{margin:0;padding:0}
+.pv h2{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:44px;line-height:1.05;color:#670009;text-transform:uppercase;letter-spacing:.005em}
+.pv-lead{font-size:21px;line-height:1.5;color:#5E4632;max-width:760px;margin:16px 0 34px!important}
+.pv-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.pv-c{display:flex;flex-direction:column;background:#fff;border:1px solid #E6D3B8;border-radius:16px;overflow:hidden;box-shadow:0 1px 0 rgba(103,0,9,.04)}
+.pv-c img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:#F3E4CF;border-bottom:3px solid #C9A25E}
+.pv-c figcaption{display:flex;flex-direction:column;flex:1;padding:18px 20px 22px}
+.pv-k{font:600 12px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#A0742F}
+.pv-c h3{font-family:'EB Garamond',Georgia,serif;font-weight:600;font-size:26px;line-height:1.15;color:#670009;margin-top:6px!important}
+.pv-c p{font-size:17px;line-height:1.45;color:#3B2A1E;margin-top:8px!important}
+.pv-c small{display:block;margin-top:auto;padding-top:12px;font-size:15px;line-height:1.4;font-style:italic;color:#875B39}
+.pv-note{font-size:16px;line-height:1.5;color:#875B39;margin-top:34px!important;border-top:1px solid #E2CDB0;padding-top:20px!important}
+.pv-cr{margin-top:8px!important;border:0;padding-top:0!important;font-size:14.5px}
+.pv-cr a{color:#8F2937}
+@media(max-width:999px){
+.pv-g{grid-template-columns:1fr 1fr;gap:16px}
+.pv-c{display:grid;grid-template-columns:40% minmax(0,1fr);align-items:stretch}
+.pv-c img{height:100%;aspect-ratio:auto;min-height:230px;border-bottom:0;border-right:3px solid #C9A25E}
+.pv-c figcaption{padding:16px 16px 18px}
+.pv-c h3{font-size:23px}.pv-c p{font-size:16px}.pv-c small{font-size:14.5px}
+}
+@media(max-width:760px){.pv .wrap{padding-top:52px;padding-bottom:48px}.pv h2{font-size:34px}.pv-lead{font-size:20px;margin:14px 0 26px!important}}
+@media(max-width:620px){.pv-g{grid-template-columns:minmax(0,1fr);gap:14px}.pv-c{grid-template-columns:38% minmax(0,1fr)}}
