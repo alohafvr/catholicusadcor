@@ -26,8 +26,8 @@
 <meta name="twitter:title" content="The map of the liturgical year: seasons and main feasts · Catholic to the Core">
 <meta name="twitter:description" content="Interactive wheel of the Catholic liturgical year: Advent, Christmas, Lent, Easter and Ordinary Time, with the feast dates of 2026–2028.">
 <meta name="twitter:image" content="https://catholicusadcor.com/img/c2c-share.jpg">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png?v=2">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://catholicusadcor.com/#website", "name": "Catholic to the Core", "alternateName": ["C2C", "Catholicus ad cor", "Catholic to the Core (C2C)"], "url": "https://catholicusadcor.com/", "inLanguage": "en", "description": "Catholic to the Core (C2C) — Daily Mass, Divine Office and Lectio Divina in eight languages.", "publisher": {"@id": "https://catholicusadcor.com/#org"}}, {"@context": "https://schema.org", "@type": "WebPage", "name": "The map of the liturgical year: seasons and main feasts · Catholic to the Core", "url": "https://catholicusadcor.com/liturgical-year/", "description": "Interactive wheel of the Catholic liturgical year: Advent, Christmas, Lent, Easter and Ordinary Time, with the feast dates of 2026–2028.", "isPartOf": {"@id": "https://catholicusadcor.com/#website"}}]</script>
@@ -136,7 +136,7 @@ function angEnd(y,s){var d=P(s);d.setDate(d.getDate()+1);return ang(y,iso(d))}
 function arc(r0,r1,a0,a1){var l=(a1-a0)>Math.PI?1:0,p=pt(r1,a0),q=pt(r1,a1),r=pt(r0,a1),s=pt(r0,a0);
  return "M"+p+"A"+r1+","+r1+" 0 "+l+" 1 "+q+"L"+r+"A"+r0+","+r0+" 0 "+l+" 0 "+s+"Z"}
 function draw(){
- var y=Y[yi];svg.innerHTML="";
+ var y=Y[yi],outs=[];svg.innerHTML="";
  document.getElementById("ly-ylab").textContent=y.label;
  document.getElementById("ly-prev").disabled=yi===0;document.getElementById("ly-next").disabled=yi===Y.length-1;
  document.getElementById("ly-cyc").textContent=L.sun+" "+y.sun+" · "+L.wk+" "+y.wk;
@@ -153,7 +153,7 @@ function draw(){
   else{var r1=RO+10,r2=RO+34,q1=pt(r1,mid),q2=pt(r2,mid),right=Math.cos(mid)>=0;
    svg.appendChild(el("line",{x1:q1[0],y1:q1[1],x2:q2[0],y2:q2[1],stroke:"#875B39","stroke-width":1}));
    var t2=el("text",{x:q2[0]+(right?4:-4),y:q2[1],dy:"0.35em","text-anchor":right?"start":"end",fill:"#670009","font-size":13,"font-family":"Anton,Impact,sans-serif","letter-spacing":".03em",cursor:"pointer"});
-   t2.textContent=nm.toUpperCase();t2.onclick=function(){pick(s[0])};svg.appendChild(t2)}
+   t2.textContent=nm.toUpperCase();t2.onclick=function(){pick(s[0])};svg.appendChild(t2);outs.push(t2)}
  });
  // months
  var d0=P(y.start),d1=P(y.end);
@@ -178,7 +178,7 @@ function draw(){
   svg.appendChild(el("line",{x1:p1[0],y1:p1[1],x2:p2[0],y2:p2[1],stroke:"#EAB674","stroke-width":4,"stroke-linecap":"round"}));
   svg.appendChild(el("line",{x1:p1[0],y1:p1[1],x2:p2[0],y2:p2[1],stroke:"#670009","stroke-width":1.5,"stroke-linecap":"round"}));
   svg.appendChild(el("circle",{cx:p2[0],cy:p2[1],r:5,fill:"#EAB674",stroke:"#670009","stroke-width":1.5}));
-  var tl=el("text",{x:p3[0],y:p3[1],dy:"0.35em","text-anchor":Math.cos(a)>=0?"start":"end",fill:"#670009","font-size":13,"font-weight":"bold","font-family":"Georgia,serif"});tl.textContent=L.today;svg.appendChild(tl);
+  var tl=el("text",{x:p3[0],y:p3[1],dy:"0.35em","text-anchor":Math.cos(a)>=0?"start":"end",fill:"#670009","font-size":13,"font-weight":"bold","font-family":"Georgia,serif"});tl.textContent=L.today;svg.appendChild(tl);var hit=function(){var b=tl.getBBox();return outs.some(function(o){var c=o.getBBox();return !(c.x>b.x+b.width+2||c.x+c.width+2<b.x||c.y>b.y+b.height||c.y+c.height<b.y)})};if(hit()){var rt=Math.cos(a)>=0;tl.setAttribute("text-anchor",rt?"end":"start");tl.setAttribute("x",p2[0]+(rt?-9:9));tl.setAttribute("y",p2[1]);if(hit())tl.setAttribute("y",p2[1]+(Math.sin(a)<0?16:-16))}
   y.seasons.forEach(function(s){if(today>=s[1]&&today<=s[2])cur=s[0]})}
  table();
  pick(sel&&y.seasons.some(function(s){return s[0]===sel})?sel:(cur||"advent"),true)}
