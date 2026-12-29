@@ -160,7 +160,7 @@ function draw(){
  });
  // months
  var d0=P(y.start),d1=P(y.end);
- for(var d=new Date(d0.getFullYear(),d0.getMonth()+1,1);d<=d1;d.setMonth(d.getMonth()+1)){
+ for(var d=new Date(d0.getFullYear(),d0.getMonth()+1,1);new Date(d.getFullYear(),d.getMonth(),15)<=d1;d.setMonth(d.getMonth()+1)){
   var a=ang(y,iso(d)),p1=pt(RI-2,a),p2=pt(RI-10,a);
   svg.appendChild(el("line",{x1:p1[0],y1:p1[1],x2:p2[0],y2:p2[1],stroke:"#B79C7E","stroke-width":1}));
   var mm=new Date(d);mm.setDate(15);var am=ang(y,iso(mm)),pm=pt(RI-20,am);
