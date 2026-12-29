@@ -1,0 +1,32 @@
+C2C — Missa (forma ordinária) em tagalo (tl) e croata (hr)
+==========================================================
+
+Tradução própria do C2C, a partir do latim (Vulgata Clementina e Missal Romano),
+não oficial, até chegar a licença da CBCP (Filipinas) e do HILP (Croácia).
+Só a forma ordinária. O app esconde tl/hr na forma extraordinária e no rito bizantino.
+
+Arquivos
+- lib.py      regras comuns: nomes dos livros bíblicos (BOOKS), linha "Lectionarium", leitura dos dados em latim
+- tl/tm.json  memória de tradução do tagalo  {texto latino: tradução}
+- hr/tm.json  memória de tradução do croata
+- */ready.json dias que já estão completos (o build só publica dia 100 % traduzido)
+- */todo.json  lista gerada pelo todo.py (índices usados pelo add.py)
+
+Fluxo de um lote (ex.: um ou dois meses)
+1. python3 _build/i18n/todo.py tl 2027-02-01 2027-03-31
+   → grava tl/todo.json com {"i", "la", "en"}; o "en" é só ajuda (tradução do C2C em inglês)
+2. Traduzir do LATIM (o inglês serve de apoio) num arquivo .py fora do repositório:
+   T = {0: "...", 1: "...", ...}   (índices do todo.json)
+3. python3 _build/i18n/add.py tl /caminho/lote_tl.py
+4. Repetir 1–3 para hr (o todo.json é por língua)
+5. python3 _build/i18n/build.py tl hr   → regera mass/data/tl e mass/data/hr do zero
+6. Trocar a versão do cache em mass/index.html (?v=... em get()):
+   new=$(find mass -name '*.json'|sort|xargs cat|md5sum|cut -c1-10)
+7. Testar, publicar, conferir no ar e registrar no documento de acompanhamento.
+
+Regras de estilo
+Tagalo: Panginoon, Diyos, Hesukristo, Espiritu Santo, Birheng Maria, San Jose; "Salmo", "Ebanghelyo";
+  tratamento de Deus por "ikaw/mo"; refrões curtos; títulos de dias como "Lunes sa Ikalawang Linggo ng Karaniwang Panahon".
+Croata: Gospodin, Bog, Isus Krist, Duh Sveti, Djevica Marija, sveti Josip; "Psalam", "Evanđelje";
+  Došašće, Božićno vrijeme, Vrijeme kroz godinu, Korizma, Vazmeno vrijeme; svetkovina / blagdan / spomendan / neobvezni spomendan.
+Nunca copiar traduções oficiais (Bíblias, lecionários, missais): traduzir sempre do latim.
