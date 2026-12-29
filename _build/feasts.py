@@ -37,6 +37,10 @@ def dm(l,s):
   d=D.date.fromisoformat(s);m=M[l].split()[d.month-1]
   return {'en':f'{d.day} {m}','pt':f'{d.day}{"º" if d.day==1 else ""} de {m}','es':f'{d.day} de {m}','it':f'{"1º" if d.day==1 else d.day} {m}','fr':f'{"1er" if d.day==1 else d.day} {m}','de':f'{d.day}. {m}','pl':f'{d.day} {m}'}[l]
 def wd(l,s): return W[l].split()[D.date.fromisoformat(s).weekday()]
+# in Italia Ascensione e Corpus Domini si celebrano la domenica: nelle pagine italiane la data italiana viene prima
+ITD={2027:{'2027-05-06':'2027-05-09','2027-05-27':'2027-05-30'}}.get(YEAR,{})
+def dfull(l,s): return f'{full(l,ITD[s])} (in Italia)' if l=='it' and s in ITD else full(l,s)
+def ddm(l,s): return dm(l,ITD[s]) if l=='it' and s in ITD else dm(l,s)
 def full(l,s):
   y=s[:4];return {'en':f'{wd(l,s)} {dm(l,s)} {y}','pt':f'{wd(l,s)}, {dm(l,s)} de {y}','es':f'{wd(l,s)}, {dm(l,s)} de {y}','it':f'{wd(l,s)} {dm(l,s)} {y}','fr':f'{wd(l,s)} {dm(l,s)} {y}','de':f'{wd(l,s)}, {dm(l,s)} {y}','pl':f'{wd(l,s)}, {dm(l,s)} {y}'}[l]
 COL={'#5B2C6F':'v','#E8DFC9':'w','#A31621':'r','#D88FA8':'p'}
@@ -160,7 +164,7 @@ def build():
       if len(tt)+len(sfx)<=66: tt+=sfx
       rr=[short(x) for x in refs(l,s,g0)]
       if md=='03-27': rr=[rr[0],rr[2],rr[4],rr[-2] if rr[-2].startswith(('Psal','Sal','Psau')) is False else rr[-3],rr[-1]]
-      sep=', ';dd=full(l,s) if l!='pl' else re.sub(r'^(niedziel|środ|sobot)a',r'\1ę',full(l,s));desc=t['de'].format(d=dd,r=sep.join(rr))
+      sep=', ';dd=dfull(l,s) if l!='pl' else re.sub(r'^(niedziel|środ|sobot)a',r'\1ę',full(l,s));desc=t['de'].format(d=dd,r=sep.join(rr))
       if len(desc)>156: desc=t['de'].format(d=dd,r=sep.join([rr[0],rr[-1]]))
       T0=[x['t'] for h in g0['b'] for i,x in blk(l,s,h)['rows'] if x['k']=='head'];GH=[blk(l,'2027-01-17',h)['rows'][0][1]['t'] for h in groups(l,'2027-01-17','OF')[0]['b'] if blk(l,'2027-01-17',h)['rows'][0][1].get('t')]
       gl=GH[3] in T0;cr=any(x['k']=='tab' for h in g0['b'] for i,x in blk(l,s,h)['rows'] if blk(l,s,h)['sec']=='gospel')
@@ -173,7 +177,7 @@ def build():
       body=['<section style="background:#670009;color:#fff"><div class="wrap" style="padding-top:40px;padding-bottom:38px;display:flex;flex-direction:column;gap:12px">',
        f'<nav class="f-bc" aria-label="breadcrumb"><a href="/{DIR[l]}/">{e(t["mass"])}</a> › <a href="{url(l,None)}">{e(t["home"].format(y=YEAR))}</a></nav>',
        (f'<span class="lbl" style="color:#EAB674">{e(ty)}</span>' if ty.lower() not in ti.lower().replace(' (gaudete)','') else '')+f'<h1 class="mh1" style="font-size:52px;line-height:1.05;color:#EAB674">{e(ti)}</h1>',
-       f'<div class="f-meta"><span>{e(full(l,s)[0].upper()+full(l,s)[1:])}</span>'+(f'<span>{e(t["ye"].format(cyc(s)))}</span>' if c else '')+f'<span><i class="f-dot" style="background:{cx}"></i>{e(t["col"].format(CN[l][cc]))}</span></div>',
+       f'<div class="f-meta"><span>{e(dfull(l,s)[0].upper()+dfull(l,s)[1:])}</span>'+(f'<span>{e("Calendario generale: "+full(l,s))}</span>' if l=='it' and s in ITD else '')+(f'<span>{e(t["ye"].format(cyc(s)))}</span>' if c else '')+f'<span><i class="f-dot" style="background:{cx}"></i>{e(t["col"].format(CN[l][cc]))}</span></div>',
        '</div></section>','<section class="wrap" style="padding-top:36px;padding-bottom:64px"><div class="f-w">',
        f'<div><a class="btn" href="/mass/?p={l}{"&amp;c=0" if outros(l,s) else ""}#{s}" style="font-size:19px">{e(t["open"])}</a><p style="margin-top:10px;color:#5E4632">{e(t["opens"])}</p></div>']
       ks=(SA.get(s) or {}).get('OF') or []
@@ -208,7 +212,7 @@ def build():
       frame(l,p,tt,desc,{x:url(x,s) for x in LG},ld,'\n'.join(body));U.append(p)
     # índice
     def li(s):
-      g=masses(l,s)[0][1];return f'<li><a href="{url(l,s)}" style="--c:{g["meta"]["color"]}"><b>{e(title(l,s))}</b><span>{e(full(l,s))}</span></a></li>'
+      g=masses(l,s)[0][1];return f'<li><a href="{url(l,s)}" style="--c:{g["meta"]["color"]}"><b>{e(title(l,s))}</b><span>{e(dfull(l,s))}</span></a></li>'
     fe=[s for s in DS if s[5:] in {'01-01','01-06','02-10','03-21','03-25','03-26','03-27','03-28','05-06','05-16','05-23','05-27','06-04','06-24','06-29','08-15','11-01','11-02','11-21','11-28','12-08','12-25'}]
     body=['<section style="background:#670009;color:#fff"><div class="wrap" style="padding-top:40px;padding-bottom:38px;display:flex;flex-direction:column;gap:12px">',f'<nav class="f-bc" aria-label="breadcrumb"><a href="/{DIR[l]}/">{e(t["mass"])}</a></nav>',f'<h1 class="mh1" style="font-size:52px;line-height:1.05;color:#EAB674">{e(t["home"].format(y=YEAR))}</h1><p style="font-size:21px;font-style:italic;color:#F3E4CF">{e(t["ixs"])}</p></div></section>',
      f'<section class="wrap" style="padding-top:40px;padding-bottom:64px"><h2 class="f-m" style="margin-top:0!important">{e(t["feasts"])}</h2><ul class="f-ix" style="margin-top:16px">{"".join(li(s) for s in fe)}</ul>',f'<h2 class="f-m">{e(t["all"].format(y=YEAR))}</h2>']
@@ -231,7 +235,7 @@ if __name__=='__main__':
   for l in LG:
     t=T[l];pick=[s for s in DS if s[5:] in('01-06','02-10','03-25','03-28','05-16','05-27','11-01','12-25')]
     b=(f'<!--feasts--><section class="wrap" style="padding-top:36px"><div class="e-box"><h2 class="e-h"><a href="{url(l,None)}">{e(t["home"].format(y=YEAR))} →</a></h2><p style="font-size:18px;color:#5E4632;margin:8px 0 14px">{e(t["homet"])}</p><div style="display:flex;flex-wrap:wrap;gap:8px">'
-      +''.join(f'<a href="{url(l,s)}" style="padding:8px 14px;border:1px solid #875B39;border-radius:999px;background:#fff;color:#2A1810;font-size:16px;line-height:1.2">{e(name(l,s))} <span style="color:#875B39">{e(dm(l,s))}</span></a>' for s in pick)+'</div></div></section><!--/feasts-->')
+      +''.join(f'<a href="{url(l,s)}" style="padding:8px 14px;border:1px solid #875B39;border-radius:999px;background:#fff;color:#2A1810;font-size:16px;line-height:1.2">{e(name(l,s))} <span style="color:#875B39">{e(ddm(l,s))}</span></a>' for s in pick)+'</div></div></section><!--/feasts-->')
     f=f'{DIR[l]}/index.html';h=open(f).read();h=re.sub(r'<!--feasts-->.*?<!--/feasts-->\n?','',h,flags=re.S)
     i=h.index('</section>',h.index('id="entry"'))+10;h=h[:i]+'\n'+b+h[i:];open(f,'w').write(h)
   for l,f in(('en','liturgical-year/index.html'),('pt','pt/ano-liturgico/index.html')):
