@@ -96,7 +96,7 @@ def page(path,l,x,head,foot,alt=''):
     b+=f'<section class="wrap e-txt" style="padding-top:44px;max-width:920px;display:flex;flex-direction:column;gap:16px"><h2 class="e-h">{e(hd)}</h2>{body}</section>\n'
   b+=f'<section class="wrap e-faq" style="padding-top:44px;padding-bottom:56px;max-width:920px">\n<h2 class="e-h">{e(x["faqh"])}</h2>'+''.join(f'<h3>{e(q)}</h3><p>{a}</p>' for q,a in x['faq'])+'</section>\n'
   b+=f'<section style="background:#F3E4CF;border-top:1px solid #D4B794"><div class="wrap" style="padding-top:28px;padding-bottom:32px;display:flex;flex-direction:column;gap:14px">\n<div class="e-lk"><b>{e(x["also"][0])}</b>'+''.join(f'<a href="{u}"{h}>{e(n)}</a>' for u,n,h in x['also'][1])+f'</div><div class="e-lk"><b>{e(x["ol"])}</b>'+''.join(f'<a href="{u}" hreflang="{c}" lang="{c}">{n}</a>' for c,u,n in ALL if c!=l)+'</div></div></section>\n'
-  b+=f'<script src="/js/entry.js?v=6" defer></script>\n<script src="/js/share.js?v=2" defer></script>\n{foot}\n</div>\n<script src="/js/install.js?v=6a4d7817" defer></script>\n</body>\n</html>\n'
+  b+=f'<script src="/js/entry.js?v=6" defer></script>\n<script src="/js/share.js?v=3" defer></script>\n{foot}\n</div>\n<script src="/js/install.js?v=6a4d7817" defer></script>\n</body>\n</html>\n'
   wr(path.strip('/')+'/index.html',h+b)
 P=lambda *t:''.join(f'<p>{x}</p>' for x in t)
 hdr=lambda l:part(rd(BASE[l]),'<header','</header>');ftr=lambda l:part(rd(BASE[l]),'<footer','</footer>')
@@ -160,12 +160,12 @@ for f in FILES:
     s=s.replace(f'href="/mass/?form=OF&amp;p={c}" hreflang="{c}"',f'href="{u}" hreflang="{c}"')
     if f not in('index.html','pt/index.html') and f'rel="alternate" hreflang="{c}"' not in s: s=s.replace('<link rel="alternate" hreflang="x-default"',f'<link rel="alternate" hreflang="{c}" href="{S}{u}">\n<link rel="alternate" hreflang="x-default"',1)
   s=s.replace('/js/entry.js?v=5','/js/entry.js?v=6')
-  if '/js/share.js' not in s: s=re.sub(r'<script src="/js/install\.js',lambda m:'<script src="/js/share.js?v=2" defer></script>\n'+m[0],s,count=1)
+  if '/js/share.js' not in s: s=re.sub(r'<script src="/js/install\.js',lambda m:'<script src="/js/share.js?v=3" defer></script>\n'+m[0],s,count=1)
   for u,n in PL.get(l,[]):
     if u not in s: s=re.sub(r'(<div class="e-lk"><b>[^<]*</b>)',lambda m:m[1]+f'<a href="{u}">{n}</a>',s,count=1)
   wr('./'+f,s)
 s=rd('mass/index.html')
-if '/js/share.js' not in s: s=s.replace('<footer><div class="wrap" id="foot">','<script src="/js/share.js?v=2"></script>\n<footer><div class="wrap" id="foot">',1);wr('./mass/index.html',s)
+if '/js/share.js' not in s: s=s.replace('<footer><div class="wrap" id="foot">','<script src="/js/share.js?v=3"></script>\n<footer><div class="wrap" id="foot">',1);wr('./mass/index.html',s)
 # --- sitemap
 s=rd('sitemap.xml')
 for u,p in[('/tl/misa-ngayon/','0.8'),('/hr/danasnja-misa/','0.8')]+[(p,'0.8') for p,_,_ in PAIR]:
