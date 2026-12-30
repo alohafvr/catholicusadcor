@@ -191,7 +191,7 @@ const oeDay=(P,d)=>OE||(new Date(d+'T12:00:00').getDay()===0||P.blocks.some(b=>b
 const on=c=>(grp(c)==='o'&&st.p!=='fr'?'o1':grp(c)==='m'&&SEL.m==='m4'&&!['fr','pl'].includes(st.p)?'m1':SEL[grp(c)])===c;
 let dates=[];const cache={};
 const localISO=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-async function get(url){if(!cache[url]){cache[url]=fetch(url+'?v=97204b7e12').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});cache[url].catch(()=>delete cache[url])}return cache[url]}
+async function get(url){if(!cache[url]){cache[url]=fetch(url+'?v=55263d677e').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});cache[url].catch(()=>delete cache[url])}return cache[url]}
 async function day(lang,d){const core=await get(`data/${lang}/core.json`);const mon=await get(`data/${lang}/${d.slice(0,7)}.json`);let rec=mon.days[d];if(!rec)throw new Error('no day');
   const rg=OFO.includes(st.p)||OFO.includes(st.t)?null:(await C2CR.load(lang))[d];if(rg)rec=Object.assign({},rec,{OF:rg.r});
   const ym=new Set();for(const f of Object.values(rec))for(const g of [f,...(f.alt||[])])for(const h of g.b)if(h.length>9)ym.add('20'+h.slice(0,2)+'-'+h.slice(2,4));

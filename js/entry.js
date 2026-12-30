@@ -24,7 +24,7 @@ var T0=document.createElement("section");T0.id="e-today";T0.className="wrap";T0.
 var W0=document.getElementById("entry-w");if(W0){var s0=document.createElement("section");s0.className="wrap e-nx";s0.hidden=true;T0.insertAdjacentElement("afterend",s0);var b0=add(s0,"div","e-box");W0.style.marginTop="0";W0.hidden=false;b0.appendChild(W0)}
 function pool(k,l,ids){var ym={};ym[D0.slice(0,7)]=1;var core=0;ids.forEach(function(h){if(h.length>9)ym["20"+h.slice(0,2)+"-"+h.slice(2,4)]=1;else core=1});
  return Promise.all([k==="office"&&core?get("/office/data/"+l+"/core.json?v="+VO):{}].concat(Object.keys(ym).map(function(m){return get("/"+k+"/data/"+l+"/"+m+".json?v="+(k==="office"?VO:VM)).then(function(j){return j.blocks})}))).then(function(a){return Object.assign.apply(null,[{}].concat(a))})}
-var VM="97204b7e12",VO="41e79e18b5",VL="2ad65f1516";
+var VM="55263d677e",VO="41e79e18b5",VL="2ad65f1516";
 function txt(l,r){return(r.s||[]).filter(function(g){return!g.r}).map(function(g){return X(l,g.t)}).join(" ")}
 function head(b,t,c,r){var h=add(b,"h3","e-th",t);if(r)add(h,"span","e-tr",r);return h}
 function fold(box){if(box.scrollHeight<1150)return;box.classList.add("fold");var b=add(box.parentNode,"button","e-more",U.all);b.type="button";box.insertAdjacentElement("afterend",b);b.onclick=function(){box.classList.remove("fold");b.remove()}}
