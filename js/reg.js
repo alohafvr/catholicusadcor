@@ -1,6 +1,6 @@
 /* C2C: país (calendário próprio) e variantes da língua */
 window.C2CR=(function(){
-var L=["BR","PT","US","DE","AT","CH","FR","IT","ES","MX","PL"],V="2";
+var L=["BR","PT","US","DE","AT","CH","FR","IT","ES","MX","PL"],V="3";
 var Z={PT:"Europe/Lisbon Atlantic/Azores Atlantic/Madeira",DE:"Europe/Berlin Europe/Busingen",AT:"Europe/Vienna",CH:"Europe/Zurich",FR:"Europe/Paris",IT:"Europe/Rome",ES:"Europe/Madrid Africa/Ceuta Atlantic/Canary",PL:"Europe/Warsaw",
 MX:"America/Mexico_City America/Cancun America/Merida America/Monterrey America/Matamoros America/Chihuahua America/Ciudad_Juarez America/Ojinaga America/Hermosillo America/Mazatlan America/Bahia_Banderas America/Tijuana",
 BR:"America/Sao_Paulo America/Araguaina America/Bahia America/Belem America/Boa_Vista America/Campo_Grande America/Cuiaba America/Eirunepe America/Fortaleza America/Maceio America/Manaus America/Noronha America/Porto_Velho America/Recife America/Rio_Branco America/Santarem Brazil/East Brazil/West",
