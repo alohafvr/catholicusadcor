@@ -9,6 +9,9 @@ it:["Parte precedente","Parte successiva","Parti della Messa","Testo e colori","
 fr:["Partie précédente","Partie suivante","Parties de la messe","Texte et couleurs","Taille du texte","Réduire le texte","Agrandir le texte","Fond","Automatique","Clair","Sombre","Retour en haut"],
 de:["Vorheriger Teil","Nächster Teil","Teile der Messe","Schrift und Farben","Schriftgröße","Schrift verkleinern","Schrift vergrößern","Hintergrund","Automatisch","Hell","Dunkel","Nach oben"],
 pl:["Poprzednia część","Następna część","Części Mszy","Tekst i kolory","Wielkość liter","Zmniejsz litery","Powiększ litery","Tło","Automatyczne","Jasne","Ciemne","Wróć na górę"],
+tl:["Nakaraang bahagi","Susunod na bahagi","Mga bahagi ng Misa","Teksto at kulay","Laki ng titik","Paliitin ang titik","Palakihin ang titik","Likuran","Awtomatiko","Maliwanag","Madilim","Bumalik sa itaas"],
+hr:["Prethodni dio","Sljedeći dio","Dijelovi mise","Tekst i boje","Veličina slova","Smanji slova","Povećaj slova","Pozadina","Automatski","Svijetlo","Tamno","Natrag na vrh"],
+uk:["Попередня частина","Наступна частина","Частини Меси","Текст і кольори","Розмір літер","Зменшити літери","Збільшити літери","Тло","Автоматично","Світле","Темне","Угору"],
 la:["Pars prior","Pars sequens","Partes Missæ","Litteræ et colores","Magnitudo litterarum","Litteras minue","Litteras auge","Color paginæ","Sponte","Clarus","Obscurus","Ad summam paginam"],
 el:["Προηγούμενο μέρος","Επόμενο μέρος","Μέρη","Γράμματα και χρώματα","Μέγεθος γραμμάτων","Μικρότερα γράμματα","Μεγαλύτερα γράμματα","Φόντο","Αυτόματο","Φωτεινό","Σκούρο","Επιστροφή στην κορυφή"]};
 var FS=[.9,1,1.15,1.3,1.5,1.75,2],cfg={fs:1,th:""};

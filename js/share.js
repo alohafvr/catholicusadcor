@@ -11,7 +11,8 @@ fr:["Envoyer par WhatsApp","Envoyer cette messe par WhatsApp","Messe","les lectu
 de:["Per WhatsApp senden","Diese Messe per WhatsApp senden","Messe","die Lesungen, das Evangelium und die ganze Messe, Zeile für Zeile"],
 pl:["Wyślij przez WhatsApp","Wyślij tę Mszę przez WhatsApp","Msza","czytania, Ewangelia i cała Msza, wers po wersie"],
 tl:["Ibahagi sa WhatsApp","Ibahagi sa WhatsApp ang Misang ito","Misa","ang mga pagbasa, ang Ebanghelyo at ang buong Misa, linya por linya"],
-hr:["Pošalji WhatsAppom","Pošalji ovu misu preko WhatsAppa","Misa","čitanja, evanđelje i cijela misa, redak po redak"]};
+hr:["Pošalji WhatsAppom","Pošalji ovu misu preko WhatsAppa","Misa","čitanja, evanđelje i cijela misa, redak po redak"],
+uk:["Надіслати у WhatsApp","Надіслати цю Месу у WhatsApp","Меса","читання, Євангеліє і вся Меса, рядок за рядком"]};
 var LOC={en:"en-GB",pt:"pt-BR",tl:"fil"};
 function val(i){var e=D.getElementById(i);return e&&e.value||""}
 function iso(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}

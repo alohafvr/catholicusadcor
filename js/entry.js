@@ -1,4 +1,4 @@
-(function(){var E=document.getElementById("entry");if(!E)return;var L=E.dataset.lang,K=E.dataset.kind,LOC={en:"en-GB",pt:"pt-BR",tl:"fil"}[L]||L,NR=L==="tl"||L==="hr";/* tl/hr: só o calendário geral */
+(function(){var E=document.getElementById("entry");if(!E)return;var L=E.dataset.lang,K=E.dataset.kind,LOC={en:"en-GB",pt:"pt-BR",tl:"fil"}[L]||L,NR=L==="tl"||L==="hr"||L==="uk";/* tl/hr/uk: só o calendário geral */
 function iso(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
 function add(p,t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;p.appendChild(e);return e}
 var ds=[];for(var i=0;i<7;i++){var d=new Date();d.setHours(12);d.setDate(d.getDate()+i);ds.push(d)}

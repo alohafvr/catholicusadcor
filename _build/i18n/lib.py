@@ -5,7 +5,7 @@ import json, os, re, glob, datetime as dt
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 DATA = os.path.join(ROOT, 'mass', 'data')
 HERE = os.path.dirname(os.path.abspath(__file__))
-LANGS = ('tl', 'hr')
+LANGS = ('tl', 'hr', 'uk')
 
 BOOKS = {  # latim: (tagalo, croata)
 'Genesis':('Genesis','Postanak'),'Exodus':('Exodo','Izlazak'),'Leviticus':('Levitico','Levitski zakonik'),'Numeri':('Mga Bilang','Brojevi'),
@@ -28,14 +28,27 @@ BOOKS = {  # latim: (tagalo, croata)
 '1 Petri':('1 Pedro','1 Petrova'),'2 Petri':('2 Pedro','2 Petrova'),'1 Ioannis':('1 Juan','1 Ivanova'),'2 Ioannis':('2 Juan','2 Ivanova'),
 '3 Ioannis':('3 Juan','3 Ivanova'),'Iudæ':('Judas','Judina'),'Apocalypsis':('Pahayag','Otkrivenje'),
 }
+UK = {  # nomes dos livros em ucraniano (uso católico)
+'Genesis':'Буття','Exodus':'Вихід','Leviticus':'Левит','Numeri':'Числа','Deuteronomium':'Второзаконня','Iosue':'Ісус Навин','Iudices':'Судді','Ruth':'Рут',
+'1 Samuelis':'1 Самуїла','2 Samuelis':'2 Самуїла','1 Regum':'1 Царів','2 Regum':'2 Царів','1 Paralipomenon':'1 Хронік','2 Paralipomenon':'2 Хронік',
+'Esdras':'Езра','Nehemias':'Неемія','Tobias':'Товит','Iudith':'Юдита','Esther':'Естер','1 Machabæorum':'1 Макавеїв','2 Machabæorum':'2 Макавеїв',
+'Iob':'Йов','Psalmus':'Псалом','Proverbia':'Приповідки','Ecclesiastes':'Проповідник','Canticum Canticorum':'Пісня пісень','Sapientia':'Мудрість','Ecclesiasticus':'Сирах',
+'Isaias':'Ісая','Ieremias':'Єремія','Lamentationes':'Плач Єремії','Baruch':'Варух','Ezechiel':'Єзекиїл','Daniel':'Даниїл','Osee':'Осія','Ioel':'Йоіл','Amos':'Амос',
+'Abdias':'Авдій','Ionas':'Йона','Michæas':'Міхей','Nahum':'Наум','Habacuc':'Авакум','Sophonias':'Софонія','Aggæus':'Аггей','Zacharias':'Захарія','Malachias':'Малахія',
+'Matthæus':'Матей','Marcus':'Марко','Lucas':'Лука','Ioannes':'Йоан','Actus Apostolorum':'Діяння','ad Romanos':'Римлян','1 ad Corinthios':'1 Корінтян','2 ad Corinthios':'2 Корінтян',
+'ad Galatas':'Галатів','ad Ephesios':'Ефесян','ad Philippenses':'Филип’ян','ad Colossenses':'Колосян','1 ad Thessalonicenses':'1 Солунян','2 ad Thessalonicenses':'2 Солунян',
+'1 ad Timotheum':'1 Тимотея','2 ad Timotheum':'2 Тимотея','ad Titum':'Тита','ad Philemonem':'Филимона','ad Hebræos':'Євреїв','Iacobi':'Якова','1 Petri':'1 Петра','2 Petri':'2 Петра',
+'1 Ioannis':'1 Йоана','2 Ioannis':'2 Йоана','3 Ioannis':'3 Йоана','Iudæ':'Юди','Apocalypsis':'Одкровення',
+}
+assert set(UK) == set(BOOKS)
 _BK = sorted(BOOKS, key=len, reverse=True)
-LECT = {'tl': 'Leksiyonaryo', 'hr': 'Lekcionar'}
+LECT = {'tl': 'Leksiyonaryo', 'hr': 'Lekcionar', 'uk': 'Лекціонарій'}
 def ref(s, L):
     """'1 Ioannis 2, 3-11' -> '1 Juan 2, 3-11'; None se não for referência."""
-    k = 0 if L == 'tl' else 1
+    name = (lambda b: UK[b]) if L == 'uk' else (lambda b: BOOKS[b][0 if L == 'tl' else 1])
     for b in _BK:
         if s == b or s.startswith(b + ' '):
-            return BOOKS[b][k] + s[len(b):]
+            return name(b) + s[len(b):]
     return None
 def rule(s, L):
     if s.startswith('Lectionarium: '):

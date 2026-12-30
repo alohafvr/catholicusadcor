@@ -2,13 +2,14 @@ C2C — Missa (forma ordinária) em tagalo (tl) e croata (hr)
 ==========================================================
 
 Tradução própria do C2C, a partir do latim (Vulgata Clementina e Missal Romano),
-não oficial, até chegar a licença da CBCP (Filipinas) e do HILP (Croácia).
-Só a forma ordinária. O app esconde tl/hr na forma extraordinária e no rito bizantino.
+não oficial, até chegar a licença da CBCP (Filipinas), do HILP (Croácia) e da Conferência dos Bispos da Ucrânia (rito latino).
+Só a forma ordinária. O app esconde tl/hr/uk na forma extraordinária e no rito bizantino.
 
 Arquivos
 - lib.py      regras comuns: nomes dos livros bíblicos (BOOKS), linha "Lectionarium", leitura dos dados em latim
 - tl/tm.json  memória de tradução do tagalo  {texto latino: tradução}
 - hr/tm.json  memória de tradução do croata
+- uk/tm.json  memória de tradução do ucraniano (nomes dos livros em lib.py, UK)
 - */ready.json dias que já estão completos (o build só publica dia 100 % traduzido)
 - */todo.json  lista gerada pelo todo.py (índices usados pelo add.py)
 
@@ -31,4 +32,7 @@ Tagalo: Panginoon, Diyos, Hesukristo, Espiritu Santo, Birheng Maria, San Jose; "
   tratamento de Deus por "ikaw/mo"; refrões curtos; títulos de dias como "Lunes sa Ikalawang Linggo ng Karaniwang Panahon".
 Croata: Gospodin, Bog, Isus Krist, Duh Sveti, Djevica Marija, sveti Josip; "Psalam", "Evanđelje";
   Došašće, Božićno vrijeme, Vrijeme kroz godinu, Korizma, Vazmeno vrijeme; svetkovina / blagdan / spomendan / neobvezni spomendan.
+Ucraniano: Господь, Бог, Ісус Христос, Святий Дух, Діва Марія, святий Йосиф; Матей, Марко, Лука, Йоан; "Меса", "Євангеліє", "священник";
+  "Ти/Твій" com maiúscula para Deus; Адвент, Різдвяний період, Звичайний період, Великий піст, Пасхальний період;
+  "Понеділок 1-го тижня Звичайного періоду", "2-га Неділя Звичайного періоду"; Урочистість / Свято / Спогад / необов’язковий спогад.
 Nunca copiar traduções oficiais (Bíblias, lecionários, missais): traduzir sempre do latim.

@@ -37,10 +37,11 @@ def cal(l):
   d=D.date(2027,1,1)
   while str(d+D.timedelta(1)) in days: d+=D.timedelta(1)
   return d
-UNTIL={l:cal(l) for l in('tl','hr')}
+UNTIL={l:cal(l) for l in('tl','hr','uk')}
 MTL='Enero Pebrero Marso Abril Mayo Hunyo Hulyo Agosto Setyembre Oktubre Nobyembre Disyembre'.split()
 MHR='siječnja veljače ožujka travnja svibnja lipnja srpnja kolovoza rujna listopada studenoga prosinca'.split()
 utl=UNTIL['tl'];uhr=UNTIL['hr'];utl=f'ika-{utl.day} ng {MTL[utl.month-1]} {utl.year}';uhr=f'{uhr.day}. {MHR[uhr.month-1]} {uhr.year}.'
+MUK='січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня'.split();uuk=UNTIL['uk'];uuk=f'{uuk.day} {MUK[uuk.month-1]} {uuk.year} року.'
 # --- respostas do povo (domingo comum do Ordinário): mesma posição em todas as línguas
 def resp(l):
   o={}
@@ -61,10 +62,10 @@ CSS='<style>.rsp{list-style:none;margin:6px 0 0;padding:0}.rsp li{display:grid;g
 ES=rd('es/misa-de-hoy/index.html')
 def part(s,a,b): i=s.index(a);return s[i:s.index(b,i)+len(b)]
 BASE={'es':'es/misa-de-hoy/index.html','pt':'pt/missa-diaria/index.html','en':'daily-mass/index.html'}
-ALL=[('en','/daily-mass/','English'),('pt','/pt/missa-diaria/','Português (Brasil)'),('es','/es/misa-de-hoy/','Español'),('it','/it/messa-del-giorno/','Italiano'),('fr','/fr/messe-du-jour/','Français'),('de','/de/messe-des-tages/','Deutsch'),('pl','/pl/msza-dnia/','Polski'),('tl','/tl/misa-ngayon/','Tagalog'),('hr','/hr/danasnja-misa/','Hrvatski')]
+ALL=[('en','/daily-mass/','English'),('pt','/pt/missa-diaria/','Português (Brasil)'),('es','/es/misa-de-hoy/','Español'),('it','/it/messa-del-giorno/','Italiano'),('fr','/fr/messe-du-jour/','Français'),('de','/de/messe-des-tages/','Deutsch'),('pl','/pl/msza-dnia/','Polski'),('tl','/tl/misa-ngayon/','Tagalog'),('hr','/hr/danasnja-misa/','Hrvatski'),('uk','/uk/mesa-sohodni/','Українська')]
 HL={'pt':'pt-BR'}
 ALT=''.join(f'<link rel="alternate" hreflang="{HL.get(l,l)}" href="{S}{u}">\n' for l,u,_ in ALL)+f'<link rel="alternate" hreflang="x-default" href="{S}/daily-mass/">\n'
-LOC={'pt':'pt_BR','en':'en_US','es':'es_ES','tl':'tl_PH','hr':'hr_HR'}
+LOC={'pt':'pt_BR','en':'en_US','es':'es_ES','tl':'tl_PH','hr':'hr_HR','uk':'uk_UA'}
 def chips(v): return '<div style="display:flex;flex-wrap:wrap;gap:8px">'+''.join(f'<a href="{e(u)}" style="padding:8px 14px;border:1px solid #875B39;border-radius:999px;background:#fff;color:#2A1810;font-size:17px;line-height:1.2;text-decoration:none">{e(n)}</a>' for u,n in v)+'</div>'
 def page(path,l,x,head,foot,alt=''):
   url=S+path;s=ES;h=s[:s.index('<body>')]
@@ -77,6 +78,7 @@ def page(path,l,x,head,foot,alt=''):
   if alt: h=re.sub(r'(<link rel="alternate" hreflang="es" href=")[^"]*',lambda m:m[1]+S+'/es/misa-de-hoy/',h)
   ld=[{"@context":"https://schema.org","@type":"WebPage","name":x['title'],"url":url,"description":x['desc'],"inLanguage":l,"isPartOf":{"@type":"WebSite","@id":S+"/#website","name":"Catholic to the Core","url":S+"/"}}]
   h=re.sub(r'<script type="application/ld\+json">.*?</script>',lambda m:'<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>',h)
+  if l=='uk': h=h.replace('</head>','<style>.c2c h1,.c2c h2,.c2c .lbl{font-family:"EB Garamond",Georgia,serif;font-weight:600;text-transform:none;letter-spacing:0}</style></head>')
   h=h.replace('</head>',CSS+'</head>')
   go=e(x['go'])
   b=f'''<body>
@@ -96,7 +98,7 @@ def page(path,l,x,head,foot,alt=''):
     b+=f'<section class="wrap e-txt" style="padding-top:44px;max-width:920px;display:flex;flex-direction:column;gap:16px"><h2 class="e-h">{e(hd)}</h2>{body}</section>\n'
   b+=f'<section class="wrap e-faq" style="padding-top:44px;padding-bottom:56px;max-width:920px">\n<h2 class="e-h">{e(x["faqh"])}</h2>'+''.join(f'<h3>{e(q)}</h3><p>{a}</p>' for q,a in x['faq'])+'</section>\n'
   b+=f'<section style="background:#F3E4CF;border-top:1px solid #D4B794"><div class="wrap" style="padding-top:28px;padding-bottom:32px;display:flex;flex-direction:column;gap:14px">\n<div class="e-lk"><b>{e(x["also"][0])}</b>'+''.join(f'<a href="{u}"{h}>{e(n)}</a>' for u,n,h in x['also'][1])+f'</div><div class="e-lk"><b>{e(x["ol"])}</b>'+''.join(f'<a href="{u}" hreflang="{c}" lang="{c}">{n}</a>' for c,u,n in ALL if c!=l)+'</div></div></section>\n'
-  b+=f'<script src="/js/entry.js?v=6" defer></script>\n<script src="/js/share.js?v=3" defer></script>\n{foot}\n</div>\n<script src="/js/install.js?v=6a4d7817" defer></script>\n</body>\n</html>\n'
+  b+=f'<script src="/js/entry.js?v=7" defer></script>\n<script src="/js/share.js?v=4" defer></script>\n{foot}\n</div>\n<script src="/js/install.js?v=6a4d7817" defer></script>\n</body>\n</html>\n'
   wr(path.strip('/')+'/index.html',h+b)
 P=lambda *t:''.join(f'<p>{x}</p>' for x in t)
 hdr=lambda l:part(rd(BASE[l]),'<header','</header>');ftr=lambda l:part(rd(BASE[l]),'<footer','</footer>')
@@ -139,7 +141,13 @@ XHR=dict(title='Današnja misa: čitanja i evanđelje dana · C2C',desc='Besplat
   ('Cijela misa, a ne samo čitanja',P('Pred tobom je svaki redak mise, od znaka križa do otpusta, s cjelovitim čitanjima dana. Prije mise stišaj mobitel.'))],
  faqh='Pitanja',faq=[('Je li prijevod službeni?','Nije. Hrvatski tekstovi prijevod su C2C-a s latinskoga. U crkvi ćeš čuti ponešto drukčije riječi. Zamijenit će ih službeni prijevod kad to Crkva dopusti.'),('Koji su dani spremni?',f'Na hrvatskom je spreman svaki dan do {uhr} Ostale dane dodajemo postupno.'),('Plaća li se?','Ne. C2C je besplatan i otvara se u pregledniku, bez registracije.')],
  also=('Također na C2C-u (na engleskom):',[('/divine-office/','Lauds, Vespers and Compline for today',en),('/lectio-divina/','Today’s Gospel with the Fathers of the Church',en)]),ol='Na drugim jezicima:')
-for l,u,x,n in(('tl','/tl/misa-ngayon/',XTL,NTL),('hr','/hr/danasnja-misa/',XHR,NHR)):
+XUK=dict(title='Меса сьогодні українською: читання та Євангеліє дня · C2C',desc='Безкоштовно, на телефоні: сьогоднішня Меса українською, рядок за рядком, з читаннями та Євангелієм дня і перекладом іншою мовою.',kick='Щоденна Меса · Українська',h1='Сьогоднішня Меса українською',lead='Де б ти не був, ти завжди вдома: одна Церква, одна віра',go='/mass/?form=OF&p=uk',btn='Відкрити сьогоднішню Месу →',today='Сьогодні',of='Звичайна форма →',next='Наступні дні',
+ secs=[('Живете за кордоном?',P('Ви можете стежити за Месою мовою країни, де живете, з українським перекладом під кожним рядком. Виберіть мову Меси:')+chips([(g('de','uk'),'Німецька + українська'),(g('pl','uk'),'Польська + українська'),(g('it','uk'),'Італійська + українська'),(g('en','uk'),'Англійська + українська'),(g('es','uk'),'Іспанська + українська'),(g('pt','uk'),'Португальська + українська'),(g('fr','uk'),'Французька + українська')])),
+  ('Уся Меса, а не лише читання',P('Перед вами кожен рядок Меси, від хресного знака до відпусту, з повними читаннями дня. Перед Месою вимкніть звук телефона.'))],
+ faqh='Запитання',faq=[('Це Божественна Літургія греко-католиків?','Ні. Українською тут подано Месу римського обряду, у звичайній формі. Божественна Літургія святого Йоана Золотоустого за календарем УГКЦ також є на C2C, але поки що грецькою та іншими мовами, без української.'),('Чи це офіційний переклад?','Ні. Українські тексти — це переклад C2C з латини. У церкві ви почуєте дещо інші слова. Його замінить офіційний переклад, коли це дозволить Церква.'),('Які дні готові?',f'Українською готовий кожен день до {uuk} Інші дні додаємо поступово.'),('Чи треба платити?','Ні. C2C безкоштовний і відкривається в браузері, без реєстрації.')],
+ also=('Також на C2C (англійською):',[('/divine-office/','Lauds, Vespers and Compline for today',en),('/lectio-divina/','Today’s Gospel with the Fathers of the Church',en)]),ol='Іншими мовами:')
+NUK=dict(main='Головне меню',exp='Досліджуйте',about='Про C2C',contact='Контакт',nav=[('/mass/?form=OF&amp;p=uk','Меса сьогодні',0),('/divine-office/','Часослов',1),('/lectio-divina/','Lectio Divina',1),('/rites/','Обряди',1),('/contact/','Контакт',1)])
+for l,u,x,n in(('tl','/tl/misa-ngayon/',XTL,NTL),('hr','/hr/danasnja-misa/',XHR,NHR),('uk','/uk/mesa-sohodni/',XUK,NUK)):
   page(u,l,x,*hf(l,u,n),alt=ALT)
   wr(f'{l}/index.html',f'<!DOCTYPE html>\n<html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(x["h1"])} · C2C</title><link rel="canonical" href="{S}{u}"><meta http-equiv="refresh" content="0;url={u}"></head><body><p><a href="{u}">{e(x["h1"])} →</a></p></body></html>\n')
 # --- /s/<língua>/: prévia do WhatsApp na língua certa, e segue para a Missa
@@ -152,23 +160,25 @@ for l,u,_ in ALL:
 <script>location.replace("/mass/"+(location.search||"?form=OF&p={l}")+location.hash)</script></head><body style="background:#FBF5EC;font-family:Georgia,serif;padding:24px"><p><a href="/mass/?form=OF&amp;p={l}">{t} →</a></p></body></html>
 ''')
 # --- ligações nas páginas que já existem
-FILES=['index.html','pt/index.html']+[u.strip('/')+'/index.html' for l,u,_ in ALL if l not in('tl','hr')]
+FILES=['index.html','pt/index.html']+[u.strip('/')+'/index.html' for l,u,_ in ALL if l not in('tl','hr','uk')]
 PL={'en':[('/polish-mass-in-english/','Polish Mass with English translation')],'pt':[('/pt/missa-em-alemao/','Missa em alemão com tradução')],'es':[('/es/misa-en-ingles/','Misa en inglés con traducción')]}
 for f in FILES:
   s=rd(f);l=re.search(r'<html lang="(..)',s)[1]
-  for c,u in(('tl','/tl/misa-ngayon/'),('hr','/hr/danasnja-misa/')):
+  if 'href="/uk/mesa-sohodni/"' not in s: s=re.sub(r'(<a href="/hr/danasnja-misa/" hreflang="hr" lang="hr"([^>]*)>Hrvatski(: Današnja misa)?</a>)',lambda m:m[1]+f'<a href="/uk/mesa-sohodni/" hreflang="uk" lang="uk"{m[2]}>Українська'+(': Меса сьогодні' if m[3] else '')+'</a>',s)
+  for c,u in(('tl','/tl/misa-ngayon/'),('hr','/hr/danasnja-misa/'),('uk','/uk/mesa-sohodni/')):
     s=s.replace(f'href="/mass/?form=OF&amp;p={c}" hreflang="{c}"',f'href="{u}" hreflang="{c}"')
     if f not in('index.html','pt/index.html') and f'rel="alternate" hreflang="{c}"' not in s: s=s.replace('<link rel="alternate" hreflang="x-default"',f'<link rel="alternate" hreflang="{c}" href="{S}{u}">\n<link rel="alternate" hreflang="x-default"',1)
-  s=s.replace('/js/entry.js?v=5','/js/entry.js?v=6')
-  if '/js/share.js' not in s: s=re.sub(r'<script src="/js/install\.js',lambda m:'<script src="/js/share.js?v=3" defer></script>\n'+m[0],s,count=1)
+  s=re.sub(r'/js/entry\.js\?v=\d+','/js/entry.js?v=7',s)
+  s=s.replace('/js/share.js?v=3','/js/share.js?v=4')
+  if '/js/share.js' not in s: s=re.sub(r'<script src="/js/install\.js',lambda m:'<script src="/js/share.js?v=4" defer></script>\n'+m[0],s,count=1)
   for u,n in PL.get(l,[]):
     if u not in s: s=re.sub(r'(<div class="e-lk"><b>[^<]*</b>)',lambda m:m[1]+f'<a href="{u}">{n}</a>',s,count=1)
   wr('./'+f,s)
 s=rd('mass/index.html')
-if '/js/share.js' not in s: s=s.replace('<footer><div class="wrap" id="foot">','<script src="/js/share.js?v=3"></script>\n<footer><div class="wrap" id="foot">',1);wr('./mass/index.html',s)
+if '/js/share.js' not in s: s=s.replace('<footer><div class="wrap" id="foot">','<script src="/js/share.js?v=4"></script>\n<footer><div class="wrap" id="foot">',1);wr('./mass/index.html',s)
 # --- sitemap
 s=rd('sitemap.xml')
-for u,p in[('/tl/misa-ngayon/','0.8'),('/hr/danasnja-misa/','0.8')]+[(p,'0.8') for p,_,_ in PAIR]:
+for u,p in[('/tl/misa-ngayon/','0.8'),('/hr/danasnja-misa/','0.8'),('/uk/mesa-sohodni/','0.8')]+[(p,'0.8') for p,_,_ in PAIR]:
   s=re.sub(rf'<url><loc>{re.escape(S+u)}</loc>.*?</url>\n?','',s,flags=re.S)
   s=s.replace('</urlset>',f'<url><loc>{S}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n</urlset>')
 wr('./sitemap.xml',s);print('pronto até',UNTIL)
