@@ -66,7 +66,7 @@ html[lang=la],html[lang=la] *,[lang=la],[lang=la] *{font-feature-settings:"locl"
 .hero .sub{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:16px}
 .dot{width:14px;height:14px;border-radius:50%;border:2px solid #EAB674;flex:none}
 </style>
-<header class="top"><div class="wrap"><a href="/" style="display:flex;align-items:center;gap:12px;text-decoration:none"><img src="c2c.png" alt="C2C"><b>CATHOLIC TO THE CORE</b></a><a href="/daily-mass/" id="about" style="margin-left:auto;color:#F3E4CF;font-size:16px;text-decoration:none">About this page</a></div></header><script src="/js/nav.js?v=7"></script><script src="/js/reg.js?v=5"></script><script src="/js/mvar.js?v=5"></script>
+<header class="top"><div class="wrap"><a href="/" style="display:flex;align-items:center;gap:12px;text-decoration:none"><img src="c2c.png" alt="C2C"><b>CATHOLIC TO THE CORE</b></a><a href="/daily-mass/" id="about" style="margin-left:auto;color:#F3E4CF;font-size:16px;text-decoration:none">About this page</a></div></header><script src="/js/nav.js?v=7"></script><script src="/js/reg.js?v=b7d24780"></script><script src="/js/mvar.js?v=4237f723"></script>
 <section class="hero"><div class="wrap">
   <div class="datebar"><button id="prev" aria-label="Previous day">‹</button><span class="d" id="dlabel"></span><button id="next" aria-label="Next day">›</button><button id="today" style="min-width:auto;padding:0 12px;font-size:15px"></button></div>
   <h1 id="title"></h1><p class="tt" id="ttitle"></p>
@@ -191,7 +191,7 @@ const oeDay=(P,d)=>OE||(new Date(d+'T12:00:00').getDay()===0||P.blocks.some(b=>b
 const on=c=>(grp(c)==='o'&&st.p!=='fr'?'o1':grp(c)==='m'&&SEL.m==='m4'&&!['fr','pl'].includes(st.p)?'m1':SEL[grp(c)])===c;
 let dates=[];const cache={};
 const localISO=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-async function get(url){if(!cache[url]){cache[url]=fetch(url+'?v=7864397731').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});cache[url].catch(()=>delete cache[url])}return cache[url]}
+async function get(url){if(!cache[url]){cache[url]=fetch(url+'?v=7680e8e363').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});cache[url].catch(()=>delete cache[url])}return cache[url]}
 async function day(lang,d){const core=await get(`data/${lang}/core.json`);const mon=await get(`data/${lang}/${d.slice(0,7)}.json`);let rec=mon.days[d];if(!rec)throw new Error('no day');
   const rg=OFO.includes(st.p)||OFO.includes(st.t)?null:(await C2CR.load(lang))[d];if(rg)rec=Object.assign({},rec,{OF:rg.r});
   const ym=new Set();for(const f of Object.values(rec))for(const g of [f,...(f.alt||[])])for(const h of g.b)if(h.length>9)ym.add('20'+h.slice(0,2)+'-'+h.slice(2,4));
@@ -225,6 +225,7 @@ const LAT_MON=['Ianuarii','Februarii','Martii','Aprilis','Maii','Iunii','Iulii',
 function latinDate(d){return `${LAT_DOW[d.getDay()]}, ${d.getDate()} ${LAT_MON[d.getMonth()]} ${d.getFullYear()}`}
 function segs(it,l){return (it.s||[]).map(g=>l&&!g.r?{t:C2CV.tv(l,g.t),r:g.r}:g).map(g=>g.r?`<span class="rub">(${esc(g.t)})</span>`:esc(g.t)).join(' ')}
 function item(it,lang,tr){const k=it.k,cls=tr?' tr':'';
+  if(it.t&&k!=='conse')it={...it,t:C2CR.pt(lang,it.t)};
   if(k==='head')return tr?`<p class="tr h">${esc(it.t)}</p>`:`<h2>${esc(it.t)}</h2>`;
   if(k==='sub')return tr?`<p class="tr h">${esc(it.t)}</p>`:`<h3>${esc(it.t)}</h3>`;
   if(k==='rub')return `<p class="ln rub${cls}">${esc(it.t)}${it.lat&&lang!=='la'?` <span class="lat">${esc(UI[lang].lat)}</span>`:''}</p>`;

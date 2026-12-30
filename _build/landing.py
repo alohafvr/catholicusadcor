@@ -7,6 +7,7 @@ rd=lambda p:open(p,encoding='utf-8').read()
 def wr(p,s):
   os.makedirs(os.path.dirname(p),exist_ok=True);open(p,'w',encoding='utf-8').write(s)
 e=lambda s:html.escape(s,quote=True)
+EV=__import__('hashlib').md5(open('js/entry.js','rb').read()).hexdigest()[:8]
 _c={}
 def J(l,m):
   if (l,m) not in _c: _c[l,m]=json.load(open(f'mass/data/{l}/{m}.json'))
@@ -63,7 +64,7 @@ ES=rd('es/misa-de-hoy/index.html')
 def part(s,a,b): i=s.index(a);return s[i:s.index(b,i)+len(b)]
 BASE={'es':'es/misa-de-hoy/index.html','pt':'pt/missa-diaria/index.html','en':'daily-mass/index.html'}
 ALL=[('en','/daily-mass/','English'),('pt','/pt/missa-diaria/','Português (Brasil)'),('es','/es/misa-de-hoy/','Español'),('it','/it/messa-del-giorno/','Italiano'),('fr','/fr/messe-du-jour/','Français'),('de','/de/messe-des-tages/','Deutsch'),('pl','/pl/msza-dnia/','Polski'),('tl','/tl/misa-ngayon/','Tagalog'),('hr','/hr/danasnja-misa/','Hrvatski'),('uk','/uk/mesa-sohodni/','Українська')]
-HL={'pt':'pt-BR'}
+HL={'pt':'pt'}
 ALT=''.join(f'<link rel="alternate" hreflang="{HL.get(l,l)}" href="{S}{u}">\n' for l,u,_ in ALL)+f'<link rel="alternate" hreflang="x-default" href="{S}/daily-mass/">\n'
 LOC={'pt':'pt_BR','en':'en_US','es':'es_ES','tl':'tl_PH','hr':'hr_HR','uk':'uk_UA'}
 def chips(v): return '<div style="display:flex;flex-wrap:wrap;gap:8px">'+''.join(f'<a href="{e(u)}" style="padding:8px 14px;border:1px solid #875B39;border-radius:999px;background:#fff;color:#2A1810;font-size:17px;line-height:1.2;text-decoration:none">{e(n)}</a>' for u,n in v)+'</div>'
@@ -98,7 +99,7 @@ def page(path,l,x,head,foot,alt=''):
     b+=f'<section class="wrap e-txt" style="padding-top:44px;max-width:920px;display:flex;flex-direction:column;gap:16px"><h2 class="e-h">{e(hd)}</h2>{body}</section>\n'
   b+=f'<section class="wrap e-faq" style="padding-top:44px;padding-bottom:56px;max-width:920px">\n<h2 class="e-h">{e(x["faqh"])}</h2>'+''.join(f'<h3>{e(q)}</h3><p>{a}</p>' for q,a in x['faq'])+'</section>\n'
   b+=f'<section style="background:#F3E4CF;border-top:1px solid #D4B794"><div class="wrap" style="padding-top:28px;padding-bottom:32px;display:flex;flex-direction:column;gap:14px">\n<div class="e-lk"><b>{e(x["also"][0])}</b>'+''.join(f'<a href="{u}"{h}>{e(n)}</a>' for u,n,h in x['also'][1])+f'</div><div class="e-lk"><b>{e(x["ol"])}</b>'+''.join(f'<a href="{u}" hreflang="{c}" lang="{c}">{n}</a>' for c,u,n in ALL if c!=l)+'</div></div></section>\n'
-  b+=f'<script src="/js/entry.js?v=7" defer></script>\n<script src="/js/share.js?v=4" defer></script>\n{foot}\n</div>\n<script src="/js/install.js?v=6a4d7817" defer></script>\n</body>\n</html>\n'
+  b+=f'<script src="/js/entry.js?v={EV}" defer></script>\n<script src="/js/share.js?v=4" defer></script>\n{foot}\n</div>\n<script src="/js/install.js?v=6a4d7817" defer></script>\n</body>\n</html>\n'
   wr(path.strip('/')+'/index.html',h+b)
 P=lambda *t:''.join(f'<p>{x}</p>' for x in t)
 hdr=lambda l:part(rd(BASE[l]),'<header','</header>');ftr=lambda l:part(rd(BASE[l]),'<footer','</footer>')
@@ -168,7 +169,7 @@ for f in FILES:
   for c,u in(('tl','/tl/misa-ngayon/'),('hr','/hr/danasnja-misa/'),('uk','/uk/mesa-sohodni/')):
     s=s.replace(f'href="/mass/?form=OF&amp;p={c}" hreflang="{c}"',f'href="{u}" hreflang="{c}"')
     if f not in('index.html','pt/index.html') and f'rel="alternate" hreflang="{c}"' not in s: s=s.replace('<link rel="alternate" hreflang="x-default"',f'<link rel="alternate" hreflang="{c}" href="{S}{u}">\n<link rel="alternate" hreflang="x-default"',1)
-  s=re.sub(r'/js/entry\.js\?v=\d+','/js/entry.js?v=7',s)
+  s=re.sub(r'/js/entry\.js\?v=\w+','/js/entry.js?v='+EV,s)
   s=s.replace('/js/share.js?v=3','/js/share.js?v=4')
   if '/js/share.js' not in s: s=re.sub(r'<script src="/js/install\.js',lambda m:'<script src="/js/share.js?v=4" defer></script>\n'+m[0],s,count=1)
   for u,n in PL.get(l,[]):

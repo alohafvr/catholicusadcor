@@ -126,6 +126,7 @@ footer a{color:#EAB674}
 <div class="rep"><div class="wrap" id="rep"><span>Found an error on this page, or have a question?</span><a href="mailto:favero.santos@gmail.com?subject=C2C%20%C2%B7%20Error%20report">Write to us →</a></div></div>
 <footer><div class="wrap" id="foot"></div></footer>
 
+<script src="/js/reg.js?v=b7d24780"></script>
 <script>
 {
 const LANGS=[['la','Latina'],['it','Italiano'],['pt','Português (Brasil)'],['en','English'],['fr','Français'],['de','Deutsch'],['pl','Polski'],['es','Español']];
@@ -149,27 +150,31 @@ async function day(lang,d){const core=await get(`data/${lang}/core.json`);const 
   const files=await Promise.all([...ym].map(m=>get(`data/${lang}/${m}.json`)));const pool=Object.assign({},core,...files.map(x=>x.blocks));
   const out={};for(const[k,f]of Object.entries(rec))out[k]={meta:f.meta,blocks:f.b.map(h=>pool[h])};return out}
 function save(){try{localStorage.setItem('c2c-officium',JSON.stringify({p:st.p,t:st.t}))}catch(e){}}
+const X=(l,s)=>window.C2CR&&C2CR.pt?C2CR.pt(l,s):s;
+const vopt=(c,n,cur)=>c!=='pt'?`<option value="${c}"${c===cur?' selected':''}>${n}</option>`:[['','pt','Português (Brasil)'],['PT','pt-PT','Português (Portugal)']].map(x=>`<option value="${x[1]}"${c===cur&&x[0]===C2CR.vr('pt')?' selected':''}>${x[2]}</option>`).join('');
+const setL=v=>{if(v.slice(0,2)==='pt'){C2CR.setvr('pt',v.slice(3));return 'pt'}return v};
 function fillSelects(){const u=UI[st.p];
-  $('main').innerHTML=LANGS.map(([c,n])=>`<option value="${c}"${c===st.p?' selected':''}>${n}</option>`).join('');
-  $('tr').innerHTML=`<option value="none">${esc(u.none)}</option>`+LANGS.filter(([c])=>c!==st.p).map(([c,n])=>`<option value="${c}"${c===st.t?' selected':''}>${n}</option>`).join('');
+  $('main').innerHTML=LANGS.map(([c,n])=>vopt(c,n,st.p)).join('');
+  $('tr').innerHTML=`<option value="none">${esc(u.none)}</option>`+LANGS.filter(([c])=>c!==st.p).map(([c,n])=>vopt(c,n,st.t)).join('');
   $('lMain').textContent=u.main;$('lTr').textContent=u.tr;$('today').textContent=u.today;
   $('fLAU').innerHTML=`${esc(u.lau)}<small>${esc(u.laus)}</small>`;$('fVES').innerHTML=`${esc(u.ves)}<small>${esc(u.vess)}</small>`;$('fCOM').innerHTML=`${esc(u.com)}<small>${esc(u.coms)}</small>`;
   for(const f of FORMS)$('f'+f).setAttribute('aria-pressed',st.form===f);
-  $('foot').textContent=u.foot;document.documentElement.lang=st.p==='pt'?'pt-BR':st.p;document.title=({"en":"Divine Office Today: Lauds, Vespers, Compline (1962) · C2C","pt":"Completas, Laudes e Vésperas de hoje em latim e português · C2C","es":"Completas, Laudes y Vísperas de hoy en latín y español · C2C","it":"Compieta, Lodi e Vespri di oggi in latino e italiano · C2C","fr":"Complies, Laudes et Vêpres du jour en latin et français · C2C","de":"Komplet, Laudes und Vesper heute, lateinisch-deutsch · C2C","pl":"Brewiarz na dziś po łacinie i polsku: Nieszpory, Kompleta · C2C"})[st.p]||`${u.title} — Catholic to the Core`;
+  $('foot').textContent=u.foot;document.documentElement.lang=st.p==='pt'?(C2CR.vr('pt')==='PT'?'pt-PT':'pt-BR'):st.p;document.title=({"en":"Divine Office Today: Lauds, Vespers, Compline (1962) · C2C","pt":"Completas, Laudes e Vésperas de hoje em latim e português · C2C","es":"Completas, Laudes y Vísperas de hoy en latín y español · C2C","it":"Compieta, Lodi e Vespri di oggi in latino e italiano · C2C","fr":"Complies, Laudes et Vêpres du jour en latin et français · C2C","de":"Komplet, Laudes und Vesper heute, lateinisch-deutsch · C2C","pl":"Brewiarz na dziś po łacinie i polsku: Nieszpory, Kompleta · C2C"})[st.p]||`${u.title} — Catholic to the Core`;
   $('prev').setAttribute('aria-label',u.prev);$('next').setAttribute('aria-label',u.next);$('swap').setAttribute('aria-label',u.swap);$('swap').title=u.swap;
   $('swap').disabled=st.t==='none';$('chips').setAttribute('aria-label',u.parts);document.querySelector('.seg').setAttribute('aria-label',u.formg);
   const ab=$('about');if(ab)ab.textContent=u.about}
 const LAT_DOW=['Dominica','Feria secunda','Feria tertia','Feria quarta','Feria quinta','Feria sexta','Sabbatum'];
 const LAT_MON=['Ianuarii','Februarii','Martii','Aprilis','Maii','Iunii','Iulii','Augusti','Septembris','Octobris','Novembris','Decembris'];
 function latinDate(d){return `${LAT_DOW[d.getDay()]}, ${d.getDate()} ${LAT_MON[d.getMonth()]} ${d.getFullYear()}`}
-function segs(it){return (it.s||[]).map(g=>g.r?`<span class="rub">(${esc(g.t)})</span>`:esc(g.t)).join(' ')}
+function segs(it,l){return (it.s||[]).map(g=>g.r?`<span class="rub">(${esc(X(l,g.t))})</span>`:esc(X(l,g.t))).join(' ')}
 function item(it,lang,tr){const k=it.k,cls=tr?' tr':'';
+  if(k!=='txt')it={...it,t:X(lang,it.t)};
   if(k==='head')return tr?`<p class="tr h">${esc(it.t)}</p>`:`<h2>${esc(it.t)}</h2>`;
   if(k==='sub')return tr?`<p class="tr h">${esc(it.t)}</p>`:`<h3>${esc(it.t)}</h3>`;
   if(k==='rub')return `<p class="ln rub${cls}">${esc(it.t)}</p>`;
   if(k==='txt'){const v=it.v?`<span class="v">${esc(it.v.split(':').pop())}</span>`:'';
     const lt=it.lat&&lang!=='la'?` <span class="lat" title="${esc(UI[lang].latin)}">${esc(UI[lang].lat)}</span>`:'';
-    return `<p class="ln${cls}">${it.p?`<span class="who">${esc(it.p)}</span>`:''}${v}${segs(it)}${lt}</p>`}
+    return `<p class="ln${cls}">${it.p?`<span class="who">${esc(it.p)}</span>`:''}${v}${segs(it,lang)}${lt}</p>`}
   return ''}
 function plain(it){return it?(it.k==='txt'?segs(it):(it.t||'')):''}
 async function render(){fillSelects();save();
@@ -179,7 +184,7 @@ async function render(){fillSelects();save();
   let P,T=null;
   try{const[pp,tt]=await Promise.all([day(st.p,d),st.t!=='none'?day(st.t,d):null]);P=pp[st.form];T=tt?tt[st.form]:null;if(!P)throw 0}
   catch(e){out.innerHTML=`<p class="load">${esc(UI[st.p].missing)}</p>`;$('title').textContent='';$('ttitle').textContent='';$('sub').textContent='';$('chips').innerHTML='';return}
-  $('title').textContent=P.meta.title;$('ttitle').textContent=T?T.meta.title:'';
+  $('title').textContent=X(st.p,P.meta.title);$('ttitle').textContent=T?X(st.t,T.meta.title):'';
   $('sub').textContent=[P.meta.first?UI[st.p].first:'',P.meta.sub||''].filter(Boolean).join(' · ');$('dot').style.background=P.meta.color||'#5B2C6F';
   const seen=new Set();let chips='',html='';
   P.blocks.forEach((b,bi)=>{const pm=new Map(b.rows),tm=T&&T.blocks[bi]?new Map(T.blocks[bi].rows):new Map();
@@ -192,8 +197,8 @@ function shift(n){const i=dates.indexOf(st.date);const j=Math.min(dates.length-1
 $('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);
 $('today').onclick=()=>{st.date=pick(localISO(new Date()));render()};
 for(const f of FORMS)$('f'+f).onclick=()=>{st.form=f;render()};
-$('main').onchange=e=>{st.p=e.target.value;if(st.t===st.p)st.t='none';render()};
-$('tr').onchange=e=>{st.t=e.target.value;render()};
+$('main').onchange=e=>{st.p=setL(e.target.value);if(st.t===st.p)st.t='none';render()};
+$('tr').onchange=e=>{st.t=setL(e.target.value);render()};
 $('swap').onclick=()=>{if(st.t!=='none'){[st.p,st.t]=[st.t,st.p];render()}};
 function pick(want){if(dates.includes(want))return want;const later=dates.filter(x=>x>=want);return later[0]||dates[dates.length-1]}
 get('data/index.json').then(ix=>{dates=[];for(let t=new Date(ix.first+'T12:00:00Z');;t.setUTCDate(t.getUTCDate()+1)){const x=t.toISOString().slice(0,10);if(x>ix.last)break;dates.push(x)}const h=location.hash.slice(1);st.date=pick(/^\d{4}-\d\d-\d\d$/.test(h)?h:localISO(new Date()));render()})

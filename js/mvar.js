@@ -38,7 +38,8 @@ es419:{
 "¿Creéis en Jesucristo, su único Hijo, nuestro Señor, que nació de la Virgen María, padeció y fue sepultado, resucitó de entre los muertos y está sentado a la derecha del Padre?":"¿Creen ustedes en Jesucristo, su único Hijo, nuestro Señor, que nació de la Virgen María, padeció y fue sepultado, resucitó de entre los muertos y está sentado a la derecha del Padre?",
 "¿Creéis en el Espíritu Santo, en la santa Iglesia católica, en la comunión de los santos, en el perdón de los pecados, en la resurrección de la carne y en la vida eterna?":"¿Creen ustedes en el Espíritu Santo, en la santa Iglesia católica, en la comunión de los santos, en el perdón de los pecados, en la resurrección de la carne y en la vida eterna?",
 "Podéis ir en paz.":"Pueden ir en paz."}};
-function tv(l,s){var v=window.C2CR?C2CR.vr(l):"";if(!v)return s;var m=M[l+v];if(m&&m[s])return m[s];
+function tv(l,s){return window.C2CR&&C2CR.pt?C2CR.pt(l,tv0(l,s)):tv0(l,s)}
+function tv0(l,s){var v=window.C2CR?C2CR.vr(l):"";if(!v)return s;var m=M[l+v];if(m&&m[s])return m[s];
  if(l==="pt"&&s.indexOf("Proclamação do Evangelho de Jesus Cristo ✠ segundo ")===0)return s.replace("Proclamação do Evangelho de Jesus Cristo ✠ segundo ","Evangelho de Nosso Senhor Jesus Cristo ✠ segundo São ");return s}
 /* roteiro das Orações eucarísticas II, III e IV, em palavras do C2C */
 var Q={

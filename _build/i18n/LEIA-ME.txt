@@ -23,8 +23,7 @@ Fluxo de um lote (ex.: um ou dois meses)
 5. python3 _build/i18n/build.py tl hr   → regera mass/data/tl e mass/data/hr do zero
    Depois: python3 _build/landing.py   → atualiza a data "pronto até" em tl/misa-ngayon e hr/danasnja-misa
    e os resumos dos dias em mass/cal/tl e mass/cal/hr (incluir tudo no commit)
-6. Trocar a versão do cache em mass/index.html (?v=... em get()):
-   new=$(find mass -name '*.json'|sort|xargs cat|md5sum|cut -c1-10)
+6. python3 _build/ver.py   → troca as versões do cache (?v=...) em mass, lectio, office e nas páginas de entrada
 7. Testar, publicar, conferir no ar e registrar no documento de acompanhamento.
 
 Regras de estilo

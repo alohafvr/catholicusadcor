@@ -1,6 +1,6 @@
 /* C2C: país (calendário próprio) e variantes da língua */
 window.C2CR=(function(){
-var L=["BR","PT","US","DE","AT","CH","FR","IT","ES","MX","PL"],V="3";
+var L=["BR","PT","US","DE","AT","CH","FR","IT","ES","MX","PL"],V="80ea11a7";
 var Z={PT:"Europe/Lisbon Atlantic/Azores Atlantic/Madeira",DE:"Europe/Berlin Europe/Busingen",AT:"Europe/Vienna",CH:"Europe/Zurich",FR:"Europe/Paris",IT:"Europe/Rome",ES:"Europe/Madrid Africa/Ceuta Atlantic/Canary",PL:"Europe/Warsaw",
 MX:"America/Mexico_City America/Cancun America/Merida America/Monterrey America/Matamoros America/Chihuahua America/Ciudad_Juarez America/Ojinaga America/Hermosillo America/Mazatlan America/Bahia_Banderas America/Tijuana",
 BR:"America/Sao_Paulo America/Araguaina America/Bahia America/Belem America/Boa_Vista America/Campo_Grande America/Cuiaba America/Eirunepe America/Fortaleza America/Maceio America/Manaus America/Noronha America/Porto_Velho America/Recife America/Rio_Branco America/Santarem Brazil/East Brazil/West",
@@ -30,4 +30,8 @@ function vr(l){if(l!=="pt"&&l!=="es")return"";var s={};try{s=JSON.parse(localSto
  if(l==="pt")return c==="PT"||(c!=="BR"&&/^pt-(PT|AO|MZ|CV|GW|ST|TL)/i.test(n))?"PT":"";
  return c==="MX"||c==="US"||(c!=="ES"&&/^es-(?!ES)/i.test(n))?"419":""}
 function setvr(l,v){var s={};try{s=JSON.parse(localStorage.getItem("c2c-var")||"{}")}catch(e){}s[l]=v;try{localStorage.setItem("c2c-var",JSON.stringify(s))}catch(e){}}
-return{cc:cc,set:set,name:name,load:load,opts:opts,label:function(l){return(T[l]||T.en)[0]},note:function(d,l){var n=(NT[cc()]||{})[d];return n?n[l]||n.en:""},link:function(d){var k=LK[cc()];return k?[k[0],k[1](d)]:null},vr:vr,setvr:setvr}})();
+/* grafia de Portugal para os textos em português */
+var W={Davi:"David","Jó":"Job","Jacó":"Jacob","Ló":"Lot",Isaque:"Isaac",Melquisedeque:"Melquisedec","Josafá":"Josafat",Acabe:"Acab",Hosana:"Hossana",hosana:"hossana",Batista:"Baptista",conosco:"connosco",Conosco:"Connosco",fato:"facto",fatos:"factos","úmida":"húmida","úmido":"húmido",umidade:"humidade","súdito":"súbdito","súditos":"súbditos","súdita":"súbdita",sutil:"subtil",sutilezas:"subtilezas",registros:"registos",registro:"registo",registrar:"registar",aspecto:"aspeto",aspectos:"aspetos","recepção":"receção","concepção":"conceção","percepção":"perceção",contato:"contacto",quatorze:"catorze",dezesseis:"dezasseis",dezessete:"dezassete",dezenove:"dezanove",cotidiano:"quotidiano",cotidiana:"quotidiana",aceito:"aceite",aceitos:"aceites"},KP=/^(estômag|fêmea|dêmo)/i,
+RX=/[A-Za-zÀ-ÖØ-öø-ÿ]+/g;
+function pt(l,s){if(l!=="pt"||!s||vr("pt")!=="PT")return s;return String(s).replace(RX,function(w){if(W.hasOwnProperty(w))return W[w];if(KP.test(w))return w;return w.replace(/([êôÊÔ])(?=[nm][aeiouáéíóúãõâ])/g,function(c){return{"ê":"é","ô":"ó","Ê":"É","Ô":"Ó"}[c]})})}
+return{pt:pt,cc:cc,set:set,name:name,load:load,opts:opts,label:function(l){return(T[l]||T.en)[0]},note:function(d,l){var n=(NT[cc()]||{})[d];return n?n[l]||n.en:""},link:function(d){var k=LK[cc()];return k?[k[0],k[1](d)]:null},vr:vr,setvr:setvr}})();

@@ -4,7 +4,7 @@ YEAR=int(sys.argv[1]) if len(sys.argv)>1 else 2027
 B='mass/data/';SITE='https://catholicusadcor.com'
 LG=['en','pt','es','it','fr','de','pl']
 DIR={'en':'daily-mass','pt':'pt/missa-diaria','es':'es/misa-de-hoy','it':'it/messa-del-giorno','fr':'fr/messe-du-jour','de':'de/messe-des-tages','pl':'pl/msza-dnia'}
-HL={'pt':'pt-BR'}
+HL={'pt':'pt'}
 _c={}
 def load(l,m):
   if (l,m) not in _c: _c[l,m]=json.load(open(f'{B}{l}/{m}.json'))
