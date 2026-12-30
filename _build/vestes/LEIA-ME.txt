@@ -1,0 +1,3 @@
+Desenho das vestes do sacerdote (home, seção "What the priest wears and why").
+ink.py: traço de gravura. draw.py: painel com as cinco vestes (v.svg). mini.py: casulas nas cinco cores. sec.py: textos EN/PT e montagem da seção.
+Os SVG são convertidos em img/vestments.webp (920x2484) e img/vest-<cor>.webp.
