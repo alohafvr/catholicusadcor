@@ -65,7 +65,7 @@ html[lang=la],html[lang=la] *,[lang=la],[lang=la] *{font-feature-settings:"locl"
 .hero .sub{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:16px}
 .dot{width:14px;height:14px;border-radius:50%;border:2px solid #EAB674;flex:none}
 </style>
-<header class="top"><div class="wrap"><a href="/" style="display:flex;align-items:center;gap:12px;text-decoration:none"><img src="c2c.png" alt="C2C"><b>CATHOLIC TO THE CORE</b></a><a href="/daily-mass/" id="about" style="margin-left:auto;color:#F3E4CF;font-size:16px;text-decoration:none">About this page</a></div></header><script src="/js/nav.js?v=7"></script><script src="/js/reg.js?v=55990196"></script><script src="/js/mvar.js?v=4237f723"></script>
+<header class="top"><div class="wrap"><a href="/" style="display:flex;align-items:center;gap:12px;text-decoration:none"><img src="c2c.png" alt="C2C"><b>CATHOLIC TO THE CORE</b></a><a href="/daily-mass/" id="about" style="margin-left:auto;color:#F3E4CF;font-size:16px;text-decoration:none">About this page</a></div></header><script src="/js/nav.js?v=7"></script><script src="/js/reg.js?v=b18fcf46"></script><script src="/js/mvar.js?v=4237f723"></script>
 <section class="hero"><div class="wrap">
   <div class="datebar"><button id="prev" aria-label="Previous day">‹</button><span class="d" id="dlabel"></span><button id="next" aria-label="Next day">›</button><button id="today" style="min-width:auto;padding:0 12px;font-size:15px"></button></div>
   <h1 id="title"></h1><p class="tt" id="ttitle"></p>
@@ -190,9 +190,9 @@ const oeDay=(P,d)=>OE||(new Date(d+'T12:00:00').getDay()===0||P.blocks.some(b=>b
 const on=c=>(grp(c)==='o'&&st.p!=='fr'?'o1':grp(c)==='m'&&SEL.m==='m4'&&!['fr','pl'].includes(st.p)?'m1':SEL[grp(c)])===c;
 let dates=[];const cache={};
 const localISO=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-async function get(url){if(!cache[url]){cache[url]=fetch(url+'?v=7cbaa321ff').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});cache[url].catch(()=>delete cache[url])}return cache[url]}
+async function get(url){if(!cache[url]){cache[url]=fetch(url+'?v=0b9af61e59').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});cache[url].catch(()=>delete cache[url])}return cache[url]}
 /* um arquivo pequeno por dia (data/<língua>/d/); se a versão do carimbo d.json não for a desta página, usa os meses */
-const DV='7cbaa321ff';async function dayFile(lang,d){try{const m=await get(`data/${lang}/d.json`);if(m.v===DV)return await get(`data/${lang}/d/${d}.json`)}catch(e){}return null}
+const DV='0b9af61e59';async function dayFile(lang,d){try{const m=await get(`data/${lang}/d.json`);if(m.v===DV)return await get(`data/${lang}/d/${d}.json`)}catch(e){}return null}
 /* calendário do país: só se as duas línguas da tela o têm (tl: só Filipinas; hr/uk: nenhum). Sem o dia na 2ª língua, ela fica de fora */
 async function regDay(lang,d){const c=C2CR.cc();if(!c||[st.p,st.t].some(l=>l!=='none'&&!C2CR.list(l).includes(c)))return null;
   const m=(await C2CR.load(st.p))[d];if(lang===st.p||!m)return m||null;const r=(await C2CR.load(lang))[d];if(!r)throw new Error('no day');return r}

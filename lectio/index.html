@@ -77,7 +77,7 @@ html[lang=la],html[lang=la] *,[lang=la],[lang=la] *{font-feature-settings:"locl"
 .hero .sub{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:16px}
 .dot{width:14px;height:14px;border-radius:50%;border:2px solid #EAB674;flex:none}
 </style>
-<header class="top"><div class="wrap"><a href="/" style="display:flex;align-items:center;gap:12px;text-decoration:none"><img src="c2c.png" alt="C2C"><b>CATHOLIC TO THE CORE</b></a><a href="/lectio-divina/" id="about" style="margin-left:auto;color:#F3E4CF;font-size:16px;text-decoration:none">About</a></div></header><script src="/js/nav.js?v=7"></script><script src="/js/reg.js?v=55990196"></script>
+<header class="top"><div class="wrap"><a href="/" style="display:flex;align-items:center;gap:12px;text-decoration:none"><img src="c2c.png" alt="C2C"><b>CATHOLIC TO THE CORE</b></a><a href="/lectio-divina/" id="about" style="margin-left:auto;color:#F3E4CF;font-size:16px;text-decoration:none">About</a></div></header><script src="/js/nav.js?v=7"></script><script src="/js/reg.js?v=b18fcf46"></script>
 <section class="hero"><div class="wrap">
   <div class="datebar"><button id="prev" aria-label="Previous day">‹</button><span class="d" id="dlabel"></span><button id="next" aria-label="Next day">›</button><button id="today" style="min-width:auto;padding:0 12px;font-size:15px"></button></div>
   <h1 id="title"></h1><p class="tt" id="ttitle"></p>
@@ -172,7 +172,7 @@ try{const q=new URLSearchParams(location.search);const f=(q.get('form')||'').toU
 if(!CODES.includes(st.p))st.p='en';if(st.t!=='none'&&(!CODES.includes(st.t)||st.t===st.p))st.t='none';
 let dates=[];const cache={};
 const localISO=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-async function get(url){if(!cache[url]){cache[url]=fetch(url+'?v=05ba3366ce').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});cache[url].catch(()=>delete cache[url])}return cache[url]}
+async function get(url){if(!cache[url]){cache[url]=fetch(url+'?v=c2f5092e62').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});cache[url].catch(()=>delete cache[url])}return cache[url]}
 const day0=(lang,d)=>get(`data/${lang}/${d}.json`);
 /* calendário do país: evangelho e comentários do dia que ali se celebra */
 async function day(lang,d){const[o,rg]=await Promise.all([day0(lang,d),C2CR.load(lang)]),x=rg[d];if(!x||(!x.l&&!x.c))return o;

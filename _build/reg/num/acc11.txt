@@ -1,0 +1,324 @@
+#si ergo videritis
+la|Verba quæ ego locutus sum vobis, spiritus et vita sunt. ‖ Verba vitæ æternæ habes.
+pt|As palavras que eu vos disse são espírito e vida. ‖ Tu tens palavras de vida eterna.
+en|The words that I have spoken to you, are spirit and life. ‖ You have the words of eternal life.
+es|Las palabras que yo os he dicho son espíritu y vida. ‖ Tú tienes palabras de vida eterna.
+it|Le parole che io vi ho detto sono spirito e vita. ‖ Tu hai parole di vita eterna.
+fr|Les paroles que je vous ai dites sont esprit et vie. ‖ Vous avez les paroles de la vie éternelle.
+de|Die Worte, die ich zu euch gesprochen habe, sind Geist und Leben. ‖ Du hast Worte des ewigen Lebens.
+pl|Słowa, które Ja wam powiedziałem, są duchem i życiem. ‖ Ty masz słowa życia wiecznego.
+tl|Ang mga salitang sinabi ko sa inyo ay espiritu at buhay. ‖ Nasa iyo ang mga salita ng buhay na walang hanggan.
+hr|Riječi koje sam vam ja govorio duh su i život. ‖ Ti imaš riječi života vječnoga.
+uk|Слова, які Я сказав вам, — це дух і життя. ‖ Ти маєш слова життя вічного.
+#et ait: Ecce ego
+la|Loquere, Domine, quia audit servus tuus. ‖ Verba vitæ æternæ habes.
+pt|Fala, Senhor, que o teu servo escuta. ‖ Tu tens palavras de vida eterna.
+en|Speak, Lord, for your servant hears. ‖ You have the words of eternal life.
+es|Habla, Señor, que tu siervo escucha. ‖ Tú tienes palabras de vida eterna.
+it|Parla, Signore, perché il tuo servo ascolta. ‖ Tu hai parole di vita eterna.
+fr|Parlez, Seigneur, car votre serviteur écoute. ‖ Vous avez les paroles de la vie éternelle.
+de|Rede, Herr, denn dein Knecht hört. ‖ Du hast Worte des ewigen Lebens.
+pl|Mów, Panie, bo słucha sługa Twój. ‖ Ty masz słowa życia wiecznego.
+tl|Magsalita ka, Panginoon, sapagkat nakikinig ang iyong lingkod. ‖ Nasa iyo ang mga salita ng buhay na walang hanggan.
+hr|Govori, Gospodine, sluga tvoj sluša. ‖ Ti imaš riječi života vječnoga.
+uk|Говори, Господи, бо слуга Твій слухає. ‖ Ти маєш слова життя вічного.
+#Caro enim mea
+la|Qui manducat meam carnem et bibit meum sanguinem, in me manet, et ego in illo.
+pt|Quem come a minha carne e bebe o meu sangue permanece em mim, e eu nele.
+en|He who eats my flesh, and drinks my blood, abides in me, and I in him.
+es|El que come mi carne y bebe mi sangre permanece en mí, y yo en él.
+it|Chi mangia la mia carne e beve il mio sangue rimane in me, e io in lui.
+fr|Celui qui mange ma chair et boit mon sang demeure en moi, et moi en lui.
+de|Wer mein Fleisch isst und mein Blut trinkt, bleibt in mir, und ich in ihm.
+pl|Kto pożywa ciało moje i pije krew moją, we Mnie mieszka, a Ja w nim.
+tl|Ang kumakain ng aking laman at umiinom ng aking dugo ay nananatili sa akin, at ako sa kanya.
+hr|Tko jede moje tijelo i pije moju krv, u meni ostaje, i ja u njemu.
+uk|Хто їсть Моє тіло і п’є Мою кров, у Мені перебуває, і Я в ньому.
+#Ego sum panis vivus
+la|Ego sum panis vivus, qui de cælo descendi. Si quis manducaverit ex hoc pane, vivet in æternum.
+pt|Eu sou o pão vivo que desceu do céu. Se alguém comer deste pão, viverá eternamente.
+en|I am the living bread which came down from heaven. If any man eat of this bread, he shall live for ever.
+es|Yo soy el pan vivo que ha bajado del cielo. Si alguno come de este pan, vivirá para siempre.
+it|Io sono il pane vivo, disceso dal cielo. Se uno mangia di questo pane, vivrà in eterno.
+fr|Je suis le pain vivant qui est descendu du ciel. Si quelqu’un mange de ce pain, il vivra éternellement.
+de|Ich bin das lebendige Brot, das vom Himmel herabgekommen ist. Wenn jemand von diesem Brot isst, wird er leben in Ewigkeit.
+pl|Ja jestem chlebem żywym, który z nieba zstąpił. Jeśli kto pożywać będzie z tego chleba, żyć będzie na wieki.
+tl|Ako ang tinapay na buhay na bumaba mula sa langit. Kung ang sinuman ay kumain ng tinapay na ito, mabubuhay siya magpakailanman.
+hr|Ja sam kruh živi koji siđoh s neba. Ako tko jede od ovoga kruha, živjet će uvijeke.
+uk|Я — хліб живий, що зійшов з неба. Якщо хто їстиме цей хліб, житиме повіки.
+#ut omnis qui credit in ipsum
+la|Exaltari oportet Filium hominis: ut omnis qui credit in ipsum, non pereat, sed habeat vitam æternam.
+pt|É necessário que o Filho do Homem seja levantado, para que todo aquele que nele crê não pereça, mas tenha a vida eterna.
+en|The Son of man must be lifted up, that whoever believes in him may not perish, but may have life everlasting.
+es|Es necesario que el Hijo del hombre sea levantado, para que todo el que crea en él no perezca, sino que tenga vida eterna.
+it|Bisogna che il Figlio dell’uomo sia innalzato, perché chiunque crede in lui non perisca, ma abbia la vita eterna.
+fr|Il faut que le Fils de l’homme soit élevé, afin que quiconque croit en lui ne périsse pas, mais qu’il ait la vie éternelle.
+de|Der Menschensohn muss erhöht werden, damit jeder, der an ihn glaubt, nicht verloren gehe, sondern ewiges Leben habe.
+pl|Trzeba, aby podwyższono Syna Człowieczego, aby każdy, kto w Niego wierzy, nie zginął, lecz miał żywot wieczny.
+tl|Kailangang itaas ang Anak ng Tao, upang ang sinumang sumampalataya sa kanya ay hindi mapahamak, kundi magkaroon ng buhay na walang hanggan.
+hr|Treba da bude podignut Sin Čovječji, da nitko tko u njega vjeruje ne propadne, nego da ima život vječni.
+uk|Треба, щоб Син Людський був піднесений, щоб кожен, хто вірує в Нього, не загинув, а мав життя вічне.
+#Et statim circumspic
+la|Hic est Filius meus carissimus: audite illum.
+pt|Este é o meu Filho amadíssimo: ouvi-o.
+en|This is my most dear Son; hear him.
+es|Este es mi Hijo amadísimo: escuchadlo.
+it|Questo è il mio Figlio carissimo: ascoltatelo.
+fr|Celui-ci est mon Fils bien-aimé : écoutez-le.
+de|Dies ist mein geliebter Sohn; auf ihn sollt ihr hören.
+pl|Ten jest Syn mój najmilszy: Jego słuchajcie.
+tl|Ito ang pinakamamahal kong Anak: pakinggan ninyo siya.
+hr|Ovo je Sin moj predragi: njega slušajte.
+uk|Це Син Мій найдорожчий: слухайте Його.
+#ut Deus, Domini
+la|Deus, Domini nostri Jesu Christi Pater gloriæ, det vobis spiritum sapientiæ et revelationis in agnitione ejus, ‖ illuminatos oculos cordis vestri, ut sciatis quæ sit spes vocationis ejus.
+pt|O Deus de nosso Senhor Jesus Cristo, o Pai da glória, vos dê um espírito de sabedoria e de revelação, para o conhecerdes verdadeiramente, ‖ e ilumine os olhos do vosso coração, para que saibais qual é a esperança a que ele vos chamou.
+en|May the God of our Lord Jesus Christ, the Father of glory, give you the spirit of wisdom and of revelation in the knowledge of him, ‖ the eyes of your heart being enlightened, that you may know what is the hope of his calling.
+es|El Dios de nuestro Señor Jesucristo, el Padre de la gloria, os dé espíritu de sabiduría y de revelación para conocerlo plenamente, ‖ iluminando los ojos de vuestro corazón, para que sepáis cuál es la esperanza de su vocación.
+it|Il Dio del Signore nostro Gesù Cristo, il Padre della gloria, vi dia uno spirito di sapienza e di rivelazione nella conoscenza di lui ‖ e illumini gli occhi del vostro cuore, perché sappiate quale sia la speranza della sua vocazione.
+fr|Que le Dieu de notre Seigneur Jésus-Christ, le Père de la gloire, vous donne un esprit de sagesse et de révélation pour le connaître, ‖ et qu’il illumine les yeux de votre cœur, pour que vous sachiez quelle est l’espérance de sa vocation.
+de|Der Gott unseres Herrn Jesus Christus, der Vater der Herrlichkeit, gebe euch den Geist der Weisheit und der Offenbarung in seiner Erkenntnis ‖ und erleuchte die Augen eures Herzens, damit ihr wisst, welches die Hoffnung seiner Berufung ist.
+pl|Bóg Pana naszego Jezusa Chrystusa, Ojciec chwały, niech da wam ducha mądrości i objawienia w poznaniu Jego ‖ i niech oświeci oczy serca waszego, abyście wiedzieli, jaka jest nadzieja powołania Jego.
+tl|Nawa'y ang Diyos ng ating Panginoong Hesukristo, ang Ama ng kaluwalhatian, ay magbigay sa inyo ng espiritu ng karunungan at pahayag sa pagkakilala sa kanya, ‖ at liwanagan ang mga mata ng inyong puso, upang malaman ninyo kung ano ang pag-asa ng kanyang pagtawag.
+hr|Bog Gospodina našega Isusa Krista, Otac slave, dao vam duha mudrosti i objave da ga spoznate ‖ i prosvijetlio oči vašega srca da znate koja je nada njegova poziva.
+uk|Нехай Бог Господа нашого Ісуса Христа, Отець слави, дасть вам духа мудрості й об’явлення у пізнанні Його ‖ і просвітить очі серця вашого, щоб ви знали, яка є надія покликання Його.
+#et a Jesu Christo
+la|Jesus Christus est testis fidelis, primogenitus mortuorum, et princeps regum terræ: dilexit nos, et lavit nos a peccatis nostris in sanguine suo.
+pt|Jesus Cristo é a testemunha fiel, o primogênito dentre os mortos, o príncipe dos reis da terra: ele nos amou e nos lavou dos nossos pecados no seu sangue.
+en|Jesus Christ is the faithful witness, the firstborn of the dead, and the prince of the kings of the earth: he has loved us, and washed us from our sins in his own blood.
+es|Jesucristo es el testigo fiel, el primogénito de entre los muertos, el príncipe de los reyes de la tierra: él nos amó y nos lavó de nuestros pecados con su sangre.
+it|Gesù Cristo è il testimone fedele, il primogenito dei morti e il principe dei re della terra: ci ha amati e ci ha lavati dai nostri peccati nel suo sangue.
+fr|Jésus-Christ est le témoin fidèle, le premier-né d’entre les morts et le prince des rois de la terre : il nous a aimés et nous a lavés de nos péchés dans son sang.
+de|Jesus Christus ist der treue Zeuge, der Erstgeborene der Toten und der Fürst der Könige der Erde: Er hat uns geliebt und uns von unseren Sünden gewaschen in seinem Blut.
+pl|Jezus Chrystus jest świadkiem wiernym, pierworodnym z umarłych i księciem królów ziemi: On nas umiłował i obmył nas z grzechów naszych we krwi swojej.
+tl|Si Hesukristo ang tapat na saksi, ang panganay sa mga patay, at ang pinuno ng mga hari sa lupa: inibig niya tayo at hinugasan tayo mula sa ating mga kasalanan sa kanyang dugo.
+hr|Isus Krist je svjedok vjerni, prvorođenac od mrtvih i vladar kraljeva zemaljskih: on nas uzljubi i opra nas od grijeha naših krvlju svojom.
+uk|Ісус Христос — свідок вірний, первородний з мертвих і владика царів землі: Він полюбив нас і обмив нас від гріхів наших Своєю кров’ю.
+#2et a Jesu Christo
+la|Jesus Christus est primogenitus mortuorum: ‖ ipsi gloria et imperium in sæcula sæculorum. Amen.
+pt|Jesus Cristo é o primogênito dentre os mortos: ‖ a ele a glória e o império pelos séculos dos séculos. Amém.
+en|Jesus Christ is the firstborn of the dead: ‖ to him be glory and empire for ever and ever. Amen.
+es|Jesucristo es el primogénito de entre los muertos: ‖ a él la gloria y el imperio por los siglos de los siglos. Amén.
+it|Gesù Cristo è il primogenito dei morti: ‖ a lui la gloria e l’impero nei secoli dei secoli. Amen.
+fr|Jésus-Christ est le premier-né d’entre les morts : ‖ à lui la gloire et l’empire dans les siècles des siècles. Amen.
+de|Jesus Christus ist der Erstgeborene der Toten: ‖ ihm sei die Herrlichkeit und die Herrschaft in alle Ewigkeit. Amen.
+pl|Jezus Chrystus jest pierworodnym z umarłych: ‖ Jemu chwała i panowanie na wieki wieków. Amen.
+tl|Si Hesukristo ang panganay sa mga patay: ‖ sumakanya ang kaluwalhatian at ang kapangyarihan magpakailanman. Amen.
+hr|Isus Krist je prvorođenac od mrtvih: ‖ njemu slava i vlast u vijeke vjekova. Amen.
+uk|Ісус Христос — первородний з мертвих: ‖ Йому слава і влада на віки вічні. Амінь.
+#in qua et vocavit
+la|Deus vocavit nos per Evangelium in acquisitionem gloriæ Domini nostri Jesu Christi.
+pt|Deus nos chamou por meio do Evangelho, para alcançarmos a glória de nosso Senhor Jesus Cristo.
+en|God has called us by the gospel, to obtain the glory of our Lord Jesus Christ.
+es|Dios nos llamó por medio del Evangelio, para que alcancemos la gloria de nuestro Señor Jesucristo.
+it|Dio ci ha chiamati per mezzo del Vangelo, per l’acquisto della gloria del Signore nostro Gesù Cristo.
+fr|Dieu nous a appelés par l’Évangile, pour acquérir la gloire de notre Seigneur Jésus-Christ.
+de|Gott hat uns durch das Evangelium berufen, um die Herrlichkeit unseres Herrn Jesus Christus zu erlangen.
+pl|Bóg powołał nas przez Ewangelię ku osiągnięciu chwały Pana naszego Jezusa Chrystusa.
+tl|Tinawag tayo ng Diyos sa pamamagitan ng Ebanghelyo, upang makamtan natin ang kaluwalhatian ng ating Panginoong Hesukristo.
+hr|Bog nas pozva po evanđelju da steknemo slavu Gospodina našega Isusa Krista.
+uk|Бог покликав нас через Євангеліє, щоб ми осягнули славу Господа нашого Ісуса Христа.
+#Verumtamen existimo
+la|Omnia arbitror ut stercora, ut Christum lucrifaciam, ‖ et inveniar in illo.
+pt|Considero tudo como esterco, a fim de ganhar Cristo ‖ e ser achado nele.
+en|I count all things but as dung, that I may gain Christ ‖ and may be found in him.
+es|Todo lo tengo por basura, con tal de ganar a Cristo ‖ y ser hallado en él.
+it|Tutto considero spazzatura, per guadagnare Cristo ‖ ed essere trovato in lui.
+fr|Je regarde toutes choses comme des ordures, afin de gagner le Christ ‖ et d’être trouvé en lui.
+de|Ich halte alles für Unrat, um Christus zu gewinnen ‖ und in ihm gefunden zu werden.
+pl|Wszystko uważam za gnój, abym Chrystusa pozyskał ‖ i abym był znaleziony w Nim.
+tl|Itinuturing kong dumi ang lahat ng bagay, makamtan ko lamang si Kristo ‖ at matagpuan ako sa kanya.
+hr|Sve smatram smećem da Krista steknem ‖ i da se u njemu nađem.
+uk|Усе вважаю за сміття, щоб придбати Христа ‖ і знайтися в Ньому.
+#Manifestata est autem
+la|Salvator noster Jesus Christus destruxit quidem mortem, illuminavit autem vitam, et incorruptionem per Evangelium.
+pt|Nosso Salvador Jesus Cristo destruiu a morte e fez brilhar a vida e a incorruptibilidade por meio do Evangelho.
+en|Our Saviour Jesus Christ has destroyed death, and has brought to light life and incorruption by the gospel.
+es|Nuestro Salvador Jesucristo destruyó la muerte e hizo brillar la vida y la incorrupción por medio del Evangelio.
+it|Il nostro Salvatore Gesù Cristo ha distrutto la morte e ha fatto risplendere la vita e l’incorruttibilità per mezzo del Vangelo.
+fr|Notre Sauveur Jésus-Christ a détruit la mort et a mis en lumière la vie et l’immortalité par l’Évangile.
+de|Unser Heiland Jesus Christus hat den Tod vernichtet, Leben aber und Unvergänglichkeit ans Licht gebracht durch das Evangelium.
+pl|Zbawiciel nasz Jezus Chrystus zniszczył śmierć, a oświecił żywot i nieskażenie przez Ewangelię.
+tl|Winasak ng ating Tagapagligtas na si Hesukristo ang kamatayan, at nagbigay-liwanag siya sa buhay at sa kawalang-kasiraan sa pamamagitan ng Ebanghelyo.
+hr|Spasitelj naš Isus Krist uništi smrt, a obasja život i neraspadljivost po evanđelju.
+uk|Спаситель наш Ісус Христос знищив смерть і осяяв життя та нетління через Євангеліє.
+#Ideo et nos gratias
+la|Accipite verbum Dei, non ut verbum hominum, sed, sicut est vere, verbum Dei.
+pt|Acolhei a palavra de Deus, não como palavra de homens, mas como ela é verdadeiramente, palavra de Deus.
+en|Receive the word of God, not as the word of men, but, as it truly is, the word of God.
+es|Acoged la palabra de Dios, no como palabra de hombres, sino como lo que es en verdad, palabra de Dios.
+it|Accogliete la parola di Dio, non come parola di uomini, ma, come è veramente, parola di Dio.
+fr|Recevez la parole de Dieu, non comme la parole des hommes, mais, ainsi qu’elle l’est véritablement, comme la parole de Dieu.
+de|Nehmt das Wort Gottes auf, nicht als Menschenwort, sondern, wie es wahrhaft ist, als Wort Gottes.
+pl|Przyjmujcie słowo Boże nie jako słowo ludzkie, lecz, jak jest prawdziwie, jako słowo Boże.
+tl|Tanggapin ninyo ang salita ng Diyos, hindi bilang salita ng tao, kundi, gaya ng tunay na ito, bilang salita ng Diyos.
+hr|Primite riječ Božju, ne kao riječ ljudsku, nego, kakva uistinu jest, kao riječ Božju.
+uk|Прийміть слово Боже не як слово людське, а, яким воно справді є, як слово Боже.
+#Quod autem in bonam
+la|Beati qui in corde bono et optimo audientes verbum retinent, et fructum afferunt in patientia.
+pt|Bem-aventurados os que, ouvindo a palavra com coração bom e excelente, a conservam e dão fruto pela perseverança.
+en|Blessed are they who in a good and very good heart, hearing the word, keep it, and bring forth fruit in patience.
+es|Bienaventurados los que, oyendo la palabra con corazón bueno y excelente, la retienen y dan fruto con perseverancia.
+it|Beati coloro che, ascoltata la parola con cuore buono e ottimo, la custodiscono e portano frutto con perseveranza.
+fr|Heureux ceux qui, ayant écouté la parole avec un cœur bon et excellent, la retiennent, et portent du fruit par la patience.
+de|Selig, die das Wort mit gutem und bestem Herzen hören, es festhalten und Frucht bringen in Geduld.
+pl|Błogosławieni, którzy w sercu dobrym i najlepszym słuchając słowa, zatrzymują je i wydają owoc w cierpliwości.
+tl|Mapapalad ang mga nakikinig ng salita na may mabuti at dalisay na puso, iniingatan ito, at namumunga sa pagtitiyaga.
+hr|Blago onima koji, čuvši riječ, zadrže je u dobru i plemenitu srcu i donose plod u ustrajnosti.
+uk|Блаженні ті, що, почувши слово, зберігають його в доброму й найкращому серці і приносять плід у терпеливості.
+#Et ecce homo erat in Jerusalem
+la|Exspectabant consolationem Israël, et Spiritus Sanctus erat in eis.
+pt|Esperavam a consolação de Israel, e o Espírito Santo estava com eles.
+en|They were waiting for the consolation of Israel, and the Holy Spirit was upon them.
+es|Esperaban la consolación de Israel, y el Espíritu Santo estaba en ellos.
+it|Aspettavano la consolazione d’Israele, e lo Spirito Santo era in loro.
+fr|Ils attendaient la consolation d’Israël, et l’Esprit Saint était en eux.
+de|Sie warteten auf den Trost Israels, und der Heilige Geist war in ihnen.
+pl|Oczekiwali pociechy Izraela, a Duch Święty był w nich.
+tl|Naghihintay sila ng kaaliwan ng Israel, at ang Espiritu Santo ay nasa kanila.
+hr|Iščekivali su utjehu Izraelovu, i Duh Sveti bijaše na njima.
+uk|Вони чекали втіхи Ізраїля, і Святий Дух був у них.
+#Et quædam mulier
+la|Aperi, Domine, cor nostrum intendere his quæ dicuntur a Filio tuo.
+pt|Abre, Senhor, o nosso coração para atendermos ao que diz o teu Filho.
+en|Open our heart, O Lord, to attend to the things that are said by your Son.
+es|Abre, Señor, nuestro corazón para que atendamos a lo que dice tu Hijo.
+it|Apri, Signore, il nostro cuore, perché aderiamo alle cose dette dal tuo Figlio.
+fr|Ouvrez, Seigneur, notre cœur, pour que nous soyons attentifs à ce que dit votre Fils.
+de|Öffne, Herr, unser Herz, damit wir achtgeben auf das, was dein Sohn sagt.
+pl|Otwórz, Panie, serce nasze, abyśmy pilnie słuchali tego, co mówi Syn Twój.
+tl|Buksan mo, Panginoon, ang aming puso, upang makinig kami sa sinasabi ng iyong Anak.
+hr|Otvori, Gospodine, srce naše da pazimo na ono što govori Sin tvoj.
+uk|Відкрий, Господи, серце наше, щоб ми уважно слухали те, що говорить Син Твій.
+#et dixit eis: Quoniam sic
+la|Oportebat Christum pati, et resurgere a mortuis, ‖ et ita intrare in gloriam suam.
+pt|Era necessário que o Cristo padecesse e ressuscitasse dos mortos ‖ e assim entrasse na sua glória.
+en|It behoved Christ to suffer, and to rise again from the dead, ‖ and so to enter into his glory.
+es|Era necesario que el Cristo padeciera y resucitara de entre los muertos ‖ y así entrara en su gloria.
+it|Bisognava che il Cristo patisse e risorgesse dai morti ‖ e così entrasse nella sua gloria.
+fr|Il fallait que le Christ souffrît, qu’il ressuscitât d’entre les morts ‖ et qu’il entrât ainsi dans sa gloire.
+de|Christus musste leiden und von den Toten auferstehen ‖ und so in seine Herrlichkeit eingehen.
+pl|Trzeba było, aby Chrystus cierpiał i zmartwychwstał ‖ i tak wszedł do chwały swojej.
+tl|Kinailangang magdusa ang Kristo at muling mabuhay mula sa mga patay, ‖ at sa gayon ay pumasok sa kanyang kaluwalhatian.
+hr|Trebalo je da Krist trpi i uskrsne od mrtvih ‖ i tako uđe u svoju slavu.
+uk|Належало Христові постраждати й воскреснути з мертвих ‖ і так увійти у славу Свою.
+#ut omnes unum
+la|Omnes unum sint, sicut tu Pater in me, et ego in te: ut credat mundus, quia tu me misisti.
+pt|Que todos sejam um, assim como tu, ó Pai, estás em mim e eu em ti, a fim de que o mundo creia que tu me enviaste.
+en|May they all be one, as you, Father, in me, and I in you; that the world may believe that you have sent me.
+es|Que todos sean uno, como tú, Padre, en mí y yo en ti, para que el mundo crea que tú me has enviado.
+it|Tutti siano una cosa sola, come tu, Padre, in me e io in te, perché il mondo creda che tu mi hai mandato.
+fr|Que tous soient un, comme vous, Père, en moi, et moi en vous, afin que le monde croie que vous m’avez envoyé.
+de|Alle sollen eins sein, wie du, Vater, in mir und ich in dir, damit die Welt glaubt, dass du mich gesandt hast.
+pl|Aby wszyscy byli jedno, jak Ty, Ojcze, we Mnie, a Ja w Tobie, aby świat uwierzył, że Ty Mnie posłałeś.
+tl|Nawa'y maging isa silang lahat, gaya mo, Ama, na nasa akin, at ako'y nasa iyo: upang sumampalataya ang sanlibutan na ikaw ang nagsugo sa akin.
+hr|Da svi budu jedno, kao što si ti, Oče, u meni i ja u tebi, da svijet uzvjeruje da si me ti poslao.
+uk|Щоб усі були одно, як Ти, Отче, в Мені, і Я в Тобі, щоб світ увірував, що Ти послав Мене.
+#quoniam quidem Deus
+la|Deus erat in Christo mundum reconcilians sibi, et posuit in nobis verbum reconciliationis.
+pt|Deus estava em Cristo reconciliando o mundo consigo, e confiou-nos a palavra da reconciliação.
+en|God was in Christ, reconciling the world to himself, and he has placed in us the word of reconciliation.
+es|Dios estaba en Cristo reconciliando consigo el mundo, y puso en nosotros la palabra de la reconciliación.
+it|Dio era in Cristo per riconciliare a sé il mondo, e ha posto in noi la parola della riconciliazione.
+fr|Dieu était dans le Christ, se réconciliant le monde, et il a mis en nous la parole de la réconciliation.
+de|Gott war in Christus und hat die Welt mit sich versöhnt, und er hat in uns das Wort der Versöhnung gelegt.
+pl|Bóg był w Chrystusie, jednając świat ze sobą, i złożył w nas słowo pojednania.
+tl|Ang Diyos ay na kay Kristo, na pinakikipagkasundo ang sanlibutan sa kanyang sarili, at inilagay niya sa atin ang salita ng pakikipagkasundo.
+hr|Bog bijaše u Kristu pomirujući svijet sa sobom, i stavi u nas riječ pomirenja.
+uk|Бог був у Христі, примиряючи світ із Собою, і вклав у нас слово примирення.
+#ut sitis sine
+la|Lucetis sicut luminaria in mundo, ‖ verbum vitæ continentes.
+pt|Brilhais como luzeiros no mundo, ‖ conservando a palavra da vida.
+en|You shine as lights in the world, ‖ holding forth the word of life.
+es|Brilláis como lumbreras en el mundo, ‖ manteniendo la palabra de la vida.
+it|Voi risplendete come luminari nel mondo, ‖ tenendo salda la parola di vita.
+fr|Vous brillez comme des flambeaux dans le monde, ‖ portant la parole de vie.
+de|Ihr leuchtet wie Himmelslichter in der Welt, ‖ indem ihr am Wort des Lebens festhaltet.
+pl|Świecicie jak światła na świecie, ‖ zachowując słowo życia.
+tl|Nagniningning kayo na parang mga tanglaw sa sanlibutan, ‖ taglay ang salita ng buhay.
+hr|Svijetlite kao svjetlila u svijetu, ‖ držeći riječ života.
+uk|Ви сяєте, мов світила у світі, ‖ зберігаючи слово життя.
+#nos autem prædicamus
+la|Nos prædicamus Christum crucifixum: ‖ Christum Dei virtutem, et Dei sapientiam.
+pt|Nós pregamos Cristo crucificado: ‖ Cristo, poder de Deus e sabedoria de Deus.
+en|We preach Christ crucified: ‖ Christ, the power of God, and the wisdom of God.
+es|Nosotros predicamos a Cristo crucificado: ‖ a Cristo, fuerza de Dios y sabiduría de Dios.
+it|Noi predichiamo Cristo crocifisso: ‖ Cristo, potenza di Dio e sapienza di Dio.
+fr|Nous prêchons le Christ crucifié : ‖ le Christ, puissance de Dieu et sagesse de Dieu.
+de|Wir verkünden Christus, den Gekreuzigten: ‖ Christus, Gottes Kraft und Gottes Weisheit.
+pl|My głosimy Chrystusa ukrzyżowanego: ‖ Chrystusa, moc Bożą i mądrość Bożą.
+tl|Ipinangangaral namin si Kristong ipinako sa krus: ‖ si Kristo, ang kapangyarihan ng Diyos at ang karunungan ng Diyos.
+hr|Mi propovijedamo Krista raspetoga: ‖ Krista, Božju snagu i Božju mudrost.
+uk|Ми проповідуємо Христа розп’ятого: ‖ Христа, Божу силу і Божу мудрість.
+#Et qui præibant
+la|Benedictus qui venit in nomine Domini: ‖ benedictum quod venit regnum patris nostri David.
+pt|Bendito o que vem em nome do Senhor; ‖ bendito o reino que vem, do nosso pai Davi.
+en|Blessed is he who comes in the name of the Lord: ‖ blessed be the kingdom of our father David that comes.
+es|Bendito el que viene en nombre del Señor; ‖ bendito el reino que viene, el de nuestro padre David.
+it|Benedetto colui che viene nel nome del Signore; ‖ benedetto il regno che viene, del padre nostro Davide.
+fr|Béni soit celui qui vient au nom du Seigneur ; ‖ béni soit le règne qui vient, celui de notre père David.
+de|Gesegnet sei, der da kommt im Namen des Herrn; ‖ gesegnet sei das Reich unseres Vaters David, das da kommt.
+pl|Błogosławiony, który przychodzi w imię Pańskie; ‖ błogosławione królestwo ojca naszego Dawida, które przychodzi.
+tl|Pinagpala ang pumaparito sa pangalan ng Panginoon: ‖ pinagpala ang dumarating na kaharian ng ating amang si David.
+hr|Blagoslovljen koji dolazi u ime Gospodnje; ‖ blagoslovljeno kraljevstvo oca našega Davida, koje dolazi.
+uk|Благословен, хто йде в ім’я Господнє; ‖ благословенне царство отця нашого Давида, що приходить.
+#2Dicit ei Jesus: Ego sum via
+la|@colon ‖ Philippe, qui videt me, videt et Patrem.
+pt|@colon ‖ Filipe, quem me vê, vê também o Pai.
+en|@colon ‖ Philip, he that sees me sees the Father also.
+es|@colon ‖ Felipe, quien me ve a mí, ve también al Padre.
+it|@colon ‖ Filippo, chi vede me, vede anche il Padre.
+fr|@colon ‖ Philippe, celui qui me voit, voit aussi le Père.
+de|@colon ‖ Philippus, wer mich sieht, sieht auch den Vater.
+pl|@colon ‖ Filipie, kto widzi Mnie, widzi i Ojca.
+tl|@colon ‖ Felipe, ang nakakita sa akin ay nakakita rin sa Ama.
+hr|@colon ‖ Filipe, tko vidi mene, vidi i Oca.
+uk|@colon ‖ Филипе, хто бачить Мене, бачить і Отця.
+#Et ego dico tibi
+la|Tu es Petrus, et super hanc petram ædificabo Ecclesiam meam, et portæ inferi non prævalebunt adversus eam.
+pt|Tu és Pedro, e sobre esta pedra edificarei a minha Igreja, e as portas do inferno não prevalecerão contra ela.
+en|You are Peter, and upon this rock I will build my Church, and the gates of hell shall not prevail against it.
+es|Tú eres Pedro, y sobre esta piedra edificaré mi Iglesia, y las puertas del infierno no prevalecerán contra ella.
+it|Tu sei Pietro, e su questa pietra edificherò la mia Chiesa, e le porte degli inferi non prevarranno contro di essa.
+fr|Tu es Pierre, et sur cette pierre je bâtirai mon Église, et les portes de l’enfer ne prévaudront pas contre elle.
+de|Du bist Petrus, und auf diesen Felsen werde ich meine Kirche bauen, und die Pforten der Hölle werden sie nicht überwältigen.
+pl|Ty jesteś Piotr, a na tej opoce zbuduję Kościół mój, a bramy piekielne nie przemogą go.
+tl|Ikaw ay Pedro, at sa ibabaw ng batong ito ay itatayo ko ang aking Simbahan, at ang mga pintuan ng impiyerno ay hindi mananaig laban sa kanya.
+hr|Ti si Petar, i na ovoj stijeni sagradit ću Crkvu svoju, i vrata paklena neće je nadvladati.
+uk|Ти — Петро, і на цій скелі Я збудую Церкву Мою, і брами пекельні не здолають її.
+#Adhuc eo loquente
+la|Hic est Filius meus dilectus, in quo mihi bene complacui: ipsum audite.
+pt|Este é o meu Filho amado, em quem pus a minha complacência: ouvi-o.
+en|This is my beloved Son, in whom I am well pleased: hear you him.
+es|Este es mi Hijo amado, en quien me he complacido: escuchadlo.
+it|Questo è il mio Figlio diletto, nel quale mi sono compiaciuto: ascoltatelo.
+fr|Celui-ci est mon Fils bien-aimé, en qui j’ai mis toutes mes complaisances : écoutez-le.
+de|Dies ist mein geliebter Sohn, an dem ich mein Wohlgefallen habe; auf ihn sollt ihr hören.
+pl|Ten jest Syn mój miły, w którym sobie dobrze upodobałem: Jego słuchajcie.
+tl|Ito ang minamahal kong Anak na lubos kong kinalulugdan: pakinggan ninyo siya.
+hr|Ovo je Sin moj ljubljeni, u kojem mi sva milina: njega slušajte.
+uk|Це Син Мій улюблений, що в Ньому Моє уподобання: Його слухайте.
+#Propter quod abjicientes
+la|Suscipite in mansuetudine insitum verbum, quod potest salvare animas vestras.
+pt|Recebei com mansidão a palavra em vós implantada, que pode salvar as vossas almas.
+en|Receive with meekness the implanted word, which is able to save your souls.
+es|Recibid con mansedumbre la palabra implantada en vosotros, que puede salvar vuestras almas.
+it|Accogliete con mitezza la parola piantata in voi, che può salvare le vostre anime.
+fr|Recevez avec douceur la parole plantée en vous, qui peut sauver vos âmes.
+de|Nehmt in Sanftmut das eingepflanzte Wort an, das eure Seelen retten kann.
+pl|Przyjmijcie w łagodności wszczepione słowo, które może zbawić dusze wasze.
+tl|Tanggapin ninyo nang may kaamuan ang salitang itinanim sa inyo, na makapagliligtas sa inyong mga kaluluwa.
+hr|Primite s blagošću usađenu riječ, koja može spasiti duše vaše.
+uk|Прийміть із лагідністю всаджене слово, що може спасти душі ваші.
+#Et pax Christi
+la|Pax Christi exsultet in cordibus vestris: ‖ verbum Christi habitet in vobis abundanter.
+pt|A paz de Cristo exulte nos vossos corações; ‖ a palavra de Cristo habite em vós com abundância.
+en|Let the peace of Christ exult in your hearts: ‖ let the word of Christ dwell in you abundantly.
+es|La paz de Cristo exulte en vuestros corazones; ‖ la palabra de Cristo habite en vosotros con abundancia.
+it|La pace di Cristo esulti nei vostri cuori; ‖ la parola di Cristo abiti in voi abbondantemente.
+fr|Que la paix du Christ exulte dans vos cœurs ; ‖ que la parole du Christ habite en vous avec abondance.
+de|Der Friede Christi frohlocke in euren Herzen; ‖ das Wort Christi wohne reichlich in euch.
+pl|Pokój Chrystusowy niech się raduje w sercach waszych; ‖ słowo Chrystusowe niech mieszka w was obficie.
+tl|Magalak nawa ang kapayapaan ni Kristo sa inyong mga puso: ‖ manahan nawa nang sagana sa inyo ang salita ni Kristo.
+hr|Mir Kristov neka kliče u srcima vašim; ‖ riječ Kristova neka obilno prebiva u vama.
+uk|Мир Христовий нехай радіє в серцях ваших; ‖ слово Христове нехай перебуває у вас щедро.

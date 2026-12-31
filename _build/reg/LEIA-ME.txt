@@ -10,3 +10,6 @@ PAÍS NOVO (sem refazer o resto): acrescentar os nomes em names.py (NM e C), as 
   Só cria mass/reg/<país> e blocos novos em mass/data. Depois: js/reg.js (L, Z, LA, LK), _build/feasts.py (CC, CNM), perguntas das páginas de entrada, feasts.py e ver.py.
   Feito assim em 31/12/2026: CA, BE, PH, CM, TG. Filipinas em tagalo: _build/i18n/build.py (COUNTRY) grava mass/reg/PH/tl.json com os dias já traduzidos.
   A Vulgata em /tmp/ext/vul/vul.tsv vem de scrollmapper/bible_databases (formats/csv/VulgClementine.csv), convertida para: livro, abrev., 0, capítulo, versículo, texto (nomes latinos de base.py/BKS).
+NUMERAÇÃO DOS VERSÍCULOS (31/12/2026): a Vulgata Clementina numera diferente do lecionário em Mc 9, Jo 6, At 7 e 14, Mt 17, Os 2, Mq 5, Ag 2, Na 2, Dn 6, Jó 40, 2Sm 19, Gn 32, 1Mc 1, Eclesiástico, Tobias e Sabedoria.
+  num/fix.py tem a tabela (referência -> versículos certos). num/apl.py corrigiu os blocos em 11 línguas; num/lec.py, os Evangelhos da Lectio divina; num/acapl.py, as aclamações (cortes e adaptações em num/acc11.txt).
+  Já aplicado: não rodar de novo. Conferência: num/numchk.py (compara com a ASV) e num/integ.py (alinhamento entre as línguas). Só em 2026 (datas passadas) ficaram sem correção as referências de SKIP em fix2.py.
