@@ -3,7 +3,7 @@ from lib import *
 import re,collections
 def allblocks(l):
   o={}
-  for f in sorted(glob.glob(f'{B}{l}/*.json')):
+  for f in sorted(x for x in glob.glob(f'{B}{l}/*.json') if not x.endswith('/d.json')):
     j=json.load(open(f));o.update(j if 'core' in f else j['blocks'])
   return o
 AB={l:allblocks(l) for l in LG}

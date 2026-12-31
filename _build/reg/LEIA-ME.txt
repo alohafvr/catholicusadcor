@@ -5,3 +5,8 @@ ATENÇÃO: o passo inicial faz "git checkout" de mass/data, mass/cal e lectio/da
 As 26 memórias que faltavam já têm as leituras da féria (tr/memB_*.txt; inglês: Douay-Rheims modernizada por en_drc.py).
 Conferência: chk.py (blocos), aud.py (tradução x latim), aud2.py (latim x referência).
 Refrões: refr.txt (texto em 8 línguas) e refr_map.py (salmo/data -> refrão).
+PAÍS NOVO (sem refazer o resto): acrescentar os nomes em names.py (NM e C), as leituras próprias em spec.py (RD), copiar _build/reg para /tmp/reg (lib.py e vm.py em /tmp) e, na raiz do site:
+  SO="CA BE" PYTHONPATH=/tmp/reg python3 /tmp/reg/run_reg.py ; SO="CA BE" python3 /tmp/reg/refr_novos.py
+  Só cria mass/reg/<país> e blocos novos em mass/data. Depois: js/reg.js (L, Z, LA, LK), _build/feasts.py (CC, CNM), perguntas das páginas de entrada, feasts.py e ver.py.
+  Feito assim em 31/12/2026: CA, BE, PH, CM, TG. Filipinas em tagalo: _build/i18n/build.py (COUNTRY) grava mass/reg/PH/tl.json com os dias já traduzidos.
+  A Vulgata em /tmp/ext/vul/vul.tsv vem de scrollmapper/bible_databases (formats/csv/VulgClementine.csv), convertida para: livro, abrev., 0, capítulo, versículo, texto (nomes latinos de base.py/BKS).

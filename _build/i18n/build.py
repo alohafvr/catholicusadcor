@@ -32,6 +32,38 @@ def tgroup(g, L, tm):
     if g.get('q'): g['q'] = {k: tr(v, L, tm) for k, v in g['q'].items()}
     return g
 
+def ofref(g, blk):   # referências das leituras, como no calendário do mês
+    out = []
+    for h in g['b']:
+        b = blk(h)
+        if b['sec'] in ('word', 'gospel'):
+            r = next((x['t'] for i, x in b['rows'] if x['k'] == 'ref'), None)
+            if r: out.append(r)
+    return out
+
+def country(L, cc, tm, core, months):
+    """calendário de um país (mass/reg/<cc>/<L>.json): entram só os dias com todos os textos traduzidos"""
+    reg = json.load(open(os.path.join(ROOT, 'mass', 'reg', cc, 'la.json'))); out = {}
+    blk = lambda h: core[h] if h in core else block(h)
+    for d, x in sorted(reg.items()):
+        r = x['r']; gs = [r] + (r.get('alt') or []); S = []
+        for g in gs:
+            m = g['meta']; S += [m['title'], m.get('sub')] + (m.get('fer') or []) + list((g.get('q') or {}).values())
+            for h in g['b']:
+                for i, w in blk(h)['rows']: S += row_strs(w)
+        if any(s and tr(s, L, tm) is None for s in S): continue
+        rec = {k: v for k, v in tgroup(gs[0], L, tm).items() if k != 'alt'}
+        if len(gs) > 1: rec['alt'] = [tgroup(g, L, tm) for g in gs[1:]]
+        m = rec['meta']; e = {'r': rec, 'c': [m['title'], m.get('sub') or '', m['color'], [tr(s, L, tm) for s in ofref(r, blk)]]}
+        if 's' in x: e['s'] = x['s']
+        out[d] = e
+        for g in gs:
+            for h in g['b']:
+                if h not in core: months.setdefault('20' + h[:2] + '-' + h[2:4], {'days': {}, 'blocks': {}})['blocks'][h] = tblock(block(h), L, tm)
+    json.dump(out, open(os.path.join(ROOT, 'mass', 'reg', cc, L + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+    print(L, cc, 'dias do país', len(out), 'de', len(reg), 'faltam', [d for d in reg if d not in out][:20])
+
+COUNTRY = {'tl': ['PH']}   # língua: países com calendário próprio nela (ver também ON em js/reg.js)
 def build(L):
     tm = load_tm(L); core = la_core(); out = os.path.join(DATA, L)
     os.makedirs(out, exist_ok=True)
@@ -51,6 +83,7 @@ def build(L):
                 if h in core: continue
                 m = '20' + h[:2] + '-' + h[2:4]
                 months.setdefault(m, {'days': {}, 'blocks': {}})['blocks'][h] = tblock(block(h), L, tm)
+    for cc in COUNTRY.get(L, []): country(L, cc, tm, core, months)
     for m, J in months.items():
         json.dump(J, open(os.path.join(out, m + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     # faixas prontas (para o registro)

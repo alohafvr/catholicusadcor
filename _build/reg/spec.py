@@ -29,4 +29,12 @@ RD={ # 1ª leitura | salmo | 2ª leitura | aclamação | evangelho
 'kostka':('Wisdom 4:7-15','Psalm 148:1-2, 11-12, 13-14','','Matthew 5:8','Luke 2:41-52'),
 'kazimierz':('Philippians 3:8-14','Psalm 15:2-3, 4, 5','','John 13:34','John 15:9-17'),
 'bobola':('Revelation 12:10-12','Psalm 34:2-3, 4-5, 6-7, 8-9','','Matthew 5:10','John 17:20-26'),
+'nazareno':('Numbers 21:4-9','Psalm 78:1-2, 34-35, 36-37, 38','Philippians 2:6-11','','John 3:13-17'),
+'ninoB':('Isaiah 9:1-6','Psalm 98:1, 2-3, 3-4, 5-6','Ephesians 1:3-6, 15-18','John 1:14','Mark 10:13-16'),
+'ninoC':('Isaiah 9:1-6','Psalm 98:1, 2-3, 3-4, 5-6','Ephesians 1:3-6, 15-18','John 1:14','Luke 2:41-52'),
+'ruiz':('2 Maccabees 7:1-2, 9-14','Psalm 34:2-3, 4-5, 6-7, 8-9','','Matthew 5:10','John 15:18-21'),
+'calungsod':('Sirach 51:1-12','Psalm 124:2-3, 4-5, 7-8','','Matthew 5:10','John 12:24-26'),
+'annaca':('Sirach 44:1, 10-15','Psalm 132:11, 13-14, 17-18','','Luke 2:25','Matthew 13:16-17'),
+'brebeufca':('Revelation 7:9-17','Psalm 126:1-2, 2-3, 4-5, 6','','Matthew 5:10','Luke 9:23-26'),
+'guadalupeCA':('Zechariah 2:14-17','Judith 13:18, 19','','Luke 1:28','Luke 1:39-47'),
 }

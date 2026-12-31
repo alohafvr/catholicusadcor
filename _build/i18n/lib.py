@@ -47,7 +47,7 @@ def ref(s, L):
     """'1 Ioannis 2, 3-11' -> '1 Juan 2, 3-11'; None se não for referência."""
     name = (lambda b: UK[b]) if L == 'uk' else (lambda b: BOOKS[b][0 if L == 'tl' else 1])
     for b in _BK:
-        if s == b or s.startswith(b + ' '):
+        if s == b or re.match(re.escape(b) + r' (C,)?\d', s):   # nome do livro seguido de número; 'Sapientia laudabit...' é texto
             return name(b) + s[len(b):]
     return None
 def rule(s, L):

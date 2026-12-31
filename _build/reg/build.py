@@ -38,6 +38,7 @@ P1={'la':'Laudate Dominum, omnes gentes; laudate eum, omnes populi.','pt':'Louva
 A13={'la':'Laudate, pueri, Dominum; laudate nomen Domini.','pt':'Louvai, servos, o Senhor; louvai o nome do Senhor.','en':'Praise the Lord, you children: praise the name of the Lord.','es':'Alabad, siervos, al Señor; alabad el nombre del Señor.','it':'Lodate, servi, il Signore; lodate il nome del Signore.','fr':'Louez, enfants, le Seigneur ; louez le nom du Seigneur.','de':'Lobt, ihr Kinder, den Herrn; lobt den Namen des Herrn.','pl':'Chwalcie, słudzy, Pana; chwalcie imię Pana.'}
 for l in LG: VM[l].setdefault(('Psalmus','117:1'),P1[l]);VM[l].setdefault(('Psalmus','113:1'),A13[l])
 #ajuste_la
+VM['la'][NAME['la']['Sirach'],'51:1']='Confitebor tibi, Domine rex, et collaudabo te Deum salvatorem meum.'
 VM['la'][NAME['la']['Numbers'],'24:17']='Videbo eum, sed non modo: intuebor illum, sed non prope. Orietur stella ex Jacob, et consurget virga de Israël.'
 VM['la'][NAME['la']['Psalm'],'16:1']='Conserva me, Domine, quoniam speravi in te.'
 VM['la'][NAME['la']['Revelation'],'12:12']='Propterea lætamini cæli, et qui habitatis in eis.'
@@ -45,7 +46,7 @@ VM_SKIP={('Psalm',72,1),('Psalm',100,1)}
 # ---------- blocos
 def H(b): return hashlib.md5(json.dumps(b,ensure_ascii=False,sort_keys=True).encode()).hexdigest()[:9]
 def put_block(l,ym,b):
-  h=ym[2:4]+ym[5:7]+H(b);load(l,ym)['blocks'][h]=b;return h
+  h=ym[2:4]+ym[5:7]+H(b);load(l,ym)['blocks'].setdefault(h,b);return h
 SMP={}
 def sample(l):
   """textos fixos por língua, tirados dos blocos existentes"""

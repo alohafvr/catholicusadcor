@@ -47,9 +47,11 @@ def gcolor(k):
   n=gname(k,'pt').lower();return R if re.search('mártir|apóstol|santa cruz',n) else W
 def rlink(): pass
 OUT={}
-SAINT={'epi':'epiphany','asc':'ascension','cc':'corpus-christi','pp':'peter-paul','ass':'assumption','san':'all-saints','cirilo':'cyril-methodius','catarina':'catherine-siena','bento':'benedict','brigida':'bridget','edith':'edith-stein','carmo':'carmel','rosalima':'rose-lima','fatima':'fatima','antonio':'anthony-padua','matias':'matthias','visitacao':'visitation','bonifacio':'boniface','francisco':'francis','nicolau':'nicholas','vicente':'vincent','santiago':'james','teresa':'teresa','agueda':'agatha','cruz':'exaltation-cross','filipetiago':'philip-james','magallanes':'mexico-martyrs','porres':'porres','juandiego':'juan-diego','kazimierz':'casimir','venceslau':'wenceslaus','edviges':'hedwig','kanty':'kanty','claver':'claver','brebeuf':'north-america-martyrs','isidoro':'isidore','stanislaw':'stanislaus','elisabeth':'elizabeth-hungary','isabel':'elizabeth-portugal'}
+KN={'guadalupeUS':'guadalupe','guadalupeMX':'guadalupe','guadalupeCA':'guadalupe','ninoB':'nino','ninoC':'nino'}
+SAINT={'miki':'japan-martyrs','mikiph':'japan-martyrs','paulocruz':'paul-cross','brebeufca':'north-america-martyrs','annaca':'anne','epi':'epiphany','asc':'ascension','cc':'corpus-christi','pp':'peter-paul','ass':'assumption','san':'all-saints','cirilo':'cyril-methodius','catarina':'catherine-siena','bento':'benedict','brigida':'bridget','edith':'edith-stein','carmo':'carmel','rosalima':'rose-lima','fatima':'fatima','antonio':'anthony-padua','matias':'matthias','visitacao':'visitation','bonifacio':'boniface','francisco':'francis','nicolau':'nicholas','vicente':'vincent','santiago':'james','teresa':'teresa','agueda':'agatha','cruz':'exaltation-cross','filipetiago':'philip-james','magallanes':'mexico-martyrs','porres':'porres','juandiego':'juan-diego','kazimierz':'casimir','venceslau':'wenceslaus','edviges':'hedwig','kanty':'kanty','claver':'claver','brebeuf':'north-america-martyrs','isidoro':'isidore','stanislaw':'stanislaus','elisabeth':'elizabeth-hungary','isabel':'elizabeth-portugal'}
 SM={l:json.load(open(f'mass/saints/{l}.json')) for l in('pt',)}
 for k,v in SAINT.items(): assert v in SM['pt'],(k,v)
+def sid0(k): return SAINT.get(k)
 def meta(t,s,c): return {'title':t,'sub':s,'color':c,'special':False,'pending':False}
 def mk(CCODE):
   cfg=CC[CCODE];ov={}   # ds -> dict(l->rec), cal, lec, s
@@ -116,14 +118,21 @@ def mk(CCODE):
     if cfg.get('san') and D.date(y,11,1).weekday()!=6:
       p=D.date(y,11,1);fday(p);n=next(p+k*one for k in range(7) if (p+k*one).weekday()==6);alias(n,p,'all-saints')
     if cfg['hp']: proper(pen+4*one,'sacerdoteB' if y==2027 else 'sacerdoteC','F',lambda l:NM['sacerdote'][l],W)
+    for ds,(k,cat) in cfg.get('x',{}).items():   # datas completas (3º domingo de janeiro nas Filipinas)
+      if ds[:4]==str(y): proper(D.date.fromisoformat(ds),k,cat,lambda l,k=k:NM[KN.get(k,k)][l],CO[KN.get(k,k)])
     for md,(k,cat) in sorted(cfg['d'].items()):
       d=D.date(y,int(md[:2]),int(md[3:]));sun=d.weekday()==6;g=k.startswith('=');kk=k.lstrip('=')
       ew=E-7*one<=d<=E+7*one
       if cat=='S' and d==E+7*one: d=d+one;sun=False   # domingo da oitava: passa à segunda
       elif ew: continue
-      if str(d) in ov and cat not in('S',) and kk not in('filipetiago',): continue
+      if str(d) in ov and cat not in('S',) and kk not in('filipetiago','laval','nazareno'): continue
       if sun and cat not in('S','L'): continue
       if cat=='M' and lent(d): continue
+      if cat=='O':   # memória facultativa do país no lugar da do calendário geral
+        fday(d,sid=sid0(kk))
+        for l in LG:
+          o=day(l,'2027-01-20')['OF']['meta']['sub'].split(': ')[0];ov[str(d)]['r'][l]['meta']['sub']=o+': '+NM[kk][l]
+        continue
       if cat=='':
         if day('en',str(d))['OF']['meta']['sub'].split(' ')[0] in('Memorial','Feast'):
           k0,R0=fer(d)
@@ -133,8 +142,8 @@ def mk(CCODE):
               o=day(l,'2027-01-20')['OF']['meta']['sub'].split(': ')[0];ov[str(d)]['r'][l]['meta']['sub']=o+': '+title_of(l,str(d))
           else: fday(d)
         continue
-      name=(lambda l,kk=kk:gname(kk,l)) if g else (lambda l,kk=kk:NM[{'guadalupeUS':'guadalupe','guadalupeMX':'guadalupe'}.get(kk,kk)][l])
-      col=gcolor(kk) if g else CO[{'guadalupeUS':'guadalupe','guadalupeMX':'guadalupe'}.get(kk,kk)]
+      name=(lambda l,kk=kk:gname(kk,l)) if g else (lambda l,kk=kk:NM[KN.get(kk,kk)][l])
+      col=gcolor(kk) if g else CO[KN.get(kk,kk)]
       sid=SAINT.get(kk)
       if kk=='visitacao': alias(d,'2027-05-31','visitation')
       elif kk=='cruz': alias(d,'2027-09-14','exaltation-cross')
@@ -148,7 +157,8 @@ def mk(CCODE):
 os.makedirs('mass/reg',exist_ok=True)
 LNK={}
 summary={}
-for cc in CC:
+SO=os.environ.get('SO','').split()   # SO='CA BE': só esses países
+for cc in SO or CC:
   try: ov=mk(cc)
   except Falta as e: print(cc,'FALTA',e);raise
   summary[cc]=len(ov)
@@ -156,10 +166,10 @@ for cc in CC:
     o={}
     for ds,x in sorted(ov.items()):
       r=x['r'][l];e={'r':r}
-      R=x['refs']
-      if R[0]=='=':
-        if l!='la': e['c']=[r['meta']['title'],r['meta']['sub'],r['meta']['color'],cal(l,R[1][:7])[R[1]]['OF'][3]]
-      else: e['c']=[r['meta']['title'],r['meta']['sub'],r['meta']['color'],[fmt(l,q) for q in(R[0],R[1],R[2],R[4]) if q]]
+      RX=x['refs']
+      if RX[0]=='=':
+        if l!='la': e['c']=[r['meta']['title'],r['meta']['sub'],r['meta']['color'],cal(l,RX[1][:7])[RX[1]]['OF'][3]]
+      else: e['c']=[r['meta']['title'],r['meta']['sub'],r['meta']['color'],[fmt(l,q) for q in(RX[0],RX[1],RX[2],RX[4]) if q]]
       if x['lec']:
         sd,F,g=x['lec'];e['l']=[sd,F]+([lect_g(l,g)] if g else [])
       if x['s'] is not None: e['s']=x['s']

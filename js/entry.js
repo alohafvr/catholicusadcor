@@ -1,5 +1,5 @@
 /* C2C: páginas de entrada. Data, festa, texto de hoje (leituras, Evangelho com os Padres ou a hora do Ofício) e os próximos dias */
-(function(){var E=document.getElementById("entry");if(!E)return;var L=E.dataset.lang,K=E.dataset.kind,LOC={en:"en-GB",pt:"pt-BR",tl:"fil"}[L]||L,NR=L==="tl"||L==="hr"||L==="uk";/* tl/hr/uk: só o calendário geral */
+(function(){var E=document.getElementById("entry");if(!E)return;var L=E.dataset.lang,K=E.dataset.kind,LOC={en:"en-GB",pt:"pt-BR",tl:"fil"}[L]||L,NR=L==="hr"||L==="uk";/* hr/uk: só o calendário geral; tl: geral e Filipinas */
 var HP=new URL(E.dataset.href,location.origin).searchParams,P=HP.get("p")||L,TR=HP.get("t");if(TR===P)TR=null;
 var U={
 en:{mass:"Today’s readings",lectio:"Today’s Gospel",pad:"The Fathers of the Church on this Gospel",ho:{LAU:"Lauds",VES:"Vespers",COM:"Compline"},all:"Show the full text",om:"Follow the whole Mass, line by line →",ol:"Go on with the Lectio divina →",oo:"Open in the reader, with the Latin →",own:"C2C’s own translation, not official.",off:"Official text:",R:"R."},
@@ -17,18 +17,18 @@ function add(p,t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.
 function X(l,s){return window.C2CR&&C2CR.pt?C2CR.pt(l,s):s}
 var ds=[];for(var i=0;i<7;i++){var d=new Date();d.setHours(12);d.setDate(d.getDate()+i);ds.push(d)}
 var D0=iso(ds[0]),ms={};ds.forEach(function(d){ms[iso(d).slice(0,7)]=1});
-var RG=NR?Promise.resolve():new Promise(function(ok){if(window.C2CR)return ok();var j=document.createElement("script");j.src="/js/reg.js?v=b7d24780";j.onload=j.onerror=function(){ok()};document.head.appendChild(j)});
+var RG=NR?Promise.resolve():new Promise(function(ok){if(window.C2CR)return ok();var j=document.createElement("script");j.src="/js/reg.js?v=55990196";j.onload=j.onerror=function(){ok()};document.head.appendChild(j)});
 var mem={};function get(u){if(!mem[u]){mem[u]=fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()});mem[u].catch(function(){delete mem[u]})}return mem[u]}
 /* --- texto de hoje --- */
 var T0=document.createElement("section");T0.id="e-today";T0.className="wrap";T0.hidden=true;E.insertAdjacentElement("afterend",T0);
 var W0=document.getElementById("entry-w");if(W0){var s0=document.createElement("section");s0.className="wrap e-nx";s0.hidden=true;T0.insertAdjacentElement("afterend",s0);var b0=add(s0,"div","e-box");W0.style.marginTop="0";W0.hidden=false;b0.appendChild(W0)}
 function pool(k,l,ids,own){var ym={};var core=0;ids.forEach(function(h){if(h.length>9)ym["20"+h.slice(0,2)+"-"+h.slice(2,4)]=1;else core=1});
  return Promise.all([own||{},k==="office"&&core?get("/office/data/"+l+"/core.json?v="+VO):{}].concat(Object.keys(ym).map(function(m){return get("/"+k+"/data/"+l+"/"+m+".json?v="+(k==="office"?VO:VM)).then(function(j){return j.blocks})}))).then(function(a){return Object.assign.apply(null,[{}].concat(a))})}
-var VM="71ef8c1e16",VO="105bf9ad51",VL="e86aceac3c";
+var VM="7cbaa321ff",VO="105bf9ad51",VL="05ba3366ce";
 function txt(l,r){return(r.s||[]).filter(function(g){return!g.r}).map(function(g){return X(l,g.t)}).join(" ")}
 function head(b,t,c,r){var h=add(b,"h3","e-th",t);if(r)add(h,"span","e-tr",r);return h}
 function fold(box){if(box.scrollHeight<1150)return;box.classList.add("fold");var b=add(box.parentNode,"button","e-more",U.all);b.type="button";box.insertAdjacentElement("afterend",b);b.onclick=function(){box.classList.remove("fold");b.remove()}}
-function foot(box,href,label,of){var f=add(box,"div","e-ft"),a=add(f,"a","btn",label);a.href=href;var p=add(f,"p","e-own",U.own);if(of){p.appendChild(document.createTextNode(" "+U.off+" "));var o=add(p,"a","",of[0]);o.href=of[1];o.rel="noopener"}}
+function foot(box,href,label,of){var f=add(box,"div","e-ft"),a=add(f,"a","btn",label);a.href=href;var p=add(f,"p","e-own",U.own);if(of&&U.off){p.appendChild(document.createTextNode(" "+U.off+" "));var o=add(p,"a","",of[0]);o.href=of[1];o.rel="noopener"}}
 function jump(t){var b=document.querySelector(".btn.gold"),a=document.querySelector(".e-jump");if(!b||b.closest("#entry"))return;if(!a){a=document.createElement("a");a.className="e-jump";a.href="#e-today";b.insertAdjacentElement("afterend",a)}a.textContent=t+" ↓"}
 function start(h){T0.textContent="";var box=add(T0,"div","e-box e-tb");add(box,"h2","e-h",h);return box}
 /* arquivo pequeno do dia (d/AAAA-MM-DD.json), usado só se o carimbo d.json tiver a versão desta página; senão, o mês */
