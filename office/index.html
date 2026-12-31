@@ -28,8 +28,7 @@
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://catholicusadcor.com/#website", "name": "Catholic to the Core", "alternateName": ["C2C", "Catholicus ad cor", "Catholic to the Core (C2C)"], "url": "https://catholicusadcor.com/", "inLanguage": "en", "description": "Catholic to the Core (C2C) — Daily Mass, Divine Office and Lectio Divina in up to ten languages.", "publisher": {"@id": "https://catholicusadcor.com/#org"}}, {"@context": "https://schema.org", "@type": "WebPage", "name": "Divine Office: Lauds, Vespers and Compline · Catholic to the Core", "url": "https://catholicusadcor.com/office/", "description": "Lauds, Vespers and Compline of the 1962 Roman Breviary for every day, in Latin beside English, Spanish, Portuguese and four more languages.", "isPartOf": {"@id": "https://catholicusadcor.com/#website"}}]</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fonts.css?v=ef2d6a72">
 <style>
 :root{color-scheme:light dark;--bg:#FBF5EC;--card:#F3E4CF;--ink:#2A1810;--mute:#5E4632;--red:#8F2937;--bordo:#670009;--gold:#EAB674;--line:#E2CDB0;--sd:#F8EEDD;--sdl:#E5D3B3;--sc:#FBF5E8}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1E1310;--card:#2A1B16;--ink:#F3E4CF;--mute:#CDB79C;--red:#F08A8F;--bordo:#EAB674;--line:#4A3328;--sd:#251813;--sdl:#4A3328;--sc:#3A2820}}
@@ -46,7 +45,7 @@ button,select{font:inherit}
 /* EB Garamond troca u por v em latim (locl LAT); aqui o latim litúrgico mantém o u */
 html[lang=la],html[lang=la] *,[lang=la],[lang=la] *{font-feature-settings:"locl" 0;font-language-override:"ITA ";-webkit-locale:"it"}
 </style>
-<style>.near-q .nq-n{flex-basis:100%;font-size:13.5px;line-height:1.35;opacity:.9}.near-q .nq-n a,.near-q .nq-n a:hover{display:inline;padding:0;margin:0;border:0;border-radius:0;background:none;color:inherit;font-weight:inherit;font-size:inherit;min-height:0;text-decoration:underline}</style><script>try{var o=JSON.parse(localStorage.getItem("c2c-ler")||"{}");if(o.th==="dark"||o.th==="light")document.documentElement.dataset.theme=o.th;if(o.fs>=.9&&o.fs<=2)document.documentElement.style.setProperty("--fs",o.fs)}catch(e){}</script><link rel="stylesheet" href="/css/reader.css?v=b85e09fd"><link rel="stylesheet" href="/css/mobile.css?v=4e117045"></head>
+<style>.near-q .nq-n{flex-basis:100%;font-size:13.5px;line-height:1.35;opacity:.9}.near-q .nq-n a,.near-q .nq-n a:hover{display:inline;padding:0;margin:0;border:0;border-radius:0;background:none;color:inherit;font-weight:inherit;font-size:inherit;min-height:0;text-decoration:underline}</style><script>try{var o=JSON.parse(localStorage.getItem("c2c-ler")||"{}");if(o.th==="dark"||o.th==="light")document.documentElement.dataset.theme=o.th;if(o.fs>=.9&&o.fs<=2)document.documentElement.style.setProperty("--fs",o.fs)}catch(e){}</script><link rel="stylesheet" href="/css/reader.css?v=b85e09fd"><link rel="stylesheet" href="/css/mobile.css?v=5f2ac808"></head>
 <body>
 <noscript><div style="max-width:760px;margin:24px auto;padding:0 16px;font-family:Georgia,serif"><h1>Divine Office Today: Lauds, Vespers, Compline (1962) · C2C</h1><p>Lauds, Vespers and Compline of the 1962 Roman Breviary for every day, in Latin beside English, Spanish, Portuguese and four more languages.</p><p><a href="/">Catholic to the Core</a> · <a href="/mass/">Daily Mass</a> · <a href="/office/">Divine Office</a> · <a href="/lectio/">Lectio Divina</a> · <a href="/about/">About</a></p><p>This page needs JavaScript to show the texts of the day.</p><p><a href="/divine-office/">English</a> · <a href="/pt/oficio-divino/">Português (Brasil)</a> · <a href="/es/oficio-divino/">Español</a> · <a href="/it/ufficio-divino/">Italiano</a> · <a href="/fr/office-divin/">Français</a> · <a href="/de/stundengebet/">Deutsch</a> · <a href="/pl/brewiarz/">Polski</a></p></div></noscript>
 <style>
@@ -145,9 +144,12 @@ if(!CODES.includes(st.p))st.p='en';if(st.t!=='none'&&(!CODES.includes(st.t)||st.
 let dates=[];const cache={};
 const localISO=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 async function get(url){if(!cache[url]){cache[url]=fetch(url+'?v=105bf9ad51').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});cache[url].catch(()=>delete cache[url])}return cache[url]}
-async function day(lang,d){const core=await get(`data/${lang}/core.json`);const mon=await get(`data/${lang}/${d.slice(0,7)}.json`);const rec=mon.days[d];if(!rec)throw new Error('no day');
-  const ym=new Set();for(const f of Object.values(rec))for(const h of f.b)if(h.length>9)ym.add('20'+h.slice(0,2)+'-'+h.slice(2,4));
-  const files=await Promise.all([...ym].map(m=>get(`data/${lang}/${m}.json`)));const pool=Object.assign({},core,...files.map(x=>x.blocks));
+/* um arquivo pequeno por dia (data/<língua>/d/); se a versão do carimbo d.json não for a desta página, usa os meses */
+const DV='105bf9ad51';async function dayFile(lang,d){try{const m=await get(`data/${lang}/d.json`);if(m.v===DV)return await get(`data/${lang}/d/${d}.json`)}catch(e){}return null}
+async function day(lang,d){const[core,df]=await Promise.all([get(`data/${lang}/core.json`),dayFile(lang,d)]);let rec,own={};
+  if(df){rec=df.r;own=df.b}else{const mon=await get(`data/${lang}/${d.slice(0,7)}.json`);rec=mon.days[d];own=mon.blocks}if(!rec)throw new Error('no day');
+  const ym=new Set();for(const f of Object.values(rec))for(const h of f.b)if(h.length>9&&!(h in own)&&!(h in core))ym.add('20'+h.slice(0,2)+'-'+h.slice(2,4));
+  const files=await Promise.all([...ym].map(m=>get(`data/${lang}/${m}.json`)));const pool=Object.assign({},core,own,...files.map(x=>x.blocks));
   const out={};for(const[k,f]of Object.entries(rec))out[k]={meta:f.meta,blocks:f.b.map(h=>pool[h])};return out}
 function save(){try{localStorage.setItem('c2c-officium',JSON.stringify({p:st.p,t:st.t}))}catch(e){}}
 const X=(l,s)=>window.C2CR&&C2CR.pt?C2CR.pt(l,s):s;

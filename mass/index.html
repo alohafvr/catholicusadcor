@@ -28,8 +28,7 @@
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://catholicusadcor.com/#website", "name": "Catholic to the Core", "alternateName": ["C2C", "Catholicus ad cor", "Catholic to the Core (C2C)"], "url": "https://catholicusadcor.com/", "inLanguage": "en", "description": "Catholic to the Core (C2C) — Daily Mass, Divine Office and Lectio Divina in up to ten languages.", "publisher": {"@id": "https://catholicusadcor.com/#org"}}, {"@context": "https://schema.org", "@type": "WebPage", "name": "Today’s Mass · Catholic to the Core", "url": "https://catholicusadcor.com/mass/", "description": "The Mass of the day in the Ordinary Form, the Extraordinary Form (1962) and the Byzantine Rite, with the readings in Latin, English, Italian, Portuguese, French, German, Polish and Spanish.", "isPartOf": {"@id": "https://catholicusadcor.com/#website"}}]</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fonts.css?v=ef2d6a72">
 <style>
 :root{color-scheme:light dark;--bg:#FBF5EC;--card:#F3E4CF;--ink:#2A1810;--mute:#5E4632;--red:#8F2937;--bordo:#670009;--gold:#EAB674;--line:#E2CDB0;--sd:#F8EEDD;--sdl:#E5D3B3;--sc:#FBF5E8}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1E1310;--card:#2A1B16;--ink:#F3E4CF;--mute:#CDB79C;--red:#F08A8F;--bordo:#EAB674;--line:#4A3328;--sd:#251813;--sdl:#4A3328;--sc:#3A2820}}
@@ -49,7 +48,7 @@ button,select{font:inherit}
 /* EB Garamond troca u por v em latim (locl LAT); aqui o latim litúrgico mantém o u */
 html[lang=la],html[lang=la] *,[lang=la],[lang=la] *{font-feature-settings:"locl" 0;font-language-override:"ITA ";-webkit-locale:"it"}
 </style>
-<style>.near-q .nq-n{flex-basis:100%;font-size:13.5px;line-height:1.35;opacity:.9}.near-q .nq-n a,.near-q .nq-n a:hover{display:inline;padding:0;margin:0;border:0;border-radius:0;background:none;color:inherit;font-weight:inherit;font-size:inherit;min-height:0;text-decoration:underline}</style><style>.ctab{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.ctab button{font:inherit;font-size:calc(16px*var(--fs,1));line-height:1.25;padding:9px 16px;border:1px solid var(--bordo);border-radius:999px;background:transparent;color:var(--bordo);cursor:pointer}.ctab button[aria-pressed=true]{background:var(--bordo);color:var(--bg);font-weight:600}#out [data-cr][hidden]{display:none}</style><script>try{var o=JSON.parse(localStorage.getItem("c2c-ler")||"{}");if(o.th==="dark"||o.th==="light")document.documentElement.dataset.theme=o.th;if(o.fs>=.9&&o.fs<=2)document.documentElement.style.setProperty("--fs",o.fs)}catch(e){}</script><link rel="stylesheet" href="/css/reader.css?v=b85e09fd"><link rel="stylesheet" href="/css/mobile.css?v=4e117045"></head>
+<style>.near-q .nq-n{flex-basis:100%;font-size:13.5px;line-height:1.35;opacity:.9}.near-q .nq-n a,.near-q .nq-n a:hover{display:inline;padding:0;margin:0;border:0;border-radius:0;background:none;color:inherit;font-weight:inherit;font-size:inherit;min-height:0;text-decoration:underline}</style><style>.ctab{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.ctab button{font:inherit;font-size:calc(16px*var(--fs,1));line-height:1.25;padding:9px 16px;border:1px solid var(--bordo);border-radius:999px;background:transparent;color:var(--bordo);cursor:pointer}.ctab button[aria-pressed=true]{background:var(--bordo);color:var(--bg);font-weight:600}#out [data-cr][hidden]{display:none}</style><script>try{var o=JSON.parse(localStorage.getItem("c2c-ler")||"{}");if(o.th==="dark"||o.th==="light")document.documentElement.dataset.theme=o.th;if(o.fs>=.9&&o.fs<=2)document.documentElement.style.setProperty("--fs",o.fs)}catch(e){}</script><link rel="stylesheet" href="/css/reader.css?v=b85e09fd"><link rel="stylesheet" href="/css/mobile.css?v=5f2ac808"></head>
 <body>
 <noscript><div style="max-width:760px;margin:24px auto;padding:0 16px;font-family:Georgia,serif"><h1>Today’s Mass: Readings, Gospel and Latin Mass · C2C</h1><p>The Mass of the day in the Ordinary Form, the Extraordinary Form (1962) and the Byzantine Rite, with the readings in Latin, English, Italian, Portuguese, French, German, Polish and Spanish.</p><p><a href="/">Catholic to the Core</a> · <a href="/mass/">Daily Mass</a> · <a href="/office/">Divine Office</a> · <a href="/lectio/">Lectio Divina</a> · <a href="/about/">About</a></p><p>This page needs JavaScript to show the texts of the day.</p><p><a href="/daily-mass/">English</a> · <a href="/pt/missa-diaria/">Português (Brasil)</a> · <a href="/es/misa-de-hoy/">Español</a> · <a href="/it/messa-del-giorno/">Italiano</a> · <a href="/fr/messe-du-jour/">Français</a> · <a href="/de/messe-des-tages/">Deutsch</a> · <a href="/pl/msza-dnia/">Polski</a></p></div></noscript>
 <style>
@@ -191,11 +190,14 @@ const oeDay=(P,d)=>OE||(new Date(d+'T12:00:00').getDay()===0||P.blocks.some(b=>b
 const on=c=>(grp(c)==='o'&&st.p!=='fr'?'o1':grp(c)==='m'&&SEL.m==='m4'&&!['fr','pl'].includes(st.p)?'m1':SEL[grp(c)])===c;
 let dates=[];const cache={};
 const localISO=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-async function get(url){if(!cache[url]){cache[url]=fetch(url+'?v=a6d29ffc1b').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});cache[url].catch(()=>delete cache[url])}return cache[url]}
-async function day(lang,d){const core=await get(`data/${lang}/core.json`);const mon=await get(`data/${lang}/${d.slice(0,7)}.json`);let rec=mon.days[d];if(!rec)throw new Error('no day');
+async function get(url){if(!cache[url]){cache[url]=fetch(url+'?v=57c84e8b89').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});cache[url].catch(()=>delete cache[url])}return cache[url]}
+/* um arquivo pequeno por dia (data/<língua>/d/); se a versão do carimbo d.json não for a desta página, usa os meses */
+const DV='57c84e8b89';async function dayFile(lang,d){try{const m=await get(`data/${lang}/d.json`);if(m.v===DV)return await get(`data/${lang}/d/${d}.json`)}catch(e){}return null}
+async function day(lang,d){const[core,df]=await Promise.all([get(`data/${lang}/core.json`),dayFile(lang,d)]);let rec,own={};
+  if(df){rec=df.r;own=df.b}else{const mon=await get(`data/${lang}/${d.slice(0,7)}.json`);rec=mon.days[d];own=mon.blocks}if(!rec)throw new Error('no day');
   const rg=OFO.includes(st.p)||OFO.includes(st.t)?null:(await C2CR.load(lang))[d];if(rg)rec=Object.assign({},rec,{OF:rg.r});
-  const ym=new Set();for(const f of Object.values(rec))for(const g of [f,...(f.alt||[])])for(const h of g.b)if(h.length>9)ym.add('20'+h.slice(0,2)+'-'+h.slice(2,4));
-  const files=await Promise.all([...ym].map(m=>get(`data/${lang}/${m}.json`)));const pool=Object.assign({},core,...files.map(x=>x.blocks));
+  const ym=new Set();for(const f of Object.values(rec))for(const g of [f,...(f.alt||[])])for(const h of g.b)if(h.length>9&&!(h in own)&&!(h in core))ym.add('20'+h.slice(0,2)+'-'+h.slice(2,4));
+  const files=await Promise.all([...ym].map(m=>get(`data/${lang}/${m}.json`)));const pool=Object.assign({},core,own,...files.map(x=>x.blocks));
   const out={rg:rg||null};for(const[k,f]of Object.entries(rec))out[k]=[f,...(f.alt||[])].map(g=>({m:g.m||'',meta:g.meta,q:g.q||{},blocks:g.b.map(h=>pool[h])}));return out}
 function masses(all,cur){const e=$('ms');if(!all||all.length<2){e.hidden=true;e.innerHTML='';return}
   const l=st.p,o=[...all].sort((a,b)=>MORD.indexOf(a.m)-MORD.indexOf(b.m)),mix=new Set(o.map(x=>x.meta.title)).size>1;
@@ -375,7 +377,9 @@ var LB={en:["Saint of the day","Feast of the day","Image","Open the Mass of the 
 var DAYS=null,META=null,TX={};
 function j(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()})}
 function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function base(){return DAYS&&META?Promise.resolve():Promise.all([j("/mass/saints/days.json"),j("/mass/saints/meta.json")]).then(function(a){DAYS=a[0];META=a[1]})}
+var BASE=null,SC={};function base(){return BASE||(BASE=Promise.all([j("/mass/saints/days.json"),j("/mass/saints/meta.json")]).then(function(a){DAYS=a[0];META=Object.assign(a[1],META||{})}))}
+/* santo do dia: um arquivo pequeno por dia e língua (mass/saints/<l>/<dia>.json, gerado por _build/saints.py) */
+function load(l,d){var k=l+"/"+d;return SC[k]||(SC[k]=j("/mass/saints/"+k+".json").then(function(o){META=Object.assign(META||{},o.m);return o},function(){return null}))}
 function tx(l){return TX[l]?Promise.resolve(TX[l]):j("/mass/saints/"+l+".json").then(function(o){TX[l]=o;return o})}
 function short(n){return n.split(",")[0]}
 function card(id,nm){var m=META[id]||{},im=m.i;
@@ -389,16 +393,17 @@ function upd(){var el=document.getElementById("sd");if(!el)return;
  var d=location.hash.slice(1);if(!/^\d{4}-\d\d-\d\d$/.test(d)){el.hidden=true;return}
  var form=pressed("fEF")?"EF":pressed("fBYZ")?"BYZ":"OF",s=document.getElementById("main"),l=((s&&s.value)||"en").slice(0,2);if(!LB[l])l="en";
  if(form==="BYZ"){el.hidden=true;return}
- Promise.all([base(),form==="OF"?C2CR.load(l):{}]).then(function(a){var g=(a[1]||{})[d],ids=g&&g.s||(DAYS[d]||{})[form]||[];if(!ids.length){el.hidden=true;return}
-  return tx(l).then(function(o){var h=block(ids,l,o);if(!h){el.hidden=true;return}el.innerHTML='<div class="wrap">'+h+'</div>';el.hidden=false})}).catch(function(){el.hidden=true})}
+ Promise.all([load(l,d),form==="OF"?C2CR.load(l):{}]).then(function(a){var x=a[0]||{},g=(a[1]||{})[d],ids=g&&g.s||x[form]||[];if(!ids.length){el.hidden=true;return}
+  var miss=ids.some(function(i){return!(x.t&&x.t[i])});
+  return(miss?base().then(function(){return tx(l)}):Promise.resolve(x.t)).then(function(o){var h=block(ids,l,o);if(!h){el.hidden=true;return}el.innerHTML='<div class="wrap">'+h+'</div>';el.hidden=false})}).catch(function(){el.hidden=true})}
 if(MODE==="mass"){var t=document.getElementById("title");if(t)new MutationObserver(function(){setTimeout(upd,0)}).observe(t,{childList:true,characterData:true,subtree:true});
  addEventListener("hashchange",function(){setTimeout(upd,0)});
  document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#fOF,#fEF,#fBYZ,#prev,#next,#today"))setTimeout(upd,60)});
  document.addEventListener("change",function(e){if(e.target.id==="main"||e.target.id==="cy")setTimeout(upd,60)});setTimeout(upd,900)}
 else{var el=document.getElementById("saint-day");if(!el)return;var l=(document.documentElement.lang||"en").slice(0,2)==="pt"?"pt":"en",L=LB[l],PQ=l==="pt"?"&p=pt":"";
  var n=new Date(),d=n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2);
- base().then(function(){var x=DAYS[d]||{},f="OF",ids=x.OF||[];if(!ids.length&&x.EF&&x.EF.length){f="EF";ids=x.EF}if(!ids.length)return;
-  return tx(l).then(function(o){var h=block(ids,l,o,f==="EF"?L[4]:"");if(!h)return;
+ load(l,d).then(function(x){x=x||{};var f="OF",ids=x.OF||[];if(!ids.length&&x.EF&&x.EF.length){f="EF";ids=x.EF}if(!ids.length)return;
+  return Promise.resolve(x.t).then(function(o){var h=block(ids,l,o,f==="EF"?L[4]:"");if(!h)return;
    el.innerHTML='<div class="wrap">'+h+'<a class="sd-go" href="/mass/?form='+f+PQ+'#'+d+'">'+L[3]+'</a></div>';el.hidden=false})}).catch(function(){})}
 })();
 </script>

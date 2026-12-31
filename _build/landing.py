@@ -183,3 +183,5 @@ for u,p in[('/tl/misa-ngayon/','0.8'),('/hr/danasnja-misa/','0.8'),('/uk/mesa-so
   s=re.sub(rf'<url><loc>{re.escape(S+u)}</loc>.*?</url>\n?','',s,flags=re.S)
   s=s.replace('</urlset>',f'<url><loc>{S}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n</urlset>')
 wr('./sitemap.xml',s);print('pronto até',UNTIL)
+# --- páginas de domingos e festas de 2027 (feasts.py): entram em tagalo e croata os dias já prontos
+import subprocess;subprocess.run(['python3','_build/feasts.py','2027'],check=True)

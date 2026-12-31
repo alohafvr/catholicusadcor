@@ -22,8 +22,13 @@ Fluxo de um lote (ex.: um ou dois meses)
 4. Repetir 1–3 para hr (o todo.json é por língua)
 5. python3 _build/i18n/build.py tl hr   → regera mass/data/tl e mass/data/hr do zero
    Depois: python3 _build/landing.py   → atualiza a data "pronto até" em tl/misa-ngayon e hr/danasnja-misa
-   e os resumos dos dias em mass/cal/tl e mass/cal/hr (incluir tudo no commit)
-6. python3 _build/ver.py   → troca as versões do cache (?v=...) em mass, lectio, office e nas páginas de entrada
+   e os resumos dos dias em mass/cal/tl e mass/cal/hr; também roda o _build/feasts.py, que gera as páginas de
+   domingos e festas de 2027 (tl/misa-ngayon/2027/…, hr/danasnja-misa/2027/…) dos dias já prontos
+   (incluir tudo no commit: git add -A)
+6. python3 _build/ver.py   → troca as versões do cache (?v=...) em mass, lectio, office e nas páginas de entrada,
+   e gera os arquivos por dia (mass/data/<língua>/d/, office/data/<língua>/d/) e o santo do dia (mass/saints/<língua>/).
+   Não troque a versão à mão com md5sum: o app só usa os arquivos por dia quando a versão é a gravada pelo ver.py
+   (senão volta aos arquivos do mês: funciona, mas pesa mais).
 7. Testar, publicar, conferir no ar e registrar no documento de acompanhamento.
 
 Regras de estilo

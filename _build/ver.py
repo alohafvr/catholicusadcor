@@ -9,12 +9,18 @@ def md(fs,n=10):
   for f in sorted(fs): h.update(open(f,'rb').read())
   return h.hexdigest()[:n]
 G=lambda p:glob.glob(p,recursive=True)
-V={k:md(G(f'{k}/data/**/*.json')) for k in('mass','lectio','office')}
+import os,sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import days
+print('arquivos por dia (Missa e Ofício) alterados:',days.run())
+import saints;print('arquivos do santo do dia alterados:',saints.run())
+# a versão vem só dos dados de origem: os arquivos por dia (d/) e os carimbos (d.json) ficam de fora
+src=lambda k:[f for f in G(f'{k}/data/**/*.json') if '/d/' not in f and not f.endswith('/d.json')]
+V={k:md(src(k)) for k in('mass','lectio','office')}
+for k in('mass','office'): days.stamp(k,V[k])
 for k,v in V.items():
-  p=f'{k}/index.html';wr(p,re.sub(r"(url\+'\?v=)[0-9a-f]+",r'\g<1>'+v,rd(p)))
+  p=f'{k}/index.html';wr(p,re.sub(r"(\bDV=')[0-9a-f]+",r'\g<1>'+v,re.sub(r"(url\+'\?v=)[0-9a-f]+",r'\g<1>'+v,rd(p))))
 s=rd('js/entry.js')
 for a,k in(('VM','mass'),('VO','office'),('VL','lectio')): s=re.sub(rf'\b{a}="[0-9a-f]+"',f'{a}="{V[k]}"',s)
-rg=rd('js/reg.js');wr('js/reg.js',re.sub(r'\bV="\w+"','V="'+md(G('mass/reg/**/*.json'),8)+'"',rg,1))
+rg=rd('js/reg.js');wr('js/reg.js',re.sub(r'\bV="\w+"','V="'+md(G('mass/reg/**/*.json'),8)+'"',rg,count=1))
 R=md(['js/reg.js'],8);M=md(['js/mvar.js'],8)
 s=re.sub(r'/js/reg\.js\?v=\w+','/js/reg.js?v='+R,s);wr('js/entry.js',s)
 X={'entry':md(['js/entry.js'],8),'reg':R,'mvar':M};n=0
