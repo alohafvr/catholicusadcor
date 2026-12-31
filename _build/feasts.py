@@ -1,5 +1,6 @@
 # Gera as páginas dos domingos e festas a partir de mass/data. Uso: python3 _build/feasts.py  (na raiz do site)
 import json,re,os,html,glob,datetime as D,unicodedata,sys
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import pascha as PA  # anúncio da Páscoa (Epifania)
 YEAR=int(sys.argv[1]) if len(sys.argv)>1 else 2027
 B='mass/data/';SITE='https://catholicusadcor.com'
 L7=['en','pt','es','it','fr','de','pl'];LX=['tl','hr']  # LX: só Forma Ordinária, só os dias já traduzidos (ready.json)
@@ -181,6 +182,10 @@ def build():
       if md=='03-27': rr=[rr[0],rr[2],rr[4],rr[-2] if rr[-2].startswith(('Psal','Sal','Psau')) is False else rr[-3],rr[-1]]
       sep=', ';dd=dfull(l,s) if l!='pl' else re.sub(r'^(niedziel|środ|sobot)a',r'\1ę',full(l,s));desc=t['de'].format(d=dd,r=sep.join(rr))
       if len(desc)>156: desc=t['de'].format(d=dd,r=sep.join([rr[0],rr[-1]]))
+      EP=md=='01-06' and YEAR in PA.YR  # Epifania: duas datas e o anúncio da Páscoa
+      if EP:
+        dsc=lambda r:PA.TX[l]['ds'].format(y=YEAR,r=sep.join(r),p=dm(l,PA.YR[YEAR]['d']['pas']))
+        desc=dsc(rr) if len(dsc(rr))<=158 else dsc([rr[0],rr[-1]])
       T0=[x['t'] for h in g0['b'] for i,x in blk(l,s,h)['rows'] if x['k']=='head'];GH=[blk(l,'2027-01-17',h)['rows'][0][1]['t'] for h in groups(l,'2027-01-17','OF')[0]['b'] if blk(l,'2027-01-17',h)['rows'][0][1].get('t')]
       gl=GH[3] in T0;cr=any(x['k']=='tab' for h in g0['b'] for i,x in blk(l,s,h)['rows'] if blk(l,s,h)['sec']=='gospel')
       facts=[]
@@ -192,9 +197,10 @@ def build():
       body=['<section style="background:#670009;color:#fff"><div class="wrap" style="padding-top:40px;padding-bottom:38px;display:flex;flex-direction:column;gap:12px">',
        f'<nav class="f-bc" aria-label="breadcrumb"><a href="/{DIR[l]}/">{e(t["mass"])}</a> › <a href="{url(l,None)}">{e(t["home"].format(y=YEAR))}</a></nav>',
        (f'<span class="lbl" style="color:#EAB674">{e(ty)}</span>' if ty.lower() not in ti.lower().replace(' (gaudete)','') else '')+f'<h1 class="mh1" style="font-size:52px;line-height:1.05;color:#EAB674">{e(ti)}</h1>',
-       f'<div class="f-meta"><span>{e(dfull(l,s)[0].upper()+dfull(l,s)[1:])}</span>'+(f'<span>{e("Calendario generale: "+full(l,s))}</span>' if l=='it' and s in ITD else '')+(f'<span>{e(t["ye"].format(cyc(s)))}</span>' if c else '')+f'<span><i class="f-dot" style="background:{cx}"></i>{e(t["col"].format(CN[l][cc]))}</span></div>',
+       f'<div class="f-meta"><span>{e(dfull(l,s)[0].upper()+dfull(l,s)[1:])}</span>'+(f'<span>{e("Calendario generale: "+full(l,s))}</span>' if l=='it' and s in ITD else '')+(f'<span>{e(PA.TX[l]["m"].format(d=PA.dia(l,wd(l,MVS[s][2]),dm(l,MVS[s][2]),onday(l,MVS[s][2]))))}</span>' if EP else '')+(f'<span>{e(t["ye"].format(cyc(s)))}</span>' if c else '')+f'<span><i class="f-dot" style="background:{cx}"></i>{e(t["col"].format(CN[l][cc]))}</span></div>',
        '</div></section>','<section class="wrap" style="padding-top:36px;padding-bottom:64px"><div class="f-w">',
        f'<div><a class="btn" href="/mass/?{"form=OF&amp;" if l in LX else ""}p={l}{"&amp;c=0" if outros(l,s) else ""}#{s}" style="font-size:19px">{e(t["open"])}</a><p style="margin-top:10px;color:#5E4632">{e(t["opens"])}</p></div>']
+      if EP: body.append(f'<p style="margin-top:16px"><a class="btn out" href="#pascha">{e(PA.TX[l]["j"].format(y=YEAR))}</a></p>')
       ks=(SA.get(s) or {}).get('OF') or []
       ab=[SB[l][x] for x in ks if x in SB[l] and x!='holy-saturday'] if s!='2027-04-04' and l in SB else []
       if ab: body.append(f'<h2 class="f-m">{e(t["about"])}</h2><p class="r-p">{e(ab[0][1])}</p>')
@@ -202,8 +208,9 @@ def build():
       if s in MVS:
         key,fe,alt,_=MVS[s];cs=[c for c in CC if alt in REG[c]['en'] and REG[c]['en'][alt]['c'][0]==title('en',fe)]
         nota=t['mv'].format(a=ART[l][key],b=onday(l,alt),c=', '.join(CNM[l][c] for c in cs))
-        if s==fe: body.append(f'<p class="r-p" style="margin-top:22px;font-size:18px">{e(re.split(r"(?<=[.]) ",nota)[0])}</p>')
-        elif fe in SL[l]: body.append(f'<p class="r-p" style="margin-top:22px;font-size:18px">{e(nota)}<a href="{url(l,fe)}">{e(name(l,fe))}</a>.</p>')
+        mais=' '+PA.TX[l]['e'] if key=='01' else ''
+        if s==fe: body.append(f'<p class="r-p" style="margin-top:22px;font-size:18px">{e(re.sub(r"(?<=[.]) [^.]*: ?$","",nota)+mais)}</p>')
+        elif fe in SL[l]: body.append(f'<p class="r-p" style="margin-top:22px;font-size:18px">{e(nota)}<a href="{url(l,fe)}">{e(name(l,fe))}</a>.{e(mais)}</p>')
         else: body.append(f'<p class="r-p" style="margin-top:22px;font-size:18px">{e(nota)}{e(name(l,fe))}.</p>')
       if ot: body.append(f'<div class="f-box" style="margin-top:20px"><b>{e(CAL_H[l])}</b><ul>'+''.join('<li>'+', '.join(f'<a href="/mass/?p={l}&amp;c={c}#{s}">{e(CNM[l][c])}</a>' for c,x in ot if x==tt_)+f': {e(tt_)}</li>' for tt_ in dict.fromkeys(x for c,x in ot))+'</ul></div>')
       body.append(f'<h2 class="f-m">{e(t["rd"])}</h2><p class="r-p" style="font-size:18px;color:#5E4632">{e(" ".join(facts))}</p>')
@@ -213,6 +220,7 @@ def build():
         body.append(rhtml(l,sd,g,'h4' if len(MS)>1 else 'h3').replace('<h4 class="r-h">','<h4 class="r-h" style="font-family:\'EB Garamond\',serif">'))
       lk=[x for h in g0['b'][-1:] for i,x in blk(l,s,h)['rows'] if x['k']=='link']
       body.append(f'<p style="margin-top:26px;font-size:16px;color:#875B39">{e(t["src"])}'+(f' {e(t["of"])}: <a href="{e(lk[0]["u"])}" rel="noopener">{e(lk[0].get("a") or lk[0]["t"])}</a>.' if lk and lk[0].get('u') else '')+'</p>')
+      if EP: body.append(PA.html(l,YEAR,dm,e))
       cal=json.load(open(f'mass/cal/{l}/{s[:7]}.json'))[s] if l in L7 else {};li=[]
       for f,nm in(('EF',t['ef']),('BYZ',t['byz'])):
         if f in cal:

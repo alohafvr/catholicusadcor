@@ -24,7 +24,7 @@ var T0=document.createElement("section");T0.id="e-today";T0.className="wrap";T0.
 var W0=document.getElementById("entry-w");if(W0){var s0=document.createElement("section");s0.className="wrap e-nx";s0.hidden=true;T0.insertAdjacentElement("afterend",s0);var b0=add(s0,"div","e-box");W0.style.marginTop="0";W0.hidden=false;b0.appendChild(W0)}
 function pool(k,l,ids,own){var ym={};var core=0;ids.forEach(function(h){if(h.length>9)ym["20"+h.slice(0,2)+"-"+h.slice(2,4)]=1;else core=1});
  return Promise.all([own||{},k==="office"&&core?get("/office/data/"+l+"/core.json?v="+VO):{}].concat(Object.keys(ym).map(function(m){return get("/"+k+"/data/"+l+"/"+m+".json?v="+(k==="office"?VO:VM)).then(function(j){return j.blocks})}))).then(function(a){return Object.assign.apply(null,[{}].concat(a))})}
-var VM="57c84e8b89",VO="105bf9ad51",VL="e86aceac3c";
+var VM="6a993a2661",VO="105bf9ad51",VL="e86aceac3c";
 function txt(l,r){return(r.s||[]).filter(function(g){return!g.r}).map(function(g){return X(l,g.t)}).join(" ")}
 function head(b,t,c,r){var h=add(b,"h3","e-th",t);if(r)add(h,"span","e-tr",r);return h}
 function fold(box){if(box.scrollHeight<1150)return;box.classList.add("fold");var b=add(box.parentNode,"button","e-more",U.all);b.type="button";box.insertAdjacentElement("afterend",b);b.onclick=function(){box.classList.remove("fold");b.remove()}}
@@ -44,9 +44,13 @@ function lectio(g){var u=function(d){return get("/lectio/data/"+L+"/"+d+".json?v
  G.forEach(function(q){add(t,"p","e-ref",q.ref);add(t,"p","",q.v.map(function(v){return X(L,v[1])}).join(" "))});
  var F=(o.x||[]).slice(0,3);if(F.length){head(t,U.pad);F.forEach(function(f){var b=add(t,"blockquote","e-fa");add(b,"b","",X(L,f.a));if(f.w)add(b,"i","",f.w);add(b,"p","",X(L,f.t))})}
  foot(box,E.dataset.href+"#"+D0,U.ol,window.C2CR&&C2CR.link(D0));T0.hidden=false;fold(t)})}
-var HR=null;function office(){var h=new Date().getHours();if(!HR)HR=h>=20||h<4?"COM":h>=14?"VES":"LAU";return dayF("office",L,D0).then(function(j){var o=j.days[D0][HR];return pool("office",L,o.b.filter(function(h){return!(h in j.own)}),j.own).then(function(p){
+/* Ofício: a hora de hoje numa língua; o latim vai embaixo de cada linha (botão "Latim" liga e desliga) */
+function hourF(l){return dayF("office",l,D0).then(function(j){var o=j.days[D0][HR];return pool("office",l,o.b.filter(function(h){return!(h in j.own)}),j.own).then(function(p){return{o:o,p:p}})})}
+var LT=true;try{LT=localStorage.getItem("c2c-latim")!=="0"}catch(e){}
+var HR=null;function office(){var h=new Date().getHours();if(!HR)HR=h>=20||h<4?"COM":h>=14?"VES":"LAU";return Promise.all([hourF(L),hourF("la").catch(function(){return null})]).then(function(a){var o=a[0].o,p=a[0].p,A=a[1];return Promise.resolve().then(function(){
  jump(U.ho[HR]);var box=start(U.ho[HR]+" · "+ds[0].toLocaleDateString(LOC,{day:"numeric",month:"long"})),tb=add(box,"div","e-tabs"),t=add(box,"div","e-tx");["LAU","VES","COM"].forEach(function(k){var b=add(tb,"button","",U.ho[k]);b.type="button";b.setAttribute("aria-pressed",k===HR);b.onclick=function(){HR=k;office().then(function(){var n=T0.querySelector('.e-tabs [aria-pressed="true"]');if(n)n.focus({preventScroll:true})})}});
- o.b.forEach(function(i){var b=p[i];if(b)b.rows.forEach(function(r){var x=r[1];if(x.k==="head")head(t,X(L,x.t));else if(x.k==="sub")add(t,"p","e-ref",X(L,x.t));else if(x.k==="rub")add(t,"p","e-rub",X(L,x.t));else if(x.k==="txt"){var q=add(t,"p",x.v?"e-ps":"");if(x.p)add(q,"b","e-w",x.p+" ");(x.s||[]).forEach(function(g){if(g.r)add(q,"i","e-ri","("+X(L,g.t)+") ");else q.appendChild(document.createTextNode(X(L,g.t)+" "))})}})});
+ if(A){var lb=add(box,"button","e-lat",{en:"Latin",pt:"Latim",es:"Latín",it:"Latino",fr:"Latin",de:"Latein",pl:"Łacina"}[L]);lb.type="button";box.insertBefore(lb,t);var sw=function(){lb.setAttribute("aria-pressed",LT);t.classList.toggle("nolat",!LT)};sw();lb.onclick=function(){LT=!LT;try{localStorage.setItem("c2c-latim",LT?"1":"0")}catch(e){}sw()}}
+ o.b.forEach(function(i,n){var b=p[i],q0=A&&A.p[A.o.b[n]],Q=q0&&q0.rows?new Map(q0.rows):null;if(b)b.rows.forEach(function(r){var x=r[1];if(x.k==="head")head(t,X(L,x.t));else if(x.k==="sub")add(t,"p","e-ref",X(L,x.t));else if(x.k==="rub")add(t,"p","e-rub",X(L,x.t));else if(x.k==="txt"){var q=add(t,"p",x.v?"e-ps":"");if(x.p)add(q,"b","e-w",x.p+" ");(x.s||[]).forEach(function(g){if(g.r)add(q,"i","e-ri","("+X(L,g.t)+") ");else q.appendChild(document.createTextNode(X(L,g.t)+" "))});var y=Q&&Q.get(r[0]);if(y&&y.k==="txt"){var z=(y.s||[]).filter(function(g){return!g.r}).map(function(g){return g.t}).join(" ");if(z)add(t,"p","e-t2 e-la"+(x.v?" e-lp":""),z).lang="la"}}})});
  foot(box,"/office/?hora="+HR+"&p="+L+"#"+D0,U.oo);T0.hidden=false;fold(t)})})}
 function today(g){return(K==="office"?office():K==="lectio"?lectio(g):mass(g)).catch(function(){T0.hidden=true})}
 /* --- hoje e os próximos dias --- */

@@ -40,3 +40,7 @@ Ucraniano: Господь, Бог, Ісус Христос, Святий Дух,
   "Ти/Твій" com maiúscula para Deus; Адвент, Різдвяний період, Звичайний період, Великий піст, Пасхальний період;
   "Понеділок 1-го тижня Звичайного періоду", "2-га Неділя Звичайного періоду"; Урочистість / Свято / Спогад / необов’язковий спогад.
 Nunca copiar traduções oficiais (Bíblias, lecionários, missais): traduzir sempre do latim.
+
+Anúncio da Páscoa (Noveritis)
+O _build/feasts.py põe nas páginas da Epifania o anúncio das festas móveis, a partir do _build/pascha.py (latim do Pontifical
+Romano e tradução própria em nove línguas). Para outro ano, acrescentar as datas em YR. Não usar a fórmula dos Missais nacionais.
