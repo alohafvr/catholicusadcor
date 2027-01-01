@@ -11,6 +11,7 @@ def md(fs,n=10):
 G=lambda p:glob.glob(p,recursive=True)
 import os,sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import days
 print('arquivos por dia (Missa e Ofício) alterados:',days.run())
+import cal;print('calendário curto (arquivos, Evangelhos):',cal.run())
 import lectio_sync;print('Lectio igualada à Missa (arquivos alterados):',{l:r[0] for l,r in lectio_sync.run().items()})
 import saints;print('arquivos do santo do dia alterados:',saints.run())
 import arte;_a=arte.run();print('arte das festas:',len(_a[0]),'obras,',len(_a[1]),'dias')   # js/arte.js
@@ -21,6 +22,7 @@ for k in('mass','office'): days.stamp(k,V[k])
 for k,v in V.items():
   p=f'{k}/index.html';wr(p,re.sub(r"(\bDV=')[0-9a-f]+",r'\g<1>'+v,re.sub(r"(url\+'\?v=)[0-9a-f]+",r'\g<1>'+v,rd(p))))
 s=rd('js/entry.js')
+s=re.sub(r'(\.json\?v=)\w+("\)\.catch)',lambda m:m.group(1)+md(G('mass/cal/**/*.json'),8)+m.group(2),s,count=1)   # mass/cal
 for a,k in(('VM','mass'),('VO','office'),('VL','lectio')): s=re.sub(rf'\b{a}="[0-9a-f]+"',f'{a}="{V[k]}"',s)
 rg=rd('js/reg.js');wr('js/reg.js',re.sub(r'\bV="\w+"','V="'+md(G('mass/reg/**/*.json'),8)+'"',rg,count=1))
 R=md(['js/reg.js'],8);M=md(['js/mvar.js'],8)
