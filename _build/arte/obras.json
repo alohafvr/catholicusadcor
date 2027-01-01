@@ -965,5 +965,59 @@
   "w": 822,
   "h": 1280,
   "f": "Cyril and Methodius.jpg"
+ },
+ "fatima": {
+  "a": "José Ferreira Thedim",
+  "t": "Nossa Senhora do Rosário de Fátima",
+  "y": "1920",
+  "m": "Capelinha das Aparições, Fátima",
+  "w": 654,
+  "h": 1280,
+  "f": "First Sculpture of Our Lady of Fatima (cropped).jpg"
+ },
+ "edith-stein": {
+  "a": "",
+  "t": "Edith Stein",
+  "y": "1938",
+  "m": "Karmel, Köln",
+  "w": 1126,
+  "h": 1280,
+  "f": "Edith Stein (ca. 1938-1939).jpg"
+ },
+ "nicholas-flue": {
+  "a": "Józef Mehoffer",
+  "t": "Vitrail de saint Nicolas de Flue",
+  "y": "c. 1915–1919",
+  "m": "Cathédrale Saint-Nicolas, Fribourg",
+  "w": 791,
+  "h": 1280,
+  "f": "Cathedral Fribourg vitrail Nicolas Flue 01.jpg"
+ },
+ "philip-jesus": {
+  "a": "",
+  "t": "San Felipe de Jesús, mártir del Japón",
+  "y": "XVII",
+  "m": "San Pedro Claver, Cartagena de Indias",
+  "w": 1000,
+  "h": 1280,
+  "f": "San Felipe de Jesús, mártir del Japón.jpg"
+ },
+ "north-america-martyrs": {
+  "a": "J. Boyes",
+  "t": "Isaac Jogues, S.J.",
+  "y": "1907",
+  "m": "Québec",
+  "w": 924,
+  "h": 1280,
+  "f": "St Isaac Jogues.jpg"
+ },
+ "bobola": {
+  "a": "",
+  "t": "Żywoty Świętych Pańskich na wszystkie dnie roku",
+  "y": "1910",
+  "m": "",
+  "w": 848,
+  "h": 1280,
+  "f": "Żywoty św. Pańskich na wszystkie dnie roku-picture p. 515.jpg"
  }
 }
