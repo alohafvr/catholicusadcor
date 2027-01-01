@@ -58,5 +58,40 @@ def run():
   s=s.replace('/*V*/',h.hexdigest()[:8]);open('js/arte.js','w',encoding='utf-8').write(s)
   miss=sorted({v.get('c',['',''])[0]+' | '+c for c in RG for d,v in J(f'mass/reg/{c}/en.json').items() if v.get('c') and re.match('Feast|Solemnity',v['c'][1] or '') and not T2.get(v['c'][0])})
   return Wd,D,RG,miss
+# --- páginas fixas das festas (usado por _build/feasts.py) ---
+AF_CSS=".f-hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 56px;align-items:center}.f-hd>div{display:flex;flex-direction:column;gap:12px}.af{margin:0;min-width:0;max-width:min(520px,44vw)}.af-i{display:block;width:fit-content;max-width:100%;margin:0 auto;padding:7px;border:1px solid #C9A25E;border-radius:4px;background:#3A0005;box-shadow:0 10px 34px rgba(0,0,0,.35);line-height:0}.af-i:focus-visible{outline:3px solid #EAB674;outline-offset:3px}.af img{display:block;width:auto;height:auto;max-width:100%;max-height:min(460px,70vh);border-radius:1px}.af-r .af-i,.af-r img{border-radius:50%!important}.af figcaption{margin:12px auto 0;text-align:center;font-size:15px;line-height:1.4;color:#E5D3B3}.af cite{font-style:italic}@media(max-width:860px){.f-hd{display:flex;flex-direction:column;align-items:stretch}.af{max-width:none}.af img{max-height:72vh}}@media print{.af{display:none}}"
+_R=None
+def _run():
+  global _R
+  if _R is None: _R=run()
+  return _R
+def key(d,form='OF'): return (_run()[1].get(d[2:],'').split(',')+['','',''])[{'OF':0,'EF':1,'BYZ':2}[form]]
+def work(k):
+  W=_run()[0];w=W.get(k)
+  return (w,W[w]) if isinstance(w,str) else (k,w)
+def html_fig(k,alt,e):
+  import urllib.parse
+  i,w=work(k);v=hashlib.md5(open(f'img/arte/{i}.webp','rb').read()).hexdigest()[:8];m=round(720*min(1,w[4]/w[5]))
+  c=(e(w[0]) if w[0] else '')+((', ' if w[0] else '')+f'<cite>{e(w[1])}</cite>' if w[1] else '')+(f', {e(w[2])}' if w[2] else '')+(f'. {e(w[3])}' if w[3] else '')+(f'. {e(w[7])}' if len(w)>7 and w[7] else '')
+  return f'<figure class="af{" af-r" if len(w)>8 else ""}"><a class="af-i" href="https://commons.wikimedia.org/wiki/File:{urllib.parse.quote(w[6].replace(" ","_"))}" target="_blank" rel="noopener"><img src="/img/arte/{i}-s.webp?v={v}" srcset="/img/arte/{i}-s.webp?v={v} {m}w, /img/arte/{i}.webp?v={v} {w[4]}w" sizes="(max-width:860px) 92vw, 520px" width="{w[4]}" height="{w[5]}" alt="{e(alt+(": "+w[0] if w[0] else ""))}" fetchpriority="high" decoding="async"></a><figcaption>{c}</figcaption></figure>'
+def og(k):
+  """img/arte/og/<obra>.jpg, 1200x630: a pintura inteira, com moldura dourada, sobre o bordô do site"""
+  i,w=work(k);p=f'img/arte/og/{i}.jpg';src=f'img/arte/{i}.webp'
+  sig=hashlib.md5(open(src,'rb').read()).hexdigest()[:8]
+  if not os.path.exists(p) or not os.path.exists('_build/arte/og.json') or J('_build/arte/og.json').get(i)!=sig:
+    from PIL import Image,ImageDraw,ImageFilter,ImageEnhance
+    im=Image.open(src).convert('RGB');bg=im.resize((1200,round(1200*im.height/im.width)));t=max(0,(bg.height-630)//2)
+    if bg.height<630: bg=im.resize((round(630*im.width/im.height)+1,630));bg=bg.crop(((bg.width-1200)//2,0,(bg.width-1200)//2+1200,630))
+    else: bg=bg.crop((0,t,1200,t+630))
+    bg=Image.blend(bg.filter(ImageFilter.GaussianBlur(28)),Image.new('RGB',(1200,630),'#670009'),.72)
+    f=im.copy()
+    s=min(1120/im.width,566/im.height);f=im.resize((round(im.width*s),round(im.height*s)),Image.LANCZOS)
+    x,y=(1200-f.width)//2,(630-f.height)//2;d=ImageDraw.Draw(bg)
+    if len(w)>8:
+      m=Image.new('L',f.size,0);ImageDraw.Draw(m).ellipse((0,0,f.width-1,f.height-1),fill=255);d.ellipse((x-9,y-9,x+f.width+8,y+f.height+8),fill='#3A0005',outline='#C9A25E',width=2);bg.paste(f,(x,y),m)
+    else: d.rectangle((x-9,y-9,x+f.width+8,y+f.height+8),fill='#3A0005',outline='#C9A25E',width=2);bg.paste(f,(x,y))
+    os.makedirs('img/arte/og',exist_ok=True);bg.save(p,quality=82,optimize=True,progressive=True)
+    o=J('_build/arte/og.json') if os.path.exists('_build/arte/og.json') else {};o[i]=sig;json.dump(o,open('_build/arte/og.json','w'),indent=0,sort_keys=True)
+  return f'/{p}?v={sig}'
 if __name__=='__main__':
   W,D,R,m=run();print('obras',len(W),'dias',len(D),'js',os.path.getsize('js/arte.js'));print('festas de países sem obra:',m);print('obras não usadas:',sorted(set(O)-set(W)))

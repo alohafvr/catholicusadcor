@@ -1,6 +1,6 @@
 # Gera as páginas dos domingos e festas a partir de mass/data. Uso: python3 _build/feasts.py  (na raiz do site)
 import json,re,os,html,glob,datetime as D,unicodedata,sys
-sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import pascha as PA  # anúncio da Páscoa (Epifania)
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import arte as AR;import pascha as PA  # anúncio da Páscoa (Epifania)
 YEAR=int(sys.argv[1]) if len(sys.argv)>1 else 2027
 B='mass/data/';SITE='https://catholicusadcor.com'
 L7=['en','pt','es','it','fr','de','pl'];LX=['tl','hr']  # LX: só Forma Ordinária, só os dias já traduzidos (ready.json)
@@ -142,18 +142,20 @@ def rhtml(l,s,g,tag='h3'):
   return '\n'.join(o)
 def refs(l,s,g): return [r for h,r,v,k in readings(l,s,g) if r]
 CSS='''<style>.f-w{max-width:820px}.r-h{margin:30px 0 8px!important;font-size:24px!important;color:#670009!important}.r-h span{display:block;font-size:17px;font-weight:400;font-style:italic;color:#875B39}.r-p{font-size:20px;line-height:1.6}.r-p sup{font-size:12px;color:#875B39;margin-right:3px;line-height:0}.f-m{font-size:32px!important;margin-top:44px!important}.f-meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:18px;color:#F3E4CF}.f-dot{display:inline-block;width:14px;height:14px;border-radius:99px;border:1.5px solid #EAB674;vertical-align:-1px;margin-right:7px}.f-bc{font-size:16px;color:#EAB674}.f-bc a{color:#EAB674!important}.f-box{background:#fff;border:1px solid #E6D3B8;border-radius:10px;padding:20px 24px;margin-top:28px;font-size:18px}.f-box ul{margin:8px 0 0;padding-left:20px}.f-box li{margin:6px 0}.f-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;margin-top:34px;font-size:18px}.f-nav span{display:block;font-size:14px;color:#875B39}.f-ix{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}.f-ix a{display:block;background:#fff;border:1px solid #E6D3B8;border-left:5px solid var(--c);border-radius:8px;padding:12px 16px;height:100%}.f-ix b{display:block;color:#2A1810;font-weight:600;line-height:1.25}.f-ix span{font-size:15px;color:#875B39}@media (max-width:760px){.r-p{font-size:19px}}</style>'''
-def frame(l,path,tt,desc,alts,ld,body):
+def frame(l,path,tt,desc,alts,ld,body,im=None):
   h=open(f'{DIR[l]}/index.html').read()
   u=SITE+path
   h=re.sub(r'<title>.*?</title>',lambda m:f'<title>{e(tt)}</title>',h,count=1,flags=re.S)
   h=re.sub(r'(<meta name="description" content=")[^"]*',lambda m:m[1]+e(desc),h,count=1)
   for p,v in(('og:title',tt),('og:description',desc),('og:url',u)): h=re.sub(r'(<meta property="'+p+r'" content=")[^"]*',lambda m:m[1]+e(v),h,count=1)
+  if im:  # imagem de compartilhamento: a pintura da festa
+    h=re.sub(r'(<meta property="og:image" content=")[^"]*',lambda m:m[1]+SITE+im[0],h);h=re.sub(r'(<meta name="twitter:image" content=")[^"]*',lambda m:m[1]+SITE+im[0],h);h=re.sub(r'(<meta property="og:image:alt" content=")[^"]*',lambda m:m[1]+e(im[1]),h)
   for p,v in(('twitter:title',tt),('twitter:description',desc)): h=re.sub(r'(<meta name="'+p+r'" content=")[^"]*',lambda m:m[1]+e(v),h,count=1)
   h=re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?','',h)
   al=''.join(f'<link rel="alternate" hreflang="{HL.get(k,k)}" href="{SITE}{alts[k]}">\n' for k in LG if k in alts)+f'<link rel="alternate" hreflang="x-default" href="{SITE}{alts["en"]}">\n'
   h=re.sub(r'<link rel="canonical" href="[^"]*">',lambda m:al+f'<link rel="canonical" href="{u}">',h,count=1)
   h=re.sub(r'<script type="application/ld\+json">.*?</script>',lambda m:'<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>',h,count=1,flags=re.S)
-  a=h.index('<style');b=h.index('</head>');h=h[:a]+CSS+'\n'+h[b:]
+  a=h.index('<style');b=h.index('</head>');h=h[:a]+CSS+(f'<style>{AR.AF_CSS}</style>' if im else '')+'\n'+h[b:]
   a=h.index('</header>')+9;b=h.index('<footer');h=h[:a]+'\n'+body+'\n'+h[b:]
   # línguas do cabeçalho e rodapé apontam para a mesma página
   for k in alts:
@@ -201,6 +203,10 @@ def build():
        f'<div class="f-meta"><span>{e(dfull(l,s)[0].upper()+dfull(l,s)[1:])}</span>'+(f'<span>{e("Calendario generale: "+full(l,s))}</span>' if l=='it' and s in ITD else '')+(f'<span>{e(PA.TX[l]["m"].format(d=PA.dia(l,wd(l,MVS[s][2]),dm(l,MVS[s][2]),onday(l,MVS[s][2]))))}</span>' if EP else '')+(f'<span>{e(t["ye"].format(cyc(s)))}</span>' if c else '')+f'<span><i class="f-dot" style="background:{cx}"></i>{e(t["col"].format(CN[l][cc]))}</span></div>',
        '</div></section>','<section class="wrap" style="padding-top:36px;padding-bottom:64px"><div class="f-w">',
        f'<div><a class="btn" href="/mass/?{"form=OF&amp;" if l in LX else ""}p={l}{"&amp;c=0" if outros(l,s) else ""}#{s}" style="font-size:19px">{e(t["open"])}</a><p style="margin-top:10px;color:#5E4632">{e(t["opens"])}</p></div>']
+      AK=AR.key(s)   # pintura da festa ao lado do título (embaixo, no celular)
+      if AK:
+        body[0]='<section style="background:#670009;color:#fff"><div class="wrap f-hd" style="padding-top:40px;padding-bottom:38px"><div>'
+        body[3]+='</div>'+AR.html_fig(AK,ti,e)
       if EP: body.append(f'<p style="margin-top:16px"><a class="btn out" href="#pascha">{e(PA.TX[l]["j"].format(y=YEAR))}</a></p>')
       ks=(SA.get(s) or {}).get('OF') or []
       ab=[SB[l][x] for x in ks if x in SB[l] and x!='holy-saturday'] if s!='2027-04-04' and l in SB else []
@@ -235,7 +241,7 @@ def build():
       body.append(f'<nav class="f-nav">{"".join(nv)}</nav><p style="margin-top:26px"><a href="{url(l,None)}">{e(t["all"].format(y=YEAR))}</a></p>')
       body.append('<div class="e-lk" lang="mul" style="margin-top:18px;font-size:16px">'+' · '.join(f'<a href="{url(x,s)}" hreflang="{HL.get(x,x)}" lang="{x}">{NM[x]}</a>' for x in LG if x!=l and s in SL[x])+'</div></div></section>')
       p=url(l,s);ld={'@context':'https://schema.org','@graph':[{'@type':'WebPage','@id':SITE+p,'url':SITE+p,'name':tt,'description':desc,'inLanguage':HL.get(l,l),'about':{'@type':'Thing','name':ti},'isPartOf':{'@type':'WebSite','@id':SITE+'/#website','name':'Catholic to the Core','url':SITE+'/'}},bc(l,[(t['mass'],f'/{DIR[l]}/'),(t['home'].format(y=YEAR),url(l,None)),(ti,p)])]}
-      frame(l,p,tt,desc,{x:url(x,s) for x in LG if s in SL[x]},ld,'\n'.join(body));U.append(p)
+      frame(l,p,tt,desc,{x:url(x,s) for x in LG if s in SL[x]},ld,'\n'.join(body),(AR.og(AK),ti+(': '+AR.work(AK)[1][0] if AR.work(AK)[1][0] else '')) if AK else None);U.append(p)
     # índice
     def li(s):
       g=masses(l,s)[0][1];return f'<li><a href="{url(l,s)}" style="--c:{g["meta"]["color"]}"><b>{e(title(l,s))}</b><span>{e(dfull(l,s))}</span></a></li>'

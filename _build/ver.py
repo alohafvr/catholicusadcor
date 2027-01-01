@@ -12,6 +12,7 @@ G=lambda p:glob.glob(p,recursive=True)
 import os,sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import days
 print('arquivos por dia (Missa e Ofício) alterados:',days.run())
 import saints;print('arquivos do santo do dia alterados:',saints.run())
+import arte;_a=arte.run();print('arte das festas:',len(_a[0]),'obras,',len(_a[1]),'dias')   # js/arte.js
 # a versão vem só dos dados de origem: os arquivos por dia (d/) e os carimbos (d.json) ficam de fora
 src=lambda k:[f for f in G(f'{k}/data/**/*.json') if '/d/' not in f and not f.endswith('/d.json')]
 V={k:md(src(k)) for k in('mass','lectio','office')}

@@ -48,7 +48,7 @@
  "christmas": {
   "a": "Gerard van Honthorst",
   "t": "Aanbidding door de herders",
-  "y": "1622",
+  "y": "c. 1622",
   "m": "Pommersches Landesmuseum, Greifswald",
   "w": 1280,
   "h": 1052,
@@ -57,7 +57,7 @@
  "innocents": {
   "a": "William Holman Hunt",
   "t": "The Triumph of the Innocents",
-  "y": "1883–1884",
+  "y": "c. 1883",
   "m": "Tate, London",
   "w": 1280,
   "h": 776,
@@ -74,9 +74,9 @@
  },
  "immaculate-heart": {
   "a": "Sassoferrato",
-  "t": "Madonna orante",
+  "t": "Madonna in preghiera",
   "y": "1640–1650",
-  "m": "Nationalmuseum, Stockholm",
+  "m": "National Gallery, London",
   "w": 1018,
   "h": 1280,
   "f": "Sassoferrato - Jungfrun i bön.jpg"
@@ -98,5 +98,160 @@
   "w": 1280,
   "h": 837,
   "f": "Menologion of Basil 040 detail.jpg"
+ },
+ "holy-name": {
+  "a": "Giovanni Battista Gaulli",
+  "t": "Trionfo del Nome di Gesù",
+  "y": "1676–1679",
+  "m": "Chiesa del Gesù, Roma",
+  "w": 710,
+  "h": 1280,
+  "f": "G.B.Gaulli-Triumph of the Name of Jesus.jpg"
+ },
+ "presentation": {
+  "a": "Rembrandt",
+  "t": "Het loflied van Simeon",
+  "y": "1631",
+  "m": "Mauritshuis, Den Haag",
+  "w": 1009,
+  "h": 1280,
+  "f": "Rembrandt Harmensz. van Rijn 145.jpg"
+ },
+ "ash-wednesday": {
+  "a": "Иван Крамской",
+  "t": "Христос в пустыне",
+  "y": "1872",
+  "m": "Tretyakov Gallery, Moscow",
+  "w": 1280,
+  "h": 1122,
+  "f": "Ivan Kramskoy - Христос в пустыне - Google Art Project.jpg"
+ },
+ "peter": {
+  "a": "Pietro Perugino",
+  "t": "Consegna delle chiavi",
+  "y": "1481–1482",
+  "m": "Cappella Sistina, Vaticano",
+  "w": 1280,
+  "h": 772,
+  "f": "Entrega de las llaves a San Pedro (Perugino).jpg"
+ },
+ "joseph": {
+  "a": "Guido Reni",
+  "t": "San Giuseppe con Gesù Bambino",
+  "y": "1640",
+  "m": "Museum of Fine Arts, Houston",
+  "w": 1063,
+  "h": 1280,
+  "f": "Guido Reni - Saint Joseph and the Christ Child - Google Art Project.jpg"
+ },
+ "holy-thursday": {
+  "a": "Juan de Juanes",
+  "t": "La última cena",
+  "y": "c. 1562",
+  "m": "Museo del Prado, Madrid",
+  "w": 1280,
+  "h": 810,
+  "f": "Última Cena - Juan de Juanes.jpg"
+ },
+ "good-friday": {
+  "a": "Diego Velázquez",
+  "t": "Cristo crucificado",
+  "y": "c. 1632",
+  "m": "Museo del Prado, Madrid",
+  "w": 858,
+  "h": 1280,
+  "f": "Cristo crucificado.jpg"
+ },
+ "holy-saturday": {
+  "a": "Giovanni Bellini",
+  "t": "Resurrezione di Cristo",
+  "y": "1475–1479",
+  "m": "Gemäldegalerie, Berlin",
+  "w": 1101,
+  "h": 1280,
+  "f": "Resurrection of Christ by Giovanni Bellini (Berlin).jpg"
+ },
+ "easter": {
+  "a": "Raffaello Sanzio",
+  "t": "Resurrezione di Cristo",
+  "y": "1499–1502",
+  "m": "MASP, São Paulo",
+  "w": 1051,
+  "h": 1280,
+  "f": "Rafael - ressureicaocristo01.jpg"
+ },
+ "easter-tue": {
+  "a": "Fra Angelico",
+  "t": "Noli me tangere",
+  "y": "c. 1439–1443",
+  "m": "Convento di San Marco, Firenze",
+  "w": 979,
+  "h": 1280,
+  "f": "Angelico, noli me tangere.jpg"
+ },
+ "easter-wed": {
+  "a": "Caravaggio",
+  "t": "Cena in Emmaus",
+  "y": "1601",
+  "m": "National Gallery, London",
+  "w": 1280,
+  "h": 910,
+  "f": "1602-3 Caravaggio,Supper at Emmaus National Gallery, London.jpg"
+ },
+ "mercy": {
+  "a": "Caravaggio",
+  "t": "Incredulità di san Tommaso",
+  "y": "1601–1602",
+  "m": "Bildergalerie von Sanssouci, Potsdam",
+  "w": 1280,
+  "h": 947,
+  "f": "The Incredulity of Saint Thomas-Caravaggio (1601-2).jpg"
+ },
+ "annunciation": {
+  "a": "Fra Angelico",
+  "t": "Annunciazione",
+  "y": "c. 1426",
+  "m": "Museo del Prado, Madrid",
+  "w": 1280,
+  "h": 1018,
+  "f": "La Anunciación, by Fra Angelico, from Prado in Google Earth - main panel.jpg"
+ },
+ "bz-palm": {
+  "a": "Іван Руткович",
+  "t": "Вхід у Єрусалим",
+  "y": "1697–1699",
+  "m": "Національний музей, Львів",
+  "w": 1041,
+  "h": 1280,
+  "f": "Rutkovych Skvariava Nova Iconostasis Entry into Jerusalem LNM.jpg",
+  "lic": "© Mykola Swarnyk, CC BY-SA 3.0"
+ },
+ "bz-cross": {
+  "a": "",
+  "t": "Ἡ Σταύρωσις",
+  "y": "XIII",
+  "m": "Ἁγία Αἰκατερίνη, Σινᾶ",
+  "w": 751,
+  "h": 1280,
+  "f": "Crucifixion Icon Sinai 13th century.jpg"
+ },
+ "bz-pascha": {
+  "a": "",
+  "t": "Ἡ Ἀνάστασις",
+  "y": "c. 1350–1375",
+  "m": "Walters Art Museum, Baltimore",
+  "w": 937,
+  "h": 1280,
+  "f": "Greek - Resurrection of Christ - Walters 37751.jpg"
+ },
+ "bz-ascension": {
+  "a": "Йов Кондзелевич",
+  "t": "Вознесіння Господнє",
+  "y": "1698–1705",
+  "m": "Національний музей, Львів",
+  "w": 788,
+  "h": 1280,
+  "f": "Kondzelevych BohorodchanyIconostasis Annunciation.jpg",
+  "lic": "© Mykola Swarnyk, CC BY-SA 3.0"
  }
 }
