@@ -1,0 +1,19 @@
+name: IndexNow
+# Depois de cada publicação, avisa os buscadores das páginas que mudaram (ver _build/indexnow.py)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 50
+      - run: python3 _build/indexnow.py "$BEFORE"
+        env:
+          BEFORE: ${{ github.event.before }}
