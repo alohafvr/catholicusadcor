@@ -1,6 +1,10 @@
 # Gera as páginas dos domingos e festas a partir de mass/data. Uso: python3 _build/feasts.py  (na raiz do site)
 import json,re,os,html,glob,datetime as D,unicodedata,sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import arte as AR;import pascha as PA  # anúncio da Páscoa (Epifania)
+# páginas para quem vai à Missa em outra língua: link em cada domingo
+PAIRL={'en':('/polish-mass-in-english/','Polish Mass with English translation'),'pt':('/pt/missa-em-alemao/','Missa em alemão com tradução'),'es':('/es/misa-en-ingles/','Misa en inglés con traducción')}
+# endereços antigos que passaram a outro: fica uma página que leva ao novo
+MOVED={2027:{'fr':{'ier-dimanche-de-careme':'1er-dimanche-de-careme','ier-dimanche-de-l-avent':'1er-dimanche-de-l-avent'},'it':{'sacra-famiglia-di-gesu-maria-e-giuseppe':'santa-famiglia-di-gesu-maria-e-giuseppe'}}}
 YEAR=int(sys.argv[1]) if len(sys.argv)>1 else 2027
 B='mass/data/';SITE='https://catholicusadcor.com'
 L7=['en','pt','es','it','fr','de','pl'];LX=['tl','hr']  # LX: só Forma Ordinária, só os dias já traduzidos (ready.json)
@@ -238,7 +242,7 @@ def build():
       nv=[]
       if k: nv.append(f'<a href="{url(l,DL[k-1])}"><span>← {e(t["prev"])}</span>{e(title(l,DL[k-1]))}</a>')
       if k+1<len(DL): nv.append(f'<a href="{url(l,DL[k+1])}" style="text-align:right;margin-left:auto"><span>{e(t["next"])} →</span>{e(title(l,DL[k+1]))}</a>')
-      body.append(f'<nav class="f-nav">{"".join(nv)}</nav><p style="margin-top:26px"><a href="{url(l,None)}">{e(t["all"].format(y=YEAR))}</a></p>')
+      body.append(f'<nav class="f-nav">{"".join(nv)}</nav><p style="margin-top:26px"><a href="{url(l,None)}">{e(t["all"].format(y=YEAR))}</a></p>'+(f'<p style="margin-top:8px"><a href="{PAIRL[l][0]}">{e(PAIRL[l][1])}</a></p>' if l in PAIRL else ''))
       body.append('<div class="e-lk" lang="mul" style="margin-top:18px;font-size:16px">'+' · '.join(f'<a href="{url(x,s)}" hreflang="{HL.get(x,x)}" lang="{x}">{NM[x]}</a>' for x in LG if x!=l and s in SL[x])+'</div></div></section>')
       p=url(l,s);ld={'@context':'https://schema.org','@graph':[{'@type':'WebPage','@id':SITE+p,'url':SITE+p,'name':tt,'description':desc,'inLanguage':HL.get(l,l),'about':{'@type':'Thing','name':ti},'isPartOf':{'@type':'WebSite','@id':SITE+'/#website','name':'Catholic to the Core','url':SITE+'/'}},bc(l,[(t['mass'],f'/{DIR[l]}/'),(t['home'].format(y=YEAR),url(l,None)),(ti,p)])]}
       frame(l,p,tt,desc,{x:url(x,s) for x in LG if s in SL[x]},ld,'\n'.join(body),(AR.og(AK),ti+(': '+AR.work(AK)[1][0] if AR.work(AK)[1][0] else '')) if AK else None);U.append(p)
@@ -275,6 +279,10 @@ if __name__=='__main__':
     t=T[l];h=open(f).read();h=re.sub(r'<!--feasts-->.*?<!--/feasts-->\n?','',h,flags=re.S)
     b=f'<!--feasts--><section class="wrap" style="padding-top:8px;padding-bottom:48px"><p style="font-size:20px"><a class="btn out" href="{url(l,None)}">{e(t["ix"].format(y=YEAR))} →</a></p></section><!--/feasts-->\n'
     i=h.index('<footer');open(f,'w').write(h[:i]+b+h[i:])
+  for l,m in MOVED.get(YEAR,{}).items():
+    for a,b in m.items():
+      sd=next(k for k,v in SL[l].items() if v==b);n=f'{name(l,sd)} {YEAR}';q=f'/{DIR[l]}/{YEAR}/{b}/'
+      os.makedirs(f'{DIR[l]}/{YEAR}/{a}',exist_ok=True);open(f'{DIR[l]}/{YEAR}/{a}/index.html','w',encoding='utf-8').write(f'<!DOCTYPE html>\n<html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(n)} · C2C</title><link rel="canonical" href="{SITE}{q}"><meta http-equiv="refresh" content="0;url={q}"></head><body><p><a href="{q}">{e(n)} →</a></p></body></html>\n')
   s=open('sitemap.xml').read();OLD=dict(re.findall(r'<url><loc>'+re.escape(SITE)+r'([^<]*/%d/[^<]*)</loc><lastmod>([^<]*)</lastmod>'%YEAR,s))
   s=re.sub(r'<url><loc>[^<]*/%d/[^<]*</loc>.*?</url>\n?'%YEAR,'',s)
   td=D.date.today().isoformat();add=''.join(f'<url><loc>{SITE}{u}</loc><lastmod>{td if u in CHG or u not in OLD else OLD[u]}</lastmod><priority>{"0.7" if u.endswith(f"/{YEAR}/") else "0.6"}</priority></url>\n' for u in U)
