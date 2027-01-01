@@ -8,9 +8,9 @@ var P={en:"Privacy",pt:"Privacidade",es:"Privacidad",it:"Privacy",fr:"Confidenti
 function pv(){var l=(D.documentElement.lang||"en").slice(0,2);if(!P[l])l="en";a.textContent=P[l];a.setAttribute("href","/privacy/#"+l)}
 if(a){pv();new MutationObserver(pv).observe(D.documentElement,{attributes:true,attributeFilter:["lang"]})}
 if(L.hostname!=="catholicusadcor.com"||navigator.webdriver||window.top!==window.self)return;
-var IN="Dentro do próprio C2C",ref=D.referrer,m=ref.match(/^https?:\/\/(?:www\.)?catholicusadcor\.com(\/s\/)?/),sa=false;
+var IN="C2C-navegacao-interna",ref=D.referrer,m=ref.match(/^https?:\/\/(?:www\.)?catholicusadcor\.com(\/s\/)?/),sa=false;
 try{sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){}
-if(m)ref=m[1]?"Link compartilhado pelo botão do C2C":IN;else if(!ref&&sa)ref="Ícone do C2C na tela do aparelho";
+if(m)ref=m[1]?"C2C-link-compartilhado":IN;else if(!ref&&sa)ref="C2C-icone-no-aparelho";
 function send(p,t,ev){if(off())return;
  var o={p:p,t:t,r:ev?IN:ref,s:screen.width,rnd:Math.random().toString(36).slice(2,7)},u=[];if(ev)o.e="true";
  if(/[?&](utm_\w+|ref|source)=/.test(L.search))o.q=L.search;
