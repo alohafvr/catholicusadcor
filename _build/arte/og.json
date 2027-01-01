@@ -1,11 +1,14 @@
 {
+"all-saints": "86799c45",
 "all-souls": "c5962f1a",
 "annunciation": "75e50fb2",
 "ascension": "0676c3cd",
 "ash-wednesday": "904f6f92",
+"assumption": "4930e42d",
 "baptism": "c8338a39",
 "christ-king": "e3c1a866",
 "christmas": "5fc0a18f",
+"corpus-christi": "be0bb634",
 "easter": "900d8a9d",
 "epiphany": "260d750a",
 "exaltation-cross": "01809cfa",
@@ -16,11 +19,14 @@
 "immaculate-conception": "43261ecf",
 "john-baptist": "cb0b266a",
 "joseph": "2d69976d",
+"lateran": "104b92b1",
 "mercy": "1e4c2491",
 "mother-of-god": "3dbaa188",
 "palm-sunday": "eaee7a92",
+"pentecost": "4d1e0e34",
+"peter-paul": "c203c161",
 "presentation": "912a77c6",
 "sacred-heart": "e5dba5a8",
 "transfiguration": "0424405d",
-"trinity": "81b9916b"
+"trinity": "e66eab18"
 }

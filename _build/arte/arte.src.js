@@ -22,7 +22,7 @@ function wide(k){var w=G(k)[1];return!!w&&w[4]>w[5]*1.12}
 /* faixa da festa: e = <section>, k = obra, o = {l, date, name, text, href} */
 function put(e,k,o){e.dataset.k=k;if(!W[k]){e.hidden=true;e.innerHTML="";return false}var u=U[o.l]||U.en;e.className="arte"+(wide(k)?" arte-w":"");
  e.innerHTML='<div class="wrap"><div class="arte-g"><div class="arte-h"><span class="lbl">'+esc(u[0]+(o.date?" · "+o.date:""))+"</span><h2>"+esc(o.name||"")+"</h2></div>"+fig(k,o.name,{l:o.l,first:1})+'<div class="arte-b">'+(o.text?"<p>"+esc(o.text)+"</p>":"")+(o.href?'<a class="btn" href="'+esc(o.href)+'">'+esc(u[2])+"</a>":"")+"</div></div></div>";e.hidden=false;
- if(o.txt)txt(o.l,k).then(function(t){var b=e.querySelector(".arte-b");if(!t||!b||b.querySelector("p")||e.dataset.k!==k)return;if(!o.name)e.querySelector("h2").textContent=t[0];var q=document.createElement("p");q.textContent=window.C2CR?C2CR.pt(o.l,t[1]):t[1];b.insertBefore(q,b.firstChild)});return true}
+ if(o.txt)txt(o.l,k).then(function(t){var b=e.querySelector(".arte-b");if(!t||!b||b.querySelector("p")||e.dataset.k!==k)return;if(!o.name||/^(eve|joseph-worker)$/.test(k))e.querySelector("h2").textContent=t[0];var q=document.createElement("p");q.textContent=window.C2CR?C2CR.pt(o.l,t[1]):t[1];b.insertBefore(q,b.firstChild)});return true}
 function txt(l,k){if(!(N.en||{})[k])return Promise.resolve(null);return fetch("/mass/saints/"+l+"/a/"+k+".json?v="+V).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null})}
 /* mesma celebração que a da faixa: o santo do dia não repete */
 function same(i,k){return i===k||(/^easter|^mercy/.test(k)&&i==="easter")||(/^joseph/.test(k)&&i==="joseph")}

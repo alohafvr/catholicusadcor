@@ -5,8 +5,9 @@ import json,re,glob,os,hashlib
 J=lambda p:json.load(open(p,encoding='utf-8'))
 O=J('_build/arte/obras.json')      # {chave:{f,a,t,y,m,w,h,lic?}} ou {chave:"outra chave"} (mesma obra)
 OF=[(r'^Second Sunday of Easter','mercy'),(r'^Monday of the Octave of Easter','easter-mon'),(r'^Tuesday of the Octave of Easter','easter-tue'),(r'^Wednesday of the Octave of Easter','easter-wed'),(r'^Friday of the Octave of Easter','easter-fri'),(r'of the Octave of Easter','easter')]
-EF=[(r'^Christmas Eve','eve'),(r'^Low Sunday','mercy'),(r'^2nd day within the Octave of Easter','easter-mon'),(r'^3rd day within the Octave of Easter','easter-tue'),(r'^4th day within the Octave of Easter','easter-wed'),(r'^6th day within the Octave of Easter','easter-fri'),(r'Octave of Easter|in Albis','easter'),(r'^2nd day within the Octave of Pentecost|^3rd day within the Octave of Pentecost','pentecost'),(r'Joseph the Worker','joseph-worker')]
+EF=[(r'^Christmas Eve','eve'),(r'^Low Sunday','mercy'),(r'^2nd day within the Octave of Easter','easter-mon'),(r'^3rd day within the Octave of Easter','easter-tue'),(r'^4th day within the Octave of Easter','easter-wed'),(r'^6th day within the Octave of Easter','easter-fri'),(r'^5th day within the Octave of Easter|in Albis','easter'),(r'^2nd day within the Octave of Pentecost|^3rd day within the Octave of Pentecost','pentecost'),(r'Joseph the Worker','joseph-worker')]
 BZ=[(r'^Nativity of the Lord|^Eve of the Nativity','bz-nativity'),(r'^Circumcision','bz-basil'),(r'Theophany of the Lord|^Eve of Theophany','bz-theophany'),(r'^The Meeting','bz-meeting'),(r'^Annunciation','bz-annunciation'),(r'^Palm Sunday','bz-palm'),(r'Holy Friday','bz-cross'),(r'^Holy Pascha|^Bright ','bz-pascha'),(r'^Ascension','bz-ascension'),(r'^Holy Pentecost','bz-pentecost'),(r'^Transfiguration','bz-transfiguration'),(r'^Dormition','bz-dormition'),(r'^Nativity of the Theotokos','bz-nativity-mary'),(r'^Exaltation','bz-exaltation'),(r'^Protection','bz-pokrov'),(r'^Entrance','bz-entrance'),(r'St John the Forerunner','bz-forerunner'),(r'^Holy Apostles Peter and Paul','bz-peter-paul'),(r'of Orthodoxy','bz-saviour')]
+FER=re.compile(r'^(Mon|Tues|Wednes|Thurs|Fri|Satur)day (of|in|after) the|^(Mon|Tues|Wednes|Thurs|Fri|Satur)day after|^\d+(st|nd|rd|th) Sunday|Week of Ordinary Time|^(January|December) \d')   # dia comum: o santo é só memória facultativa ou comemoração
 RT={'Our Lady of Aparecida, Patroness of Brazil':'aparecida','Our Lady of Guadalupe':'guadalupe','Our Lady of the Pillar':'pilar','Our Lady of Częstochowa':'czestochowa','Our Lady, Queen of Poland':'czestochowa','Our Lady of Mount Carmel':'carmel','Saint Casimir':'casimir','Saint Stanislaus, Bishop and Martyr, Patron of Poland':'stanislaus','Our Lord Jesus Christ, the Eternal High Priest':'high-priest','Saint Bridget, Religious':'bridget','Saints Anne and Joachim, Parents of the Blessed Virgin Mary':'joachim','Saint Rose of Lima, virgin':'rose-lima','The Five Wounds of the Lord':'good-friday','The Holy Child Jesus (Santo Niño)':'santo-nino','Jesus the Nazarene (Nuestro Padre Jesús Nazareno)':'nazareno','Saint Adalbert, Bishop and Martyr, Patron of Poland':'adalbert','Saint Stanislaus Kostka, Religious':'kostka','Saints Cyril, Monk, and Methodius, Bishop':'cyril-methodius','Saint Teresa of Jesus, Virgin':'teresa','Saint Boniface, Bishop and Martyr':'boniface'}
 def run():
   for k in [k for k,v in O.items() if not os.path.exists(f"img/arte/{v if isinstance(v,str) else k}.webp")]: del O[k]  # só obras com imagem pronta
@@ -17,10 +18,10 @@ def run():
   for d,x in cal.items():
     s=days.get(d,{});r=[]
     for F,R in(('OF',OF),('EF',EF)):
-      t=(x.get(F) or [''])[0];k=rule(R,t) or next((i for i in s.get(F,[]) if i in O),'')
+      t=(x.get(F) or [''])[0];k=rule(R,t) or ('' if FER.search(t) and not(F=='OF' and d[5:]=='05-01') else next((i for i in s.get(F,[]) if i in O),''))
       if k=='joseph' and d[5:]=='05-01': k=W('joseph-worker') or k
       if F=='OF' and d[5:]=='12-24': k=W('eve')
-      if F=='OF' and k and t: T2.setdefault(t,k)
+      if F=='OF' and k and t and not FER.search(t): T2.setdefault(t,k)
       r.append(k)
     r.append(rule(BZ,(x.get('BYZ') or [''])[0]))
     if any(r): D[d[2:]]=','.join(r).rstrip(',')

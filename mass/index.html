@@ -399,7 +399,7 @@ function upd(){var el=document.getElementById("sd");if(!el)return;
  var cs=document.getElementById("cy"),cy=cs&&!document.getElementById("cyl").hidden?cs.value:"";
  var ak=window.C2CA?C2CA.id(d,form,cy):"",T=document.getElementById("title"),key=[d,form,l,cy].join();el.dataset.key=key;
  /* só a pintura, quando a festa não tem texto (rito bizantino e outras) */
- function pic(){if(!ak){el.hidden=true;return}var n=T?T.textContent:"";el.innerHTML='<div class="wrap"><article class="sd-it sd-art'+(C2CA.wide(ak)?" sd-aw":"")+'">'+C2CA.fig(ak,n,{l:l,z:"(max-width:600px) 90vw, "+(C2CA.wide(ak)?"660px":"300px")})+'<div class="sd-tx"><span class="sd-l">'+(LB[l]||LB.en)[1]+'</span><h3>'+esc(n)+'</h3></div></article></div>';el.hidden=false;if(form!=="BYZ")C2CA.txt(l,ak).then(function(t){var x=el.querySelector(".sd-art .sd-tx");if(!t||!x||el.dataset.key!==key||x.querySelector("p"))return;var q=document.createElement("p");q.textContent=C2CR.pt(l,t[1]);x.appendChild(q)})}
+ function pic(){if(!ak){el.hidden=true;return}var n=T?T.textContent:"";el.innerHTML='<div class="wrap"><article class="sd-it sd-art'+(C2CA.wide(ak)?" sd-aw":"")+'">'+C2CA.fig(ak,n,{l:l,z:"(max-width:600px) 90vw, "+(C2CA.wide(ak)?"660px":"300px")})+'<div class="sd-tx"><span class="sd-l">'+(LB[l]||LB.en)[1]+'</span><h3>'+esc(n)+'</h3></div></article></div>';el.hidden=false;if(form!=="BYZ")C2CA.txt(l,ak).then(function(t){var x=el.querySelector(".sd-art .sd-tx");if(!t||!x||el.dataset.key!==key||x.querySelector("p"))return;var q=document.createElement("p");q.textContent=C2CR.pt(l,t[1]);x.appendChild(q);if(!(form==="OF"&&C2CA.own(d,cy)))x.querySelector("h3").textContent=C2CR.pt(l,t[0])})}
  if(form==="BYZ"){pic();return}
  Promise.all([load(l,d),form==="OF"?C2CR.load(l):{}]).then(function(a){if(el.dataset.key!==key)return;var x=a[0]||{},g=(a[1]||{})[d],ids=g&&g.s||x[form]||[];if(!ids.length){pic();return}
   var miss=ids.some(function(i){return!(x.t&&x.t[i])});
@@ -416,7 +416,7 @@ else{var el=document.getElementById("saint-day");if(!el)return;var l=(document.d
    el.innerHTML='<div class="wrap">'+h+'<a class="sd-go" href="/mass/?form='+f+PQ+'#'+d+'">'+L[3]+'</a></div>';el.hidden=false})}).catch(function(){})}
 })();
 </script>
-<script src="/js/arte.js?v=f66451c6" defer></script>
+<script src="/js/arte.js?v=a2ca72e8" defer></script>
 <script src="/js/reader.js?v=3"></script>
 <script src="/js/install.js?v=6a4d7817" defer></script>
 </body>

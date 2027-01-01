@@ -504,12 +504,12 @@
  },
  "bz-nativity-mary": {
   "a": "",
-  "t": "Ἡ Γέννησις τῆς Θεοτόκου",
-  "y": "c. 1000",
-  "m": "Biblioteca Apostolica Vaticana, Vat. gr. 1613",
-  "w": 1171,
-  "h": 771,
-  "f": "Birth of Mary (Menologion of Basil II).jpg"
+  "t": "Різдво Богородиці",
+  "y": "1690–1710",
+  "m": "Музей Івана Гончара, Київ",
+  "w": 682,
+  "h": 1280,
+  "f": "The Nativity of the Virgin - Google Art Project (sAEiIzvZ0fenQw).jpg"
  },
  "bz-forerunner": {
   "a": "",
@@ -547,7 +547,324 @@
   "h": 1020,
   "f": "Hans Memling - Christ Surrounded by Musician Angels - WGA14935.jpg"
  },
- "martin": {
+ "easter-fri": {
+  "a": "Raffaello Sanzio",
+  "t": "La pesca miracolosa",
+  "y": "1515–1516",
+  "m": "Victoria and Albert Museum, London",
+  "w": 1280,
+  "h": 1033,
+  "f": "Raphael - The Miraculous Draft of Fishes - Google Art Project.jpg"
+ },
+ "mark": {
+  "a": "Andrea Mantegna",
+  "t": "San Marco evangelista",
+  "y": "c. 1450",
+  "m": "Städel Museum, Frankfurt",
+  "w": 996,
+  "h": 1280,
+  "f": "Andrea Mantegna - St. Mark the Evangelist - Google Art Project.jpg"
+ },
+ "philip-james": {
+  "a": "Albrecht Dürer",
+  "t": "Apostel Philippus",
+  "y": "1516",
+  "m": "Gallerie degli Uffizi, Firenze",
+  "w": 1054,
+  "h": 1280,
+  "f": "Albrecht Dürer 009.jpg"
+ },
+ "visitation": {
+  "a": "Jacopo Pontormo",
+  "t": "Visitazione",
+  "y": "c. 1528–1530",
+  "m": "San Michele e San Francesco, Carmignano",
+  "w": 965,
+  "h": 1280,
+  "f": "Pontormo-visitation-after-restorationRGB.jpg"
+ },
+ "peter-paul": {
+  "a": "El Greco",
+  "t": "San Pedro y san Pablo",
+  "y": "1587–1592",
+  "m": "Hermitage, Saint Petersburg",
+  "w": 1094,
+  "h": 1280,
+  "f": "Greco, El - Sts Peter and Paul.jpg"
+ },
+ "thomas-apostle": {
+  "a": "Cima da Conegliano",
+  "t": "Incredulità di san Tommaso",
+  "y": "c. 1502–1504",
+  "m": "National Gallery, London",
+  "w": 876,
+  "h": 1280,
+  "f": "Cima da Conegliano London NG Incredulita STommaso 1504.jpg"
+ },
+ "mary-magdalene": {
+  "a": "Tiziano Vecellio",
+  "t": "Noli me tangere",
+  "y": "c. 1514",
+  "m": "National Gallery, London",
+  "w": 1039,
+  "h": 1280,
+  "f": "Tizian 050.jpg"
+ },
+ "james": {
+  "a": "José de Ribera",
+  "t": "Santiago el Mayor",
+  "y": "1631",
+  "m": "Museo del Prado, Madrid",
+  "w": 1056,
+  "h": 1280,
+  "f": "Santiago Mayor Ribera (Museo Prado).jpg"
+ },
+ "joachim": {
+  "a": "Giotto",
+  "t": "Incontro alla Porta Aurea",
+  "y": "c. 1305",
+  "m": "Cappella degli Scrovegni, Padova",
+  "w": 1228,
+  "h": 1104,
+  "f": "Giotto di Bondone - No. 6 Scenes from the Life of Joachim - 6. Meeting at the Golden Gate - WGA09176.jpg"
+ },
+ "anne": {
+  "a": "Leonardo da Vinci",
+  "t": "Sant’Anna, la Vergine e il Bambino",
+  "y": "c. 1503–1519",
+  "m": "Musée du Louvre, Paris",
+  "w": 955,
+  "h": 1280,
+  "f": "Leonardo da Vinci - Virgin and Child with St Anne C2RMF retouched.jpg"
+ },
+ "lawrence": {
+  "a": "Fra Angelico",
+  "t": "San Lorenzo distribuisce i beni ai poveri",
+  "y": "1447–1449",
+  "m": "Cappella Niccolina, Vaticano",
+  "w": 1031,
+  "h": 1280,
+  "f": "Angelico, niccolina 11.jpg"
+ },
+ "assumption": {
+  "a": "Tiziano Vecellio",
+  "t": "Assunta",
+  "y": "1516–1518",
+  "m": "Basilica dei Frari, Venezia",
+  "w": 696,
+  "h": 1280,
+  "f": "Tizian 041.jpg"
+ },
+ "queenship": {
+  "a": "Diego Velázquez",
+  "t": "La coronación de la Virgen",
+  "y": "1635–1636",
+  "m": "Museo del Prado, Madrid",
+  "w": 962,
+  "h": 1280,
+  "f": "Diego Velázquez - Coronation of the Virgin - Prado.jpg"
+ },
+ "nativity-mary": {
+  "a": "Giotto",
+  "t": "Nascita di Maria",
+  "y": "c. 1305",
+  "m": "Cappella degli Scrovegni, Padova",
+  "w": 1280,
+  "h": 1240,
+  "f": "Giotto - Scrovegni - -07- - The Birth of the Virgin.jpg"
+ },
+ "sorrows": {
+  "a": "Tiziano Vecellio",
+  "t": "La Dolorosa con las manos abiertas",
+  "y": "1555",
+  "m": "Museo del Prado, Madrid",
+  "w": 1006,
+  "h": 1280,
+  "f": "Titian - Mater Dolorosa with her Hands apart.jpg"
+ },
+ "guardian-angels": {
+  "a": "Bartolomé Esteban Murillo",
+  "t": "El Ángel de la Guarda",
+  "y": "c. 1665",
+  "m": "Catedral de Sevilla",
+  "w": 850,
+  "h": 1280,
+  "f": "El Ángel de la Guarda, de Bartolomé Esteban Murillo (Catedral de Sevilla).jpg"
+ },
+ "francis": {
+  "a": "Giovanni Bellini",
+  "t": "San Francesco nel deserto",
+  "y": "c. 1476–1478",
+  "m": "The Frick Collection, New York",
+  "w": 1280,
+  "h": 1124,
+  "f": "Giovanni Bellini St Francis in Ecstasy.jpg"
+ },
+ "luke": {
+  "a": "Rogier van der Weyden",
+  "t": "De heilige Lucas tekent de Madonna",
+  "y": "c. 1435–1440",
+  "m": "Museum of Fine Arts, Boston",
+  "w": 1035,
+  "h": 1280,
+  "f": "Saint Luke Drawing the Virgin MFA Boston.jpg"
+ },
+ "simon-jude": {
+  "a": "Georges de La Tour",
+  "t": "Saint Jude Thaddée",
+  "y": "c. 1620",
+  "m": "Musée Toulouse-Lautrec, Albi",
+  "w": 1034,
+  "h": 1280,
+  "f": "Georges de La Tour - Saint Jude Thaddée.jpg"
+ },
+ "all-saints": {
+  "a": "Albrecht Dürer",
+  "t": "Allerheiligenbild",
+  "y": "1511",
+  "m": "Kunsthistorisches Museum, Wien",
+  "w": 1170,
+  "h": 1280,
+  "f": "Albrecht Dürer - Adoration of the Trinity (Landauer Altar) - Google Art Project.jpg"
+ },
+ "lateran": {
+  "a": "Giotto",
+  "t": "Il sogno di Innocenzo III",
+  "y": "c. 1295",
+  "m": "Basilica di San Francesco, Assisi",
+  "w": 1119,
+  "h": 1280,
+  "f": "Giotto - Legend of St Francis - -06- - Dream of Innocent III.jpg"
+ },
+ "guadalupe": {
+  "a": "",
+  "t": "Nuestra Señora de Guadalupe",
+  "y": "1531",
+  "m": "Basílica de Guadalupe, Ciudad de México",
+  "w": 823,
+  "h": 1280,
+  "f": "Virgen de guadalupe1.jpg"
+ },
+ "anthony-padua": {
+  "a": "Bartolomé Esteban Murillo",
+  "t": "San Antonio de Padua con el Niño",
+  "y": "c. 1668",
+  "m": "Museo de Bellas Artes, Sevilla",
+  "w": 834,
+  "h": 1280,
+  "f": "San Antonio de Padua con Niño (Murillo).jpg"
+ },
+ "augustine": {
+  "a": "Philippe de Champaigne",
+  "t": "Saint Augustin",
+  "y": "c. 1645–1650",
+  "m": "LACMA, Los Angeles",
+  "w": 1003,
+  "h": 1280,
+  "f": "Saint Augustine by Philippe de Champaigne.jpg"
+ },
+ "stanislaus": {
+  "a": "Stanisław Samostrzelnik",
+  "t": "Święty Stanisław",
+  "y": "1530–1535",
+  "m": "Biblioteka Narodowa, Warszawa",
+  "w": 987,
+  "h": 1280,
+  "f": "Stanisław Samostrzelnik, Św Stanisław.jpg"
+ },
+ "bz-pentecost": {
+  "a": "",
+  "t": "Зіслання Святого Духа",
+  "y": "1690–1720",
+  "m": "Музей Івана Гончара, Київ",
+  "w": 563,
+  "h": 543,
+  "f": "Ascension of Christ. Descent of the Holy Spirit - Google Art Project.jpg"
+ },
+ "bz-dormition": {
+  "a": "Δομήνικος Θεοτοκόπουλος (El Greco)",
+  "t": "Ἡ Κοίμησις τῆς Θεοτόκου",
+  "y": "c. 1565–1567",
+  "m": "Ἑρμούπολη, Σύρος",
+  "w": 1063,
+  "h": 1280,
+  "f": "Dormition El Greco.jpg"
+ },
+ "bz-exaltation": "bz-cross",
+ "bz-entrance": {
+  "a": "Θεόδωρος Πουλάκης",
+  "t": "Τὰ Εἰσόδια τῆς Θεοτόκου",
+  "y": "1650–1692",
+  "m": "Ἑλληνικὸ Ἰνστιτοῦτο, Βενετία",
+  "w": 956,
+  "h": 1280,
+  "f": "Presentation of the Virgin Mary (Poulakis).png"
+ },
+ "bridget": {
+  "a": "",
+  "t": "Sermo angelicus",
+  "y": "XV",
+  "m": "",
+  "w": 986,
+  "h": 1280,
+  "f": "The angel's dictation to Bridget of Sweden by unknown artist (15th-century).jpg"
+ },
+ "santo-nino": {
+  "a": "",
+  "t": "Santo Niño de Cebú",
+  "y": "XVI",
+  "m": "Basilica Minore del Santo Niño, Cebu",
+  "w": 951,
+  "h": 1280,
+  "f": "Original Image of the Santo Niño de Cebu-1.jpg",
+  "lic": "© Cofradiabsn, CC BY 4.0"
+ },
+ "adalbert": {
+  "a": "Wojciech Gerson",
+  "t": "Święty Wojciech",
+  "y": "1887",
+  "m": "",
+  "w": 933,
+  "h": 1280,
+  "f": "Wojciech Gerson - Święty Wojciech 1887.jpg"
+ },
+ "kostka": {
+  "a": "Peter Paul Rubens (Schule)",
+  "t": "Hl. Stanislaus Kostka",
+  "y": "XVII",
+  "m": "Bayerische Staatsgemäldesammlungen, München",
+  "w": 845,
+  "h": 1099,
+  "f": "Peter Paul Rubens (Schule) - Hl. Stanislaus Kostka - 7520 - Bavarian State Painting Collections.jpg"
+ },
+ "teresa": {
+  "a": "Eduardo Balaca",
+  "t": "Santa Teresa de Jesús",
+  "y": "c. 1877",
+  "m": "Museo del Prado, Madrid",
+  "w": 955,
+  "h": 1280,
+  "f": "Santa Teresa de Jesús (Museo del Prado).jpg"
+ },
+ "rose-lima": {
+  "a": "Bartolomé Esteban Murillo",
+  "t": "Santa Rosa de Lima",
+  "y": "c. 1670",
+  "m": "Museo Lázaro Galdiano, Madrid",
+  "w": 943,
+  "h": 1280,
+  "f": "Bartolomé Esteban Murillo - Saint Rose of Lima - Google Art Project.jpg"
+ },
+ "boniface": {
+  "a": "Christian Wilhelm Ernst Dietrich",
+  "t": "Der heilige Bonifatius fällt die Donareiche",
+  "y": "XVIII",
+  "m": "National Galleries of Scotland, Edinburgh",
+  "w": 1280,
+  "h": 914,
+  "f": "Christian Wilhelm Ernst Dietrich (1712-1774) - Saint Boniface Felling the Sacred Oak - NG 619 - National Galleries of Scotland.jpg"
+ },
+ "martin-tours": {
   "a": "El Greco",
   "t": "San Martín y el mendigo",
   "y": "c. 1597–1599",
@@ -555,5 +872,98 @@
   "w": 691,
   "h": 1280,
   "f": "El Greco - San Martín y el mendigo.jpg"
+ },
+ "pentecost": {
+  "a": "El Greco",
+  "t": "Pentecostés",
+  "y": "c. 1600",
+  "m": "Museo del Prado, Madrid",
+  "w": 590,
+  "h": 1280,
+  "f": "Pentecostés (El Greco, c. 1600) Prado.jpg"
+ },
+ "corpus-christi": {
+  "a": "Raffaello Sanzio",
+  "t": "Disputa del Sacramento",
+  "y": "1509–1510",
+  "m": "Stanza della Segnatura, Vaticano",
+  "w": 1280,
+  "h": 923,
+  "f": "Disputa del Sacramento (Rafael).jpg"
+ },
+ "precious-blood": {
+  "a": "Carlo Crivelli",
+  "t": "San Francesco raccoglie il sangue di Cristo",
+  "y": "c. 1490–1500",
+  "m": "Museo Poldi Pezzoli, Milano",
+  "w": 888,
+  "h": 1280,
+  "f": "Carlo Crivelli - Saint Francis Collecting the Blood of Christ - Google Art Project.jpg"
+ },
+ "bartholomew": {
+  "a": "Peter Paul Rubens",
+  "t": "San Bartolomé",
+  "y": "c. 1611",
+  "m": "Museo del Prado, Madrid",
+  "w": 967,
+  "h": 1280,
+  "f": "Rubens apostel bartolomeus grt.jpg"
+ },
+ "archangels": {
+  "a": "Francesco Botticini",
+  "t": "I tre arcangeli e Tobia",
+  "y": "c. 1470",
+  "m": "Gallerie degli Uffizi, Firenze",
+  "w": 1280,
+  "h": 1114,
+  "f": "Francesco Botticini - I tre Arcangeli e Tobias.jpg"
+ },
+ "michael": "archangels",
+ "aparecida": {
+  "a": "",
+  "t": "Nossa Senhora da Conceição Aparecida",
+  "y": "XVII",
+  "m": "Santuário Nacional, Aparecida",
+  "w": 1280,
+  "h": 1248,
+  "f": "Basilica of the National Shrine of Our Lady of Aparecida 2019 21.jpg",
+  "lic": "© Mike Peel (www.mikepeel.net), CC BY-SA 4.0"
+ },
+ "high-priest": {
+  "a": "Juan de Juanes",
+  "t": "El Salvador con la Eucaristía",
+  "y": "c. 1545–1550",
+  "m": "Museo del Prado, Madrid",
+  "w": 817,
+  "h": 1280,
+  "f": "El Salvador con la Eucaristía entre Melquisedec y Aarón (Museo del Prado).jpg"
+ },
+ "bz-pokrov": {
+  "a": "",
+  "t": "Козацька Покрова",
+  "y": "XVIII",
+  "m": "",
+  "w": 820,
+  "h": 1280,
+  "f": "Ікона Козацька Покрова.jpg"
+ },
+ "nazareno": {
+  "a": "",
+  "t": "Nuestro Padre Jesús Nazareno",
+  "y": "XVII",
+  "m": "Quiapo Church, Manila",
+  "w": 960,
+  "h": 1280,
+  "f": "Black Nazarene.jpg",
+  "lic": "© Constantine Agustin, CC BY-SA 2.0"
+ },
+ "cyril-methodius": {
+  "a": "Jan Matejko",
+  "t": "Święci Cyryl i Metody",
+  "y": "1885",
+  "m": "Bazilika Nanebevzetí Panny Marie, Velehrad",
+  "w": 822,
+  "h": 1280,
+  "f": "Cyril and Methodius.jpg"
  }
 }
