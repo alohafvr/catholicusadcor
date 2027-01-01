@@ -18,6 +18,9 @@ function X(l,s){return window.C2CR&&C2CR.pt?C2CR.pt(l,s):s}
 var ds=[];for(var i=0;i<7;i++){var d=new Date();d.setHours(12);d.setDate(d.getDate()+i);ds.push(d)}
 var D0=iso(ds[0]),ms={};ds.forEach(function(d){ms[iso(d).slice(0,7)]=1});
 var RG=NR?Promise.resolve():new Promise(function(ok){if(window.C2CR)return ok();var j=document.createElement("script");j.src="/js/reg.js?v=b18fcf46";j.onload=j.onerror=function(){ok()};document.head.appendChild(j)});
+/* a pintura da festa, acima dos cartões de hoje */
+var AG=new Promise(function(ok){if(window.C2CA)return ok();var j=document.createElement("script");j.src="/js/arte.js?v=257e8173";j.onload=j.onerror=function(){ok()};document.head.appendChild(j)});
+function art(x){AG.then(function(){if(!window.C2CA)return;var f=K==="office"?"EF":"OF",k=C2CA.id(D0,f,window.C2CR&&!NR&&K!=="office"&&C2CR.list(L).indexOf(C2CR.cc())>=0?C2CR.cc():""),e=document.getElementById("arte");if(!e){if(!k)return;e=document.createElement("section");e.id="arte";E.insertAdjacentElement("beforebegin",e)}C2CA.put(e,k,{l:L,date:ds[0].toLocaleDateString(LOC,{day:"numeric",month:"long"}),name:X(L,x[f][0]),txt:!NR&&L!=="tl"})})}
 var mem={};function get(u){if(!mem[u]){mem[u]=fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()});mem[u].catch(function(){delete mem[u]})}return mem[u]}
 /* --- texto de hoje --- */
 var T0=document.createElement("section");T0.id="e-today";T0.className="wrap";T0.hidden=true;E.insertAdjacentElement("afterend",T0);
@@ -55,7 +58,7 @@ var HR=null;function office(){var h=new Date().getHours();if(!HR)HR=h>=20||h<4?"
 function today(g){return(K==="office"?office():K==="lectio"?lectio(g):mass(g)).catch(function(){T0.hidden=true})}
 /* --- hoje e os próximos dias --- */
 function go(){return Promise.all(Object.keys(ms).map(function(m){return get("/mass/cal/"+L+"/"+m+".json?v=6").catch(function(){return{}})})).then(function(a){return RG.then(function(){return window.C2CR&&!NR&&K!=="office"?C2CR.load(L):{}}).then(function(g){
-var c=Object.assign.apply(null,[{}].concat(a)),x;Object.keys(g||{}).forEach(function(d){if(c[d]&&g[d].c)c[d]=Object.assign({},c[d],{OF:g[d].c})});x=c[D0];if(!x)return;
+var c=Object.assign.apply(null,[{}].concat(a)),x;Object.keys(g||{}).forEach(function(d){if(c[d]&&g[d].c)c[d]=Object.assign({},c[d],{OF:g[d].c})});x=c[D0];if(!x)return;art(x);
 E.querySelectorAll(".e-n,.e-r").forEach(function(e){e.remove()});var u=document.getElementById("entry-week");if(u)u.textContent="";
 if(window.C2CR&&!NR&&K!=="office"&&!E.querySelector(".e-c")){var lb=document.createElement("label");lb.className="e-c";lb.style.cssText="display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 16px;font-size:16px";
  lb.innerHTML="<span>"+C2CR.label(L)+"</span><select style=\"font:inherit;min-height:46px;max-width:100%;padding:6px 10px;border:1px solid #C9B9A0;border-radius:8px;background:#FBF4EA;color:#2A1810\">"+C2CR.opts(L)+"</select>";

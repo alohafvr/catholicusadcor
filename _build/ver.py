@@ -22,8 +22,10 @@ s=rd('js/entry.js')
 for a,k in(('VM','mass'),('VO','office'),('VL','lectio')): s=re.sub(rf'\b{a}="[0-9a-f]+"',f'{a}="{V[k]}"',s)
 rg=rd('js/reg.js');wr('js/reg.js',re.sub(r'\bV="\w+"','V="'+md(G('mass/reg/**/*.json'),8)+'"',rg,count=1))
 R=md(['js/reg.js'],8);M=md(['js/mvar.js'],8)
+A=md(['js/arte.js'],8)
+s=re.sub(r'/js/arte\.js\?v=\w+','/js/arte.js?v='+A,s)
 s=re.sub(r'/js/reg\.js\?v=\w+','/js/reg.js?v='+R,s);wr('js/entry.js',s)
-X={'entry':md(['js/entry.js'],8),'reg':R,'mvar':M};n=0
+X={'entry':md(['js/entry.js'],8),'reg':R,'mvar':M,'arte':A};n=0
 for p in G('**/*.html'):
   if p.startswith('_build'): continue
   s=o=rd(p)

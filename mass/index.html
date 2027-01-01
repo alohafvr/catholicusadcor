@@ -388,17 +388,23 @@ function short(n){return n.split(",")[0]}
 function card(id,nm){var m=META[id]||{},im=m.i;
  var pic='<span class="sc-emb">'+(IC[m.c]||IC.cross)+(im?'<span class="sc-img" style="background-image:url(&quot;'+esc(im[0])+'&quot;)'+(im[3]?';background-position:'+esc(im[3]):'')+'"></span>':'')+'</span>';
  return '<figure class="sc'+(im?' sc-p':'')+'" aria-hidden="true">'+pic+'<figcaption><i>✠</i>'+esc(short(nm))+'</figcaption></figure>'}
-function block(ids,l,o,note){var L=LB[l]||LB.en;return ids.map(function(id){var t=o[id];if(!t)return"";var m=META[id]||{};
+function block(ids,l,o,note,ak){var L=LB[l]||LB.en;return ids.map(function(id){var t=o[id];if(!t)return"";var m=META[id]||{};
+ if(ak&&C2CA.same(id,ak)){var k0=ak;ak="";return '<article class="sd-it sd-art'+(C2CA.wide(k0)?" sd-aw":"")+'">'+C2CA.fig(k0,t[0],{l:l,z:"(max-width:600px) 90vw, "+(C2CA.wide(k0)?"660px":"300px")})+'<div class="sd-tx"><span class="sd-l">'+(m.f?L[1]:L[0])+'</span><h3>'+esc(t[0])+'</h3><p>'+esc(t[1])+'</p></div></article>'}
  var cr=m.i&&m.i[2]?'<a class="sd-cr" href="'+esc(m.i[2])+'" rel="noopener" target="_blank">'+L[2]+': Wikimedia Commons</a>':'';
  return '<article class="sd-it">'+card(id,t[0])+'<div class="sd-tx"><span class="sd-l">'+(m.f?L[1]:L[0])+(note?' · '+note:'')+'</span><h3>'+esc(t[0])+'</h3><p>'+esc(t[1])+'</p>'+cr+'</div></article>'}).join("")}
 function pressed(id){var b=document.getElementById(id);return b&&b.getAttribute("aria-pressed")==="true"}
 function upd(){var el=document.getElementById("sd");if(!el)return;
  var d=location.hash.slice(1);if(!/^\d{4}-\d\d-\d\d$/.test(d)){el.hidden=true;return}
  var form=pressed("fEF")?"EF":pressed("fBYZ")?"BYZ":"OF",s=document.getElementById("main"),l=((s&&s.value)||"en").slice(0,2);if(!LB[l])l="en";
- if(form==="BYZ"){el.hidden=true;return}
- Promise.all([load(l,d),form==="OF"?C2CR.load(l):{}]).then(function(a){var x=a[0]||{},g=(a[1]||{})[d],ids=g&&g.s||x[form]||[];if(!ids.length){el.hidden=true;return}
+ var cs=document.getElementById("cy"),cy=cs&&!document.getElementById("cyl").hidden?cs.value:"";
+ var ak=window.C2CA?C2CA.id(d,form,cy):"",T=document.getElementById("title"),key=[d,form,l,cy].join();el.dataset.key=key;
+ /* só a pintura, quando a festa não tem texto (rito bizantino e outras) */
+ function pic(){if(!ak){el.hidden=true;return}var n=T?T.textContent:"";el.innerHTML='<div class="wrap"><article class="sd-it sd-art'+(C2CA.wide(ak)?" sd-aw":"")+'">'+C2CA.fig(ak,n,{l:l,z:"(max-width:600px) 90vw, "+(C2CA.wide(ak)?"660px":"300px")})+'<div class="sd-tx"><span class="sd-l">'+(LB[l]||LB.en)[1]+'</span><h3>'+esc(n)+'</h3></div></article></div>';el.hidden=false}
+ if(form==="BYZ"){pic();return}
+ Promise.all([load(l,d),form==="OF"?C2CR.load(l):{}]).then(function(a){if(el.dataset.key!==key)return;var x=a[0]||{},g=(a[1]||{})[d],ids=g&&g.s||x[form]||[];if(!ids.length){pic();return}
   var miss=ids.some(function(i){return!(x.t&&x.t[i])});
-  return(miss?base().then(function(){return tx(l)}):Promise.resolve(x.t)).then(function(o){var h=block(ids,l,o);if(!h){el.hidden=true;return}el.innerHTML='<div class="wrap">'+h+'</div>';el.hidden=false})}).catch(function(){el.hidden=true})}
+  return(miss?base().then(function(){return tx(l)}):Promise.resolve(x.t)).then(function(o){if(el.dataset.key!==key)return;var hit=ak&&ids.some(function(i){return o[i]&&C2CA.same(i,ak)});if(ak&&!hit){pic();var h1=block(ids,l,o);if(h1)el.firstChild.insertAdjacentHTML("beforeend",h1);return}
+   var h=block(ids,l,o,"",ak);if(!h){el.hidden=true;return}el.innerHTML='<div class="wrap">'+h+'</div>';el.hidden=false})}).catch(function(){el.hidden=true})}
 if(MODE==="mass"){var t=document.getElementById("title");if(t)new MutationObserver(function(){setTimeout(upd,0)}).observe(t,{childList:true,characterData:true,subtree:true});
  addEventListener("hashchange",function(){setTimeout(upd,0)});
  document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#fOF,#fEF,#fBYZ,#prev,#next,#today"))setTimeout(upd,60)});
@@ -410,6 +416,7 @@ else{var el=document.getElementById("saint-day");if(!el)return;var l=(document.d
    el.innerHTML='<div class="wrap">'+h+'<a class="sd-go" href="/mass/?form='+f+PQ+'#'+d+'">'+L[3]+'</a></div>';el.hidden=false})}).catch(function(){})}
 })();
 </script>
+<script src="/js/arte.js?v=257e8173" defer></script>
 <script src="/js/reader.js?v=3"></script>
 <script src="/js/install.js?v=6a4d7817" defer></script>
 </body>

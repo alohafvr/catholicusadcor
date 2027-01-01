@@ -1,0 +1,102 @@
+{
+ "mother-of-god": {
+  "a": "Raffaello Sanzio",
+  "t": "Madonna Sistina",
+  "y": "1512–1513",
+  "m": "Gemäldegalerie Alte Meister, Dresden",
+  "w": 934,
+  "h": 1280,
+  "f": "Raphael - The Sistine Madonna - Google Art Project.jpg"
+ },
+ "epiphany": {
+  "a": "Fra Angelico, Fra Filippo Lippi",
+  "t": "Adorazione dei Magi",
+  "y": "c. 1440–1460",
+  "m": "National Gallery of Art, Washington",
+  "w": 1226,
+  "h": 1226,
+  "f": "Fra Angelico, Fra Filippo Lippi, The Adoration of the Magi.jpg",
+  "r": 1
+ },
+ "baptism": {
+  "a": "Andrea del Verrocchio, Leonardo da Vinci",
+  "t": "Battesimo di Cristo",
+  "y": "c. 1470–1475",
+  "m": "Gallerie degli Uffizi, Firenze",
+  "w": 1089,
+  "h": 1280,
+  "f": "Verrocchio, Leonardo da Vinci - Battesimo di Cristo - Google Art Project.jpg"
+ },
+ "paul": {
+  "a": "Caravaggio",
+  "t": "Conversione di san Paolo",
+  "y": "1600–1601",
+  "m": "Santa Maria del Popolo, Roma",
+  "w": 974,
+  "h": 1280,
+  "f": "Conversion on the Way to Damascus-Caravaggio (c.1600-1).jpg"
+ },
+ "eve": {
+  "a": "Geertgen tot Sint Jans",
+  "t": "Geboorte van Christus bij nacht",
+  "y": "c. 1490",
+  "m": "National Gallery, London",
+  "w": 945,
+  "h": 1280,
+  "f": "Geertgen tot Sint Jans, The Nativity at Night, c 1490.jpg"
+ },
+ "christmas": {
+  "a": "Gerard van Honthorst",
+  "t": "Aanbidding door de herders",
+  "y": "1622",
+  "m": "Pommersches Landesmuseum, Greifswald",
+  "w": 1280,
+  "h": 1052,
+  "f": "Gerard van Honthorst - Adoration of the Shepherds (1622).jpg"
+ },
+ "innocents": {
+  "a": "William Holman Hunt",
+  "t": "The Triumph of the Innocents",
+  "y": "1883–1884",
+  "m": "Tate, London",
+  "w": 1280,
+  "h": 776,
+  "f": "William Holman Hunt - The Triumph of the Innocents - Google Art Project.jpg"
+ },
+ "holy-family": {
+  "a": "Bartolomé Esteban Murillo",
+  "t": "Sagrada Familia del pajarito",
+  "y": "c. 1650",
+  "m": "Museo del Prado, Madrid",
+  "w": 1280,
+  "h": 960,
+  "f": "Sagrada Familia del pajarito (Murillo).jpg"
+ },
+ "immaculate-heart": {
+  "a": "Sassoferrato",
+  "t": "Madonna orante",
+  "y": "1640–1650",
+  "m": "Nationalmuseum, Stockholm",
+  "w": 1018,
+  "h": 1280,
+  "f": "Sassoferrato - Jungfrun i bön.jpg"
+ },
+ "bz-basil": {
+  "a": "",
+  "t": "Ἡ Περιτομὴ τοῦ Κυρίου",
+  "y": "c. 1000",
+  "m": "Biblioteca Apostolica Vaticana, Vat. gr. 1613",
+  "w": 1280,
+  "h": 858,
+  "f": "Menologion of Basil 047.jpg"
+ },
+ "bz-theophany": {
+  "a": "",
+  "t": "Ἡ Βάπτισις τοῦ Χριστοῦ",
+  "y": "c. 1000",
+  "m": "Biblioteca Apostolica Vaticana, Vat. gr. 1613",
+  "w": 1280,
+  "h": 837,
+  "f": "Menologion of Basil 040 detail.jpg"
+ }
+}
