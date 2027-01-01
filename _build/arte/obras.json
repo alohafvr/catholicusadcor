@@ -1003,21 +1003,31 @@
   "f": "San Felipe de Jesús, mártir del Japón.jpg"
  },
  "north-america-martyrs": {
-  "a": "J. Boyes",
-  "t": "Isaac Jogues, S.J.",
-  "y": "1907",
-  "m": "Québec",
-  "w": 924,
-  "h": 1280,
-  "f": "St Isaac Jogues.jpg"
+  "a": "Joseph Légaré",
+  "t": "The Martyrdom of Fathers Brébeuf and Lalemant (detail)",
+  "y": "c. 1838–1848",
+  "m": "National Gallery of Canada, Ottawa",
+  "w": 960,
+  "h": 762,
+  "f": "The Martyrdom of Fathers Brébeuf and Lalemant - Joseph Légaré.jpg",
+  "r": 3
  },
  "bobola": {
   "a": "",
-  "t": "Żywoty Świętych Pańskich na wszystkie dnie roku",
-  "y": "1910",
-  "m": "",
-  "w": 848,
+  "t": "Ven. P. Andreas Bobola, Soc. Iesu martyr",
+  "y": "XVIII",
+  "m": "Klasztor Sióstr Wizytek, Warszawa",
+  "w": 891,
   "h": 1280,
-  "f": "Żywoty św. Pańskich na wszystkie dnie roku-picture p. 515.jpg"
+  "f": "Święty Andrzej Bobola.jpg"
+ },
+ "ruiz": {
+  "a": "",
+  "t": "Grande martirio di Nagasaki (1622)",
+  "y": "XVII",
+  "m": "Chiesa del Gesù, Roma",
+  "w": 1280,
+  "h": 1276,
+  "f": "ChristianMartyrsOfNagasaki.jpg"
  }
 }

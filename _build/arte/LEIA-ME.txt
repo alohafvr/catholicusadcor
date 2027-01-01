@@ -1,5 +1,5 @@
 ARTE DOS DIAS DE FESTA
-- obras.json: cada obra (a artista, t título original, y ano, m museu, w/h tamanho, f arquivo no Wikimedia Commons, lic crédito da foto quando não é domínio público, r=1 se for redonda). Uma chave pode apontar para outra ("michael":"archangels").
+- obras.json: cada obra (a artista, t título original, y ano, m museu, w/h tamanho, f arquivo no Wikimedia Commons, lic crédito da foto quando não é domínio público, r=1 redonda, r=2 em arco, r=3 arquivo pequeno, mostrado com no máximo 480 px). Uma chave pode apontar para outra ("michael":"archangels").
   A chave é o id da celebração em mass/saints/days.json (mother-of-god, epiphany...); as do rito bizantino começam com bz- e são ligadas pelo título do dia em _build/arte.py.
 - img/arte/<chave>.webp (até 1280 px) e <chave>-s.webp (até 720 px); img/arte/og/<chave>.jpg (1200x630, compartilhamento) sai sozinho do feasts.py.
 - arte.src.js: modelo do componente. js/arte.js é gerado: não editar.
