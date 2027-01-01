@@ -36,3 +36,4 @@ for p in G('**/*.html'):
   for k,v in X.items(): s=re.sub(rf'/js/{k}\.js\?v=\w+',f'/js/{k}.js?v={v}',s)
   if s!=o: wr(p,s);n+=1
 print(V,X,'páginas',n)
+import visitas;print('visitas e privacidade: páginas alteradas',visitas.run())
