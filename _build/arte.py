@@ -7,7 +7,7 @@ O=J('_build/arte/obras.json')      # {chave:{f,a,t,y,m,w,h,lic?}} ou {chave:"out
 OF=[(r'^Second Sunday of Easter','mercy'),(r'^Monday of the Octave of Easter','easter-mon'),(r'^Tuesday of the Octave of Easter','easter-tue'),(r'^Wednesday of the Octave of Easter','easter-wed'),(r'^Friday of the Octave of Easter','easter-fri'),(r'of the Octave of Easter','easter')]
 EF=[(r'^Christmas Eve','eve'),(r'^Low Sunday','mercy'),(r'^2nd day within the Octave of Easter','easter-mon'),(r'^3rd day within the Octave of Easter','easter-tue'),(r'^4th day within the Octave of Easter','easter-wed'),(r'^6th day within the Octave of Easter','easter-fri'),(r'Octave of Easter|in Albis','easter'),(r'^2nd day within the Octave of Pentecost|^3rd day within the Octave of Pentecost','pentecost'),(r'Joseph the Worker','joseph-worker')]
 BZ=[(r'^Nativity of the Lord|^Eve of the Nativity','bz-nativity'),(r'^Circumcision','bz-basil'),(r'Theophany of the Lord|^Eve of Theophany','bz-theophany'),(r'^The Meeting','bz-meeting'),(r'^Annunciation','bz-annunciation'),(r'^Palm Sunday','bz-palm'),(r'Holy Friday','bz-cross'),(r'^Holy Pascha|^Bright ','bz-pascha'),(r'^Ascension','bz-ascension'),(r'^Holy Pentecost','bz-pentecost'),(r'^Transfiguration','bz-transfiguration'),(r'^Dormition','bz-dormition'),(r'^Nativity of the Theotokos','bz-nativity-mary'),(r'^Exaltation','bz-exaltation'),(r'^Protection','bz-pokrov'),(r'^Entrance','bz-entrance'),(r'St John the Forerunner','bz-forerunner'),(r'^Holy Apostles Peter and Paul','bz-peter-paul'),(r'of Orthodoxy','bz-saviour')]
-RT={'Our Lady of Aparecida, Patroness of Brazil':'aparecida','Our Lady of Guadalupe':'guadalupe','Our Lady of the Pillar':'pilar','Our Lady of Częstochowa':'czestochowa','Our Lady, Queen of Poland':'czestochowa','Our Lady of Mount Carmel':'carmel','Saint Casimir':'casimir','Saint Stanislaus, Bishop and Martyr, Patron of Poland':'stanislaus','Our Lord Jesus Christ, the Eternal High Priest':'high-priest','Saint Bridget, Religious':'bridget','Saints Anne and Joachim, Parents of the Blessed Virgin Mary':'joachim','Saint Rose of Lima, virgin':'rose-lima','Saint Elizabeth of Hungary, Religious':'elizabeth-hungary'}
+RT={'Our Lady of Aparecida, Patroness of Brazil':'aparecida','Our Lady of Guadalupe':'guadalupe','Our Lady of the Pillar':'pilar','Our Lady of Częstochowa':'czestochowa','Our Lady, Queen of Poland':'czestochowa','Our Lady of Mount Carmel':'carmel','Saint Casimir':'casimir','Saint Stanislaus, Bishop and Martyr, Patron of Poland':'stanislaus','Our Lord Jesus Christ, the Eternal High Priest':'high-priest','Saint Bridget, Religious':'bridget','Saints Anne and Joachim, Parents of the Blessed Virgin Mary':'joachim','Saint Rose of Lima, virgin':'rose-lima','The Five Wounds of the Lord':'good-friday','The Holy Child Jesus (Santo Niño)':'santo-nino','Jesus the Nazarene (Nuestro Padre Jesús Nazareno)':'nazareno','Saint Adalbert, Bishop and Martyr, Patron of Poland':'adalbert','Saint Stanislaus Kostka, Religious':'kostka','Saints Cyril, Monk, and Methodius, Bishop':'cyril-methodius','Saint Teresa of Jesus, Virgin':'teresa','Saint Boniface, Bishop and Martyr':'boniface'}
 def run():
   for k in [k for k,v in O.items() if not os.path.exists(f"img/arte/{v if isinstance(v,str) else k}.webp")]: del O[k]  # só obras com imagem pronta
   days=J('mass/saints/days.json');W=lambda k:k if k in O else ''
@@ -39,7 +39,7 @@ def run():
     w=O[k];i=k
     while isinstance(w,str): i,w=w,O[w]
     for q in('','-s'): assert os.path.exists(f'img/arte/{i}{q}.webp'),f'falta img/arte/{i}{q}.webp'
-    Wd[k]=i if i!=k else [w['a'],w['t'],w['y'],w['m'],w['w'],w['h'],w['f']]+([w.get('lic',''),1] if w.get('r') else [w['lic']] if w.get('lic') else [])
+    Wd[k]=i if i!=k else [w['a'],w['t'],w['y'],w['m'],w['w'],w['h'],w['f']]+([w.get('lic',''),w['r']] if w.get('r') else [w['lic']] if w.get('lic') else [])
   for k,v in list(Wd.items()):          # obra usada só por outra chave
     if isinstance(v,str) and v not in Wd: w=O[v];Wd[v]=[w['a'],w['t'],w['y'],w['m'],w['w'],w['h'],w['f']]
   N={};tx={l:J(f'mass/saints/{l}.json') for l in 'en pt es it fr de pl la'.split()};EX=J('_build/arte/textos.json') if os.path.exists('_build/arte/textos.json') else {}
@@ -73,7 +73,9 @@ def html_fig(k,alt,e):
   import urllib.parse
   i,w=work(k);v=hashlib.md5(open(f'img/arte/{i}.webp','rb').read()).hexdigest()[:8];m=round(720*min(1,w[4]/w[5]))
   c=(e(w[0]) if w[0] else '')+((', ' if w[0] else '')+f'<cite>{e(w[1])}</cite>' if w[1] else '')+(f', {e(w[2])}' if w[2] else '')+(f'. {e(w[3])}' if w[3] else '')+(f'. {e(w[7])}' if len(w)>7 and w[7] else '')
-  return f'<figure class="af{" af-r" if len(w)>8 else ""}"><a class="af-i" href="https://commons.wikimedia.org/wiki/File:{urllib.parse.quote(w[6].replace(" ","_"))}" target="_blank" rel="noopener"><img src="/img/arte/{i}-s.webp?v={v}" srcset="/img/arte/{i}-s.webp?v={v} {m}w, /img/arte/{i}.webp?v={v} {w[4]}w" sizes="(max-width:860px) 92vw, 520px" width="{w[4]}" height="{w[5]}" alt="{e(alt+(": "+w[0] if w[0] else ""))}" fetchpriority="high" decoding="async"></a><figcaption>{c}</figcaption></figure>'
+  ar='';pc=f'{50*w[4]/w[5]:.1f}%'
+  if len(w)>8 and w[8]==2: ar=f' style="border-radius:50% 50% 0 0/{pc} {pc} 0 0"'
+  return f'<figure class="af{" af-r" if len(w)>8 and w[8]==1 else ""}"><a class="af-i"{ar} href="https://commons.wikimedia.org/wiki/File:{urllib.parse.quote(w[6].replace(" ","_"))}" target="_blank" rel="noopener"><img{ar} src="/img/arte/{i}-s.webp?v={v}" srcset="/img/arte/{i}-s.webp?v={v} {m}w, /img/arte/{i}.webp?v={v} {w[4]}w" sizes="(max-width:860px) 92vw, 520px" width="{w[4]}" height="{w[5]}" alt="{e(alt+(": "+w[0] if w[0] else ""))}" fetchpriority="high" decoding="async"></a><figcaption>{c}</figcaption></figure>'
 def og(k):
   """img/arte/og/<obra>.jpg, 1200x630: a pintura inteira, com moldura dourada, sobre o bordô do site"""
   i,w=work(k);p=f'img/arte/og/{i}.jpg';src=f'img/arte/{i}.webp'
@@ -88,7 +90,13 @@ def og(k):
     s=min(1120/im.width,566/im.height);f=im.resize((round(im.width*s),round(im.height*s)),Image.LANCZOS)
     x,y=(1200-f.width)//2,(630-f.height)//2;d=ImageDraw.Draw(bg)
     if len(w)>8:
-      m=Image.new('L',f.size,0);ImageDraw.Draw(m).ellipse((0,0,f.width-1,f.height-1),fill=255);d.ellipse((x-9,y-9,x+f.width+8,y+f.height+8),fill='#3A0005',outline='#C9A25E',width=2);bg.paste(f,(x,y),m)
+      def sh(dr,x0,y0,x1,y1,**k):
+        if w[8]==1: dr.ellipse((x0,y0,x1,y1),**k)
+        else:
+          import math
+          R=(x1-x0)/2;pt=[(x0,y1)]+[(x0+R-R*math.cos(math.pi*i/60),y0+R-R*math.sin(math.pi*i/60)) for i in range(61)]+[(x1,y1),(x0,y1)];dr.polygon(pt,fill=k.get('fill'))
+          if k.get('outline'): dr.line(pt,fill=k['outline'],width=2)
+      m=Image.new('L',f.size,0);sh(ImageDraw.Draw(m),0,0,f.width-1,f.height-1,fill=255);sh(d,x-9,y-9,x+f.width+8,y+f.height+8,fill='#3A0005',outline='#C9A25E',**({'width':2} if w[8]==1 else {}));bg.paste(f,(x,y),m)
     else: d.rectangle((x-9,y-9,x+f.width+8,y+f.height+8),fill='#3A0005',outline='#C9A25E',width=2);bg.paste(f,(x,y))
     os.makedirs('img/arte/og',exist_ok=True);bg.save(p,quality=82,optimize=True,progressive=True)
     o=J('_build/arte/og.json') if os.path.exists('_build/arte/og.json') else {};o[i]=sig;json.dump(o,open('_build/arte/og.json','w'),indent=0,sort_keys=True)

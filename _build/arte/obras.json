@@ -187,7 +187,8 @@
   "m": "Convento di San Marco, Firenze",
   "w": 979,
   "h": 1280,
-  "f": "Angelico, noli me tangere.jpg"
+  "f": "Angelico, noli me tangere.jpg",
+  "r": 2
  },
  "easter-wed": {
   "a": "Caravaggio",
@@ -231,7 +232,7 @@
   "t": "Ἡ Σταύρωσις",
   "y": "XIII",
   "m": "Ἁγία Αἰκατερίνη, Σινᾶ",
-  "w": 751,
+  "w": 737,
   "h": 1280,
   "f": "Crucifixion Icon Sinai 13th century.jpg"
  },
@@ -240,7 +241,7 @@
   "t": "Ἡ Ἀνάστασις",
   "y": "c. 1350–1375",
   "m": "Walters Art Museum, Baltimore",
-  "w": 937,
+  "w": 931,
   "h": 1280,
   "f": "Greek - Resurrection of Christ - Walters 37751.jpg"
  },
@@ -253,5 +254,306 @@
   "h": 1280,
   "f": "Kondzelevych BohorodchanyIconostasis Annunciation.jpg",
   "lic": "© Mykola Swarnyk, CC BY-SA 3.0"
+ },
+ "palm-sunday": {
+  "a": "Giotto",
+  "t": "Ingresso a Gerusalemme",
+  "y": "c. 1305",
+  "m": "Cappella degli Scrovegni, Padova",
+  "w": 1280,
+  "h": 1204,
+  "f": "Giotto di Bondone - No. 26 Scenes from the Life of Christ - 10. Entry into Jerusalem - WGA09206.jpg"
+ },
+ "easter-mon": {
+  "a": "Eugène Burnand",
+  "t": "Les disciples Pierre et Jean courant au sépulcre le matin de la Résurrection",
+  "y": "1898",
+  "m": "Musée d’Orsay, Paris",
+  "w": 1280,
+  "h": 775,
+  "f": "Disciples running by EB.jpg"
+ },
+ "joseph-worker": {
+  "a": "Georges de La Tour",
+  "t": "Saint Joseph charpentier",
+  "y": "c. 1642",
+  "m": "Musée du Louvre, Paris",
+  "w": 927,
+  "h": 1280,
+  "f": "Georges de La Tour. St. Joseph, the Carpenter.JPG"
+ },
+ "ascension": {
+  "a": "Rembrandt",
+  "t": "De hemelvaart van Christus",
+  "y": "1636",
+  "m": "Alte Pinakothek, München",
+  "w": 943,
+  "h": 1280,
+  "f": "Rembrandt The Ascension 1636 Oil on canvas Alte Pinakothek Munich Germany.jpg",
+  "r": 2
+ },
+ "matthias": {
+  "a": "Peter Paul Rubens",
+  "t": "San Matías",
+  "y": "c. 1611",
+  "m": "Museo del Prado, Madrid",
+  "w": 970,
+  "h": 1280,
+  "f": "Rubens apostle Matthias grt.jpg"
+ },
+ "trinity": {
+  "a": "Андрей Рублёв",
+  "t": "Святая Троица",
+  "y": "1425–1427",
+  "m": "Tretyakov Gallery, Moscow",
+  "w": 1034,
+  "h": 1280,
+  "f": "Andrey Rublev - Св. Троица - Google Art Project.jpg"
+ },
+ "sacred-heart": {
+  "a": "Pompeo Batoni",
+  "t": "Sacro Cuore di Gesù",
+  "y": "1767",
+  "m": "Chiesa del Gesù, Roma",
+  "w": 918,
+  "h": 1280,
+  "f": "SacredHeartBatoni.jpg"
+ },
+ "john-baptist": {
+  "a": "Artemisia Gentileschi",
+  "t": "Nascita di san Giovanni Battista",
+  "y": "c. 1635",
+  "m": "Museo del Prado, Madrid",
+  "w": 1280,
+  "h": 902,
+  "f": "Nacimiento de San Juan Bautista (Artemisia Gentileschi).jpg"
+ },
+ "carmel": {
+  "a": "Pietro Novelli",
+  "t": "Madonna del Carmelo con santi",
+  "y": "1641",
+  "m": "Museo diocesano, Palermo",
+  "w": 843,
+  "h": 1280,
+  "f": "Pietro Novelli Our Lady of Carmel and Saints.JPG"
+ },
+ "transfiguration": {
+  "a": "Raffaello Sanzio",
+  "t": "Trasfigurazione",
+  "y": "1516–1520",
+  "m": "Pinacoteca Vaticana",
+  "w": 849,
+  "h": 1280,
+  "f": "Transfiguration Raphael.jpg"
+ },
+ "exaltation-cross": {
+  "a": "Caspar David Friedrich",
+  "t": "Das Kreuz im Gebirge",
+  "y": "1807–1808",
+  "m": "Galerie Neue Meister, Dresden",
+  "w": 1228,
+  "h": 1280,
+  "f": "Caspar David Friedrich - Das Kreuz im Gebirge.jpg",
+  "r": 2
+ },
+ "matthew": {
+  "a": "Caravaggio",
+  "t": "Vocazione di san Matteo",
+  "y": "1599–1600",
+  "m": "San Luigi dei Francesi, Roma",
+  "w": 1246,
+  "h": 1280,
+  "f": "The Calling of Saint Matthew-Caravaggo (1599-1600).jpg"
+ },
+ "rosary": {
+  "a": "Bartolomé Esteban Murillo",
+  "t": "Virgen del Rosario",
+  "y": "c. 1650–1655",
+  "m": "Museo del Prado, Madrid",
+  "w": 858,
+  "h": 1280,
+  "f": "Virgen del Rosario (Murillo).jpg"
+ },
+ "pilar": {
+  "a": "Francisco de Goya",
+  "t": "Aparición de la Virgen del Pilar",
+  "y": "1780–1782",
+  "m": "Museu Nacional d’Art de Catalunya, Barcelona",
+  "w": 1016,
+  "h": 1280,
+  "f": "L'Aparició de la Mare de Déu del Pilar, Francisco de Goya, 1775-1785.jpg"
+ },
+ "all-souls": {
+  "a": "William-Adolphe Bouguereau",
+  "t": "Le jour des Morts",
+  "y": "1859",
+  "m": "Musée des Beaux-Arts, Bordeaux",
+  "w": 993,
+  "h": 1280,
+  "f": "William-Adolphe Bouguereau (1825-1905) - The Day of the Dead (1859).jpg"
+ },
+ "andrew": {
+  "a": "Duccio di Buoninsegna",
+  "t": "Chiamata di Pietro e Andrea",
+  "y": "1308–1311",
+  "m": "National Gallery of Art, Washington",
+  "w": 1280,
+  "h": 1201,
+  "f": "Duccio di Buoninsegna, The Calling of the Apostles Peter and Andrew, 1308-1311, NGA 282.jpg"
+ },
+ "immaculate-conception": {
+  "a": "Bartolomé Esteban Murillo",
+  "t": "La Inmaculada Concepción de los Venerables",
+  "y": "c. 1678",
+  "m": "Museo del Prado, Madrid",
+  "w": 872,
+  "h": 1280,
+  "f": "Murillo - Inmaculada Concepción de los Venerables o de Soult (Museo del Prado, 1678).jpg"
+ },
+ "stephen": {
+  "a": "Giotto",
+  "t": "Santo Stefano",
+  "y": "c. 1320–1325",
+  "m": "Museo Horne, Firenze",
+  "w": 824,
+  "h": 1280,
+  "f": "Giotto. saint-stephen-1320-25 Florence, Museo Horne.jpg"
+ },
+ "john-evangelist": {
+  "a": "El Greco",
+  "t": "San Juan Evangelista",
+  "y": "c. 1605",
+  "m": "Museo del Prado, Madrid",
+  "w": 972,
+  "h": 1280,
+  "f": "San Juan Evangelista (El Greco, Museo del Prado).jpg"
+ },
+ "catherine-siena": {
+  "a": "Giovanni Battista Tiepolo",
+  "t": "Santa Caterina da Siena",
+  "y": "c. 1746",
+  "m": "Kunsthistorisches Museum, Wien",
+  "w": 981,
+  "h": 1280,
+  "f": "Giovanni Battista Tiepolo 096.jpg",
+  "r": 1
+ },
+ "benedict": {
+  "a": "Hans Memling",
+  "t": "San Benedetto",
+  "y": "1487",
+  "m": "Gallerie degli Uffizi, Firenze",
+  "w": 916,
+  "h": 1280,
+  "f": "Memling, Trittico di Benedetto Portinari, San Benedetto.jpg"
+ },
+ "czestochowa": {
+  "a": "",
+  "t": "Matka Boża Częstochowska",
+  "y": "",
+  "m": "Jasna Góra, Częstochowa",
+  "w": 926,
+  "h": 1280,
+  "f": "Nuestra Señora de Czestochowa.jpg"
+ },
+ "casimir": {
+  "a": "",
+  "t": "Šventasis Kazimieras",
+  "y": "c. 1520",
+  "m": "Vilniaus arkikatedra",
+  "w": 787,
+  "h": 1280,
+  "f": "Šventasis Kazimieras, 1520.jpg"
+ },
+ "bz-nativity": {
+  "a": "",
+  "t": "Ἡ Γέννησις τοῦ Χριστοῦ",
+  "y": "c. 1000",
+  "m": "Biblioteca Apostolica Vaticana, Vat. gr. 1613",
+  "w": 1280,
+  "h": 867,
+  "f": "Menologion of Basil 053.jpg"
+ },
+ "bz-meeting": {
+  "a": "",
+  "t": "Ἡ Ὑπαπαντὴ τοῦ Κυρίου",
+  "y": "XV",
+  "m": "The Metropolitan Museum of Art, New York",
+  "w": 1198,
+  "h": 1280,
+  "f": "The Presentation in the Temple MET DT242201.jpg"
+ },
+ "bz-annunciation": {
+  "a": "",
+  "t": "Ὁ Εὐαγγελισμός",
+  "y": "XII",
+  "m": "Ἁγία Αἰκατερίνη, Σινᾶ",
+  "w": 850,
+  "h": 1280,
+  "f": "Annunciation Icon Sinai 12th century.jpg"
+ },
+ "bz-transfiguration": {
+  "a": "Іван Руткович",
+  "t": "Преображення",
+  "y": "1697–1699",
+  "m": "Національний музей, Львів",
+  "w": 956,
+  "h": 1280,
+  "f": "Rutkovych Skvariava Nova Iconostasis Transfiguration LNM.jpg",
+  "lic": "© Mykola Swarnyk, CC BY-SA 3.0"
+ },
+ "bz-nativity-mary": {
+  "a": "",
+  "t": "Ἡ Γέννησις τῆς Θεοτόκου",
+  "y": "c. 1000",
+  "m": "Biblioteca Apostolica Vaticana, Vat. gr. 1613",
+  "w": 1171,
+  "h": 771,
+  "f": "Birth of Mary (Menologion of Basil II).jpg"
+ },
+ "bz-forerunner": {
+  "a": "",
+  "t": "Ὁ Ἅγιος Ἰωάννης ὁ Πρόδρομος",
+  "y": "XIV",
+  "m": "",
+  "w": 1016,
+  "h": 1280,
+  "f": "John baptist byzantine.jpeg"
+ },
+ "bz-peter-paul": {
+  "a": "",
+  "t": "Ἅγιοι Πέτρος καὶ Παῦλος",
+  "y": "XVI",
+  "m": "Museum of Fine Arts, Houston",
+  "w": 855,
+  "h": 1280,
+  "f": "Unknown Cretan - Saints Peter and Paul - Google Art Project.jpg"
+ },
+ "bz-saviour": {
+  "a": "",
+  "t": "Χριστὸς Παντοκράτωρ",
+  "y": "VI",
+  "m": "Ἁγία Αἰκατερίνη, Σινᾶ",
+  "w": 709,
+  "h": 1280,
+  "f": "CHRIST PANTOCRATOR-SINAI(6th Century).jpg"
+ },
+ "christ-king": {
+  "a": "Hans Memling",
+  "t": "Christus omringd door musicerende engelen",
+  "y": "c. 1480–1490",
+  "m": "KMSKA, Antwerpen",
+  "w": 1280,
+  "h": 1020,
+  "f": "Hans Memling - Christ Surrounded by Musician Angels - WGA14935.jpg"
+ },
+ "martin": {
+  "a": "El Greco",
+  "t": "San Martín y el mendigo",
+  "y": "c. 1597–1599",
+  "m": "National Gallery of Art, Washington",
+  "w": 691,
+  "h": 1280,
+  "f": "El Greco - San Martín y el mendigo.jpg"
  }
 }
