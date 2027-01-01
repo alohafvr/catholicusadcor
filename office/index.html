@@ -143,9 +143,9 @@ try{const q=new URLSearchParams(location.search);const f=(q.get('hora')||q.get('
 if(!CODES.includes(st.p))st.p='en';if(st.t!=='none'&&(!CODES.includes(st.t)||st.t===st.p))st.t=st.p==='la'?nav:'la';
 let dates=[];const cache={};
 const localISO=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-async function get(url){if(!cache[url]){cache[url]=fetch(url+'?v=105bf9ad51').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});cache[url].catch(()=>delete cache[url])}return cache[url]}
+async function get(url){if(!cache[url]){cache[url]=fetch(url+'?v=61739c7e93').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});cache[url].catch(()=>delete cache[url])}return cache[url]}
 /* um arquivo pequeno por dia (data/<língua>/d/); se a versão do carimbo d.json não for a desta página, usa os meses */
-const DV='105bf9ad51';async function dayFile(lang,d){try{const m=await get(`data/${lang}/d.json`);if(m.v===DV)return await get(`data/${lang}/d/${d}.json`)}catch(e){}return null}
+const DV='61739c7e93';async function dayFile(lang,d){try{const m=await get(`data/${lang}/d.json`);if(m.v===DV)return await get(`data/${lang}/d/${d}.json`)}catch(e){}return null}
 async function day(lang,d){const[core,df]=await Promise.all([get(`data/${lang}/core.json`),dayFile(lang,d)]);let rec,own={};
   if(df){rec=df.r;own=df.b}else{const mon=await get(`data/${lang}/${d.slice(0,7)}.json`);rec=mon.days[d];own=mon.blocks}if(!rec)throw new Error('no day');
   const ym=new Set();for(const f of Object.values(rec))for(const h of f.b)if(h.length>9&&!(h in own)&&!(h in core))ym.add('20'+h.slice(0,2)+'-'+h.slice(2,4));

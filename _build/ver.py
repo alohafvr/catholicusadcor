@@ -11,6 +11,7 @@ def md(fs,n=10):
 G=lambda p:glob.glob(p,recursive=True)
 import os,sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import days
 print('arquivos por dia (Missa e Ofício) alterados:',days.run())
+import lectio_sync;print('Lectio igualada à Missa (arquivos alterados):',{l:r[0] for l,r in lectio_sync.run().items()})
 import saints;print('arquivos do santo do dia alterados:',saints.run())
 import arte;_a=arte.run();print('arte das festas:',len(_a[0]),'obras,',len(_a[1]),'dias')   # js/arte.js
 # a versão vem só dos dados de origem: os arquivos por dia (d/) e os carimbos (d.json) ficam de fora
