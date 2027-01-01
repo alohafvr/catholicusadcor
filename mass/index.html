@@ -149,7 +149,7 @@ footer a{color:#EAB674}
 <script src="/js/share.js?v=4"></script>
 <footer><div class="wrap" id="foot"></div></footer>
 
-<script src="/js/janela.js?v=6b85f3b2"></script>
+<script src="/js/janela.js?v=4fe551c6"></script>
 <script>
 {
 const LANGS=[['la','Latina'],['it','Italiano'],['pt','Português (Brasil)'],['en','English'],['fr','Français'],['de','Deutsch'],['pl','Polski'],['es','Español'],['tl','Tagalog'],['hr','Hrvatski'],['uk','Українська'],['el','Ελληνικά']];
@@ -191,9 +191,9 @@ const oeDay=(P,d)=>OE||(new Date(d+'T12:00:00').getDay()===0||P.blocks.some(b=>b
 const on=c=>(grp(c)==='o'&&st.p!=='fr'?'o1':grp(c)==='m'&&SEL.m==='m4'&&!['fr','pl'].includes(st.p)?'m1':SEL[grp(c)])===c;
 let dates=[];const cache={};
 const localISO=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-async function get(url){if(!cache[url]){cache[url]=fetch(url+'?v=0494eb6f94').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});cache[url].catch(()=>delete cache[url])}return cache[url]}
+async function get(url){if(!cache[url]){cache[url]=fetch(url+'?v=77de64158a').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});cache[url].catch(()=>delete cache[url])}return cache[url]}
 /* um arquivo pequeno por dia (data/<língua>/d/); se a versão do carimbo d.json não for a desta página, usa os meses */
-const DV='0494eb6f94';async function dayFile(lang,d){try{const m=await get(`data/${lang}/d.json`);if(m.v===DV)return await get(`data/${lang}/d/${d}.json`)}catch(e){}return null}
+const DV='77de64158a';async function dayFile(lang,d){try{const m=await get(`data/${lang}/d.json`);if(m.v===DV)return await get(`data/${lang}/d/${d}.json`)}catch(e){}return null}
 /* calendário do país: só se as duas línguas da tela o têm (tl: só Filipinas; hr/uk: nenhum). Sem o dia na 2ª língua, ela fica de fora */
 async function regDay(lang,d){const c=C2CR.cc();if(!c||[st.p,st.t].some(l=>l!=='none'&&!C2CR.list(l).includes(c)))return null;
   const m=(await C2CR.load(st.p))[d];if(lang===st.p||!m)return m||null;const r=(await C2CR.load(lang))[d];if(!r)throw new Error('no day');return r}
@@ -247,7 +247,7 @@ function item(it,lang,tr){const k=it.k,cls=tr?' tr':'';
   if(k==='link'&&st.form==='OF'&&!OFO.includes(lang)&&C2CR.link(st.date)){const q=C2CR.link(st.date);return `<div class="box"><b>${esc(it.t)}</b><a href="${esc(q[1])}" rel="noopener">${esc(q[0])} ↗</a></div>`}
   if(k==='link'&&st.form==='OF'&&C2CJ.url(lang,st.date))it={...it,u:C2CJ.url(lang,st.date)};
   if(k==='link')return `<div class="box"><b>${esc(it.t)}</b>${it.u?`<a href="${esc(it.u)}" rel="noopener">${esc(it.n)} ↗</a>`:`<span>${esc(it.n)}</span>`}</div>`;
-  if(k==='proper')return `<div class="box"><b>${esc(it.t)}</b><span>${esc(it.n)}</span>${st.form==='OF'?C2CJ.btn([st.p,st.t],st.date,st.p):''}</div>`;
+  if(k==='proper')return `<div class="box"><b>${esc(it.t)}</b><span>${esc(it.n)}</span></div>`;
   if(k==='txt'){const r=ROLES[it.w]?ROLES[it.w][lang]:'';const v=it.v?`<span class="v">${esc(it.v.split(':').pop())}</span>`:'';
     const lt=it.lat&&lang!=='la'?` <span class="lat" title="${esc(UI[lang].latin)}">${esc(UI[lang].lat)}</span>`:'';
     return `<p class="ln${cls}">${r?`<span class="who">${esc(r)}</span>`:''}${v}${segs(it,lang)}${lt}</p>`}
@@ -303,6 +303,8 @@ async function eve(d,RG){const e=$('eve');e.hidden=true;if(st.form!=='OF'||which
   const u=C2CV.eve(st.p),ti=vig?vig.meta.title:B.meta.title;$('evt').innerHTML=`<b>${esc(u[0])}</b> ${esc(sat?u[1]:u[2])}`;$('evb').textContent=`${u[3]}: ${ti} →`;
   $('evb').onclick=()=>{if(vig)which='vig';else{st.date=n;which=null}render();scrollTo(0,0)};e.hidden=false}
 const FER={"pt": "Na maioria das paróquias, hoje se leem as leituras do dia da semana:", "en": "In most parishes today the weekday readings are used:", "es": "En la mayoría de las parroquias, hoy se leen las lecturas de la feria:", "it": "Nella maggior parte delle parrocchie oggi si leggono le letture del giorno feriale:", "fr": "Dans la plupart des paroisses, on lit aujourd’hui les lectures du jour de semaine :", "de": "In den meisten Pfarreien werden heute die Lesungen vom Wochentag genommen:", "pl": "W większości parafii czyta się dziś czytania z dnia:", "la": "Plerumque hodie leguntur lectiones de feria:", "tl": "Sa karamihan ng mga parokya, ang mga pagbasa sa karaniwang araw ang ginagamit ngayon:", "hr": "U većini župa danas se uzimaju čitanja od dana u tjednu:", "uk": "У більшості парафій сьогодні беруть читання буднього дня:"};
+/* Missas que as fontes das janelas não têm: elas mostram a Missa do dia */
+const NOJAN=['vig','chrism','night','dawn','m2','m3'];
 const NOEVE=['2026-04-02','2026-04-03','2026-04-04','2027-03-25','2027-03-26','2027-03-27','2028-04-13','2028-04-14','2028-04-15'];
 async function render(){fillSelects();save();
   const out=$('out');out.innerHTML=`<p class="load">${esc(UI[st.p].loading)}</p>`;
@@ -315,13 +317,15 @@ async function render(){fillSelects();save();
   const labels=Object.fromEntries(SECTIONS[st.form].map(([id,l])=>[id,l[st.p]]));
   const seen=new Set();let chips='',html='';
   const po=postures(st.form,P.blocks,C2CR.cc());if(st.form==='OF')SEL.e=oeDay(P,d);eve(d,RG);
+  const vigil=st.form==='OF'&&P.blocks.filter(z=>z&&C2CJ.part((z.rows[0]||[,{}])[1].t)==='PS').length>1;   // Vigília Pascal: várias leituras
   P.blocks.forEach((b,bi)=>{const pm=new Map(b.rows),tm=T&&T.blocks[bi]?new Map(T.blocks[bi].rows):new Map();
     let a='';if(!seen.has(b.sec)){seen.add(b.sec);a=` id="s-${b.sec}"`;chips+=`<a href="#s-${b.sec}">${esc(labels[b.sec]||b.sec)}</a>`}
+    const jk0=st.form==='OF'&&!NOJAN.includes(P.m)?C2CJ.part((pm.get(0)||{}).t):'',jk=vigil&&/^(FR|PS|SR)$/.test(jk0)?'':jk0,jref=(b.rows.find(z=>z[1].k==='ref')||[])[1];let jw=jk?C2CJ.sec([st.p,st.t],d,jk,st.p,jref?jref.t:''):'';
     const ep=st.form==='OF'&&b.sec==='eucharist'&&b.rows.some(z=>z[1].k==='conse'),e1=ep?C2CV.e1(st.p):{},rf=P.q[bi],rg=rf?refr(rf,(pm.get(1)||{}).t||''):null;
-    let inner='',tabs='';for(let i=0;i<b.n;i++){if(ep&&i===9)inner+=cues(0,C2CR.cc());inner+=posHTML(po[bi+':'+i]);const x=pm.get(i),y=tm.get(i);if(ep&&i===31)inner+=cues(1);if(x&&x.k==='tab'){tabs+=`<button type="button" data-c="${x.c}" aria-pressed="${on(x.c)}">${esc(x.t)}</button>`;if(!(pm.get(i+1)||{}).k||pm.get(i+1).k!=='tab')inner+=`<div class="ctab" role="group" aria-label="${esc(x.l||(pm.get(0)||{}).t)}">${tabs}</div>`;if((pm.get(i+1)||{}).k!=="tab")tabs="";continue}if(x)inner+=mark(item(x,st.p,false),x.c);if(rg&&x&&x.k==='ref')inner+=rg.line;if(!y||(x&&x.k==='sep')||(x&&x.k==='txt'&&y.k==='txt'&&segs(x)===segs(y))){if(rg&&x&&x.v&&rg.ends.has(+x.v.split(':').pop()))inner+=rg.line;if(e1[i])inner+=mark(resp(e1[i]),'e1');continue}if(x||['txt','fallback','own'].includes(y.k))inner+=y.nt?'':mark(item(y,st.t,true),y.c||(x&&x.c));if(rg&&x&&x.v&&rg.ends.has(+x.v.split(':').pop()))inner+=rg.line;if(e1[i])inner+=mark(resp(e1[i]),'e1')}
-    inner+=posHTML(po[bi+':'+b.n]);
+    let inner='',tabs='';for(let i=0;i<b.n;i++){if(ep&&i===9)inner+=cues(0,C2CR.cc());inner+=posHTML(po[bi+':'+i]);const x=pm.get(i),y=tm.get(i);if(ep&&i===31)inner+=cues(1);if(x&&x.k==='tab'){tabs+=`<button type="button" data-c="${x.c}" aria-pressed="${on(x.c)}">${esc(x.t)}</button>`;if(!(pm.get(i+1)||{}).k||pm.get(i+1).k!=='tab')inner+=`<div class="ctab" role="group" aria-label="${esc(x.l||(pm.get(0)||{}).t)}">${tabs}</div>`;if((pm.get(i+1)||{}).k!=="tab")tabs="";continue}if(x)inner+=mark(item(x,st.p,false),x.c);if(jw&&x&&(x.k==='ref'||x.k==='proper')){inner+=jw;jw=''}if(rg&&x&&x.k==='ref')inner+=rg.line;if(!y||(x&&x.k==='sep')||(x&&x.k==='txt'&&y.k==='txt'&&segs(x)===segs(y))){if(rg&&x&&x.v&&rg.ends.has(+x.v.split(':').pop()))inner+=rg.line;if(e1[i])inner+=mark(resp(e1[i]),'e1');continue}if(x||['txt','fallback','own'].includes(y.k))inner+=y.nt?'':mark(item(y,st.t,true),y.c||(x&&x.c));if(rg&&x&&x.v&&rg.ends.has(+x.v.split(':').pop()))inner+=rg.line;if(e1[i])inner+=mark(resp(e1[i]),'e1')}
+    if(jk!=='A')inner+=jw;inner+=posHTML(po[bi+':'+b.n]);
     if(inner)html+=`<section class="blk"${a}>${inner}</section>`});
-  $('chips').innerHTML=chips;out.innerHTML=(st.form==='OF'?C2CJ.card([st.p,st.t],d,st.p):'')+html;
+  $('chips').innerHTML=chips;out.innerHTML=(st.form==='OF'&&!NOJAN.includes(P.m)?C2CJ.card([st.p,st.t],d,st.p):'')+html;C2CJ.start(out,st.p);
   seturl()}
 function shift(n){const i=dates.indexOf(st.date);const j=Math.min(dates.length-1,Math.max(0,i+n));st.date=dates[j];which=null;render()}
 $('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);

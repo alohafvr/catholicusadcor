@@ -1,5 +1,12 @@
-/* Janela para o texto oficial do dia, no site de quem o publica. O C2C não copia nem guarda o texto: a página de
-   origem é carregada inteira, com a autoria dela, e só depois do toque da pessoa. Regras para incluir um site aqui:
+/* Janelas para o texto do dia, no site de quem o publica. O C2C não copia nem guarda o texto: ele vem da origem
+   direto para o navegador da pessoa, com a autoria dela, e só depois do toque.
+   1) Em cada parte da Missa (sec), uma janela que mostra só aquele trecho:
+      - leituras, salmo e Evangelho: "Reader" do Evangelizo, feito para pôr os textos em outros sites
+        (https://feed.evangelizo.org/v2/reader.php; só de 30 dias atrás a 30 dias à frente);
+      - orações e antífona da comunhão em alemão: a página do Schott, recortada nas medidas de mass/jan/schott.json
+        (posição de cada trecho numa moldura de 360 px; ver _build/janelas.py; se o Schott mudar o desenho, medir de novo);
+      - as mesmas em polonês: brewiarz.pl, pelas âncoras da própria página (#kolek, #dary, #antk, #komun).
+   2) A página inteira numa janela grande (open). Regras para incluir um site aqui:
    (1) ele se deixa mostrar dentro de outra página; (2) as condições dele não proíbem isso. Ficaram de fora, só com
    link: chiesacattolica.it, EWTN, USCCB, Vatican News e Opoka (bloqueiam a moldura) e AELF (as condições proíbem
    "mise en réseau" e "rediffusion"). Não usar sandbox na moldura: se o site passar a recusá-la, a recusa tem de valer. */
@@ -9,7 +16,7 @@ function iso(n){var d=new Date();d.setDate(d.getDate()+(n||0));return d.getFullY
 /* m: a página traz também as orações próprias; r: só as leituras */
 var W={
 de:{s:'Schott',h:'schott.erzabtei-beuron.de',k:'m',c:'Erzabtei Beuron · Deutsches Liturgisches Institut · staeko.net',u:function(d){return'https://schott.erzabtei-beuron.de/index.html?datum='+d}},
-pl:{s:'Internetowa Liturgia Godzin',h:'brewiarz.pl',k:'m',c:'Konferencja Episkopatu Polski · Wydawnictwo Pallottinum · ILG',u:function(d){return'https://brewiarz.pl/'+RO[+d.slice(5,7)-1]+'_'+d.slice(2,4)+'/'+d.slice(8)+d.slice(5,7)+'/index.php3'},
+pl:{s:'Internetowa Liturgia Godzin',n:'brewiarz.pl',h:'brewiarz.pl',k:'m',c:'Konferencja Episkopatu Polski · Wydawnictwo Pallottinum · ILG',u:function(d){return'https://brewiarz.pl/'+RO[+d.slice(5,7)-1]+'_'+d.slice(2,4)+'/'+d.slice(8)+d.slice(5,7)+'/index.php3'},
   ok:function(d){var t=iso(),p=new Date(+t.slice(0,4),+t.slice(5,7)-2,1,12);return d.slice(0,7)<=t.slice(0,7)&&d.slice(0,7)>=p.getFullYear()+'-'+('0'+(p.getMonth()+1)).slice(-2)},x:function(){return 1}},
 pt:{s:'CNBB · Liturgia Diária',h:'liturgiadiaria.edicoescnbb.com.br',k:'r',c:'Conferência Nacional dos Bispos do Brasil',u:function(){return'https://liturgiadiaria.edicoescnbb.com.br/'},
   ok:function(){return!(window.C2CR&&C2CR.vr&&C2CR.vr('pt'))},x:function(d){return d!==iso()?2:0}},
@@ -33,10 +40,82 @@ function fill(s,w){return s.replace('%s',w.s).replace('%c',w.c).replace('%h',w.h
 function has(l,d){var w=W[l];return!!w&&(!w.ok||w.ok(d))}
 function pick(ls,d,k){return ls.filter(function(l,i){return ls.indexOf(l)===i&&has(l,d)&&(!k||W[l].k===k)})}
 function t(ui){return T[ui]||T.en}
-/* cartão no alto da Missa */
-function card(ls,d,ui){var x=t(ui);return pick(ls,d).map(function(l){var w=W[l];return'<div class="jan">'+IC+'<div><b>'+e(x[w.k==='m'?0:1])+'</b><span lang="'+l+'">'+e(w.s)+'</span><small>'+e(fill(x[5],w))+'</small></div><button type="button" data-jan="'+l+'">'+e(x[2])+'</button></div>'}).join('')}
-/* botão dentro do quadro de uma oração própria */
-function btn(ls,d,ui){var x=t(ui);return pick(ls,d,'m').map(function(l){return'<button type="button" class="janb" data-jan="'+l+'">'+IC+e(x[2])+': <span lang="'+l+'">'+e(W[l].s)+'</span></button>'}).join('')}
+/* ---------- janelas em cada parte da Missa ---------- */
+var EV={en:'AM',de:'DE',fr:'FR',it:'IT',pl:'PL',pt:'PT',es:'SP'},FEED='https://feed.evangelizo.org/v2/reader.php';
+/* título da seção, em todas as línguas → parte */
+var HD={C:'Collecta|Collect|Oração do dia|Oración colecta|Colletta|Prière d’ouverture|Tagesgebet|Kolekta|Panalanging Pambungad|Zborna molitva|Колекта',
+O:'Oratio super oblata|Prayer over the offerings|Oração sobre as oferendas|Oración sobre las ofrendas|Orazione sulle offerte|Prière sur les offrandes|Gabengebet|Modlitwa nad darami|Panalangin ukol sa mga Alay|Molitva nad prinosima|Молитва над дарами',
+A:'Communio|Communion|Comunhão|Comunión|Comunione|Kommunion|Komunia|Komunyon|Pričest|Причастя',
+D:'Oratio post communionem|Prayer after Communion|Oração depois da comunhão|Oración después de la comunión|Orazione dopo la comunione|Prière après la communion|Schlussgebet|Modlitwa po Komunii|Panalangin pagkapakinabang|Popričesna molitva|Молитва після Причастя',
+FR:'Lectio prima|First reading|Primeira leitura|Primera lectura|Prima lettura|Première lecture|Erste Lesung|Pierwsze czytanie|Unang Pagbasa|Prvo čitanje|Перше читання',
+PS:'Psalmus responsorius|Responsorial psalm|Salmo responsorial|Salmo responsoriale|Psaume|Antwortpsalm|Psalm responsoryjny|Salmong Tugunan|Otpjevni psalam|Респонсорійний псалом',
+SR:'Lectio secunda|Second reading|Segunda leitura|Segunda lectura|Seconda lettura|Deuxième lecture|Zweite Lesung|Drugie czytanie|Ikalawang Pagbasa|Drugo čitanje|Друге читання',
+GSP:'Evangelium|Gospel|Evangelho|Evangelio|Vangelo|Évangile|Ewangelia|Ebanghelyo|Evanđelje|Євангеліє'};
+function part(h){for(var k in HD)if(('|'+HD[k]+'|').indexOf('|'+h+'|')>=0)return k;return''}
+/* [título do cartão, explicação, abrir todas, fechar todas, janela, página inteira, carregando, não abriu, outro calendário, mostrar mais, orações do domingo] */
+var U={
+la:['Fenestræ in textum Missæ','In unaquaque parte Missæ fenestra est, quæ illam tantum partem ostendit, ex ipso fonte.','Omnes aperire','Omnes claudere','Fenestra','Pagina integra','Exspecta…','Fenestra aperiri non potuit.','Hic fons hodie aliud calendarium sequitur: lectio eius hæc est.','Plura ostendere','Ex dominica huius hebdomadæ'],
+en:['Windows onto the Mass text','Each part of the Mass has its own window, showing only that passage, straight from its source.','Open them all','Close them all','Window','Whole page','Loading…','The window could not be opened.','This source follows another calendar today: this is its reading.','Show more','From this week’s Sunday'],
+pt:['Janelas para o texto da Missa','Cada parte da Missa tem a sua janela, que mostra só aquele trecho, direto da fonte.','Abrir todas','Fechar todas','Janela','Página inteira','Carregando…','Não foi possível abrir a janela.','Hoje esta fonte segue outro calendário: a leitura dela é esta.','Mostrar mais','Do domingo desta semana'],
+es:['Ventanas al texto de la Misa','Cada parte de la Misa tiene su ventana, que muestra solo ese pasaje, directamente de la fuente.','Abrir todas','Cerrar todas','Ventana','Página completa','Cargando…','No se pudo abrir la ventana.','Hoy esta fuente sigue otro calendario: su lectura es esta.','Mostrar más','Del domingo de esta semana'],
+it:['Finestre sul testo della Messa','Ogni parte della Messa ha la sua finestra, che mostra solo quel brano, direttamente dalla fonte.','Apri tutte','Chiudi tutte','Finestra','Pagina intera','Caricamento…','Non è stato possibile aprire la finestra.','Oggi questa fonte segue un altro calendario: la sua lettura è questa.','Mostra di più','Dalla domenica di questa settimana'],
+fr:['Fenêtres sur le texte de la messe','Chaque partie de la messe a sa fenêtre, qui montre seulement ce passage, directement depuis la source.','Tout ouvrir','Tout fermer','Fenêtre','Page entière','Chargement…','La fenêtre n’a pas pu s’ouvrir.','Cette source suit aujourd’hui un autre calendrier : voici sa lecture.','Montrer plus','Du dimanche de cette semaine'],
+de:['Fenster zum Messtext','Jeder Teil der Messe hat ein eigenes Fenster, das nur diesen Abschnitt zeigt, direkt aus der Quelle.','Alle öffnen','Alle schließen','Fenster','Ganze Seite','Wird geladen…','Das Fenster ließ sich nicht öffnen.','Diese Quelle folgt heute einem anderen Kalender: Das ist ihre Lesung.','Mehr zeigen','Vom Sonntag dieser Woche'],
+pl:['Okna na tekst Mszy','Każda część Mszy ma swoje okno, które pokazuje tylko ten fragment, prosto ze źródła.','Otwórz wszystkie','Zamknij wszystkie','Okno','Cała strona','Ładowanie…','Nie udało się otworzyć okna.','To źródło ma dziś inny kalendarz: oto jego czytanie.','Pokaż więcej','Z niedzieli tego tygodnia'],
+tl:['Mga bintana sa teksto ng Misa','May sariling bintana ang bawat bahagi ng Misa, na iyong bahagi lamang ang ipinakikita, tuwiran mula sa pinagmulan.','Buksan lahat','Isara lahat','Bintana','Buong pahina','Naglo-load…','Hindi mabuksan ang bintana.','Ibang kalendaryo ang sinusunod ng pinagmulang ito ngayon: ito ang pagbasa nito.','Ipakita pa','Mula sa Linggo ng sanlinggong ito'],
+hr:['Prozori u misni tekst','Svaki dio mise ima svoj prozor koji pokazuje samo taj odlomak, izravno iz izvora.','Otvori sve','Zatvori sve','Prozor','Cijela stranica','Učitavanje…','Prozor se nije mogao otvoriti.','Ovaj izvor danas slijedi drugi kalendar: ovo je njegovo čitanje.','Prikaži više','Od nedjelje ovoga tjedna'],
+uk:['Вікна до тексту Меси','Кожна частина Меси має своє вікно, яке показує лише цей уривок, просто з джерела.','Відкрити всі','Закрити всі','Вікно','Уся сторінка','Завантаження…','Не вдалося відкрити вікно.','Це джерело сьогодні має інший календар: ось його читання.','Показати більше','З неділі цього тижня']};
+function v(ui){return U[ui]||U.en}
+var NM={en:'English',de:'Deutsch',fr:'Français',it:'Italiano',pl:'Polski',pt:'Português',es:'Español'};
+var READ={FR:1,PS:1,SR:1,GSP:1},all=0,GEO=null;try{all=localStorage.getItem('c2c-janelas')==='1'?1:0}catch(x){}
+function geo(){return GEO||(GEO=fetch('/mass/jan/schott.json?v=295f9185').then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){GEO=null;return null}))}
+/* quem tem a parte k, na língua l, no dia d */
+function src(l,k,d){if(READ[k])return EV[l]&&d>=iso(-28)&&d<=iso(29)?{t:'ev',s:'Evangelizo',h:'feed.evangelizo.org'}:null;
+ if(l==='de'&&d>='2027-01-01'&&d<='2028-12-31')return{t:'sc',s:'Schott',h:W.de.h};if(l==='pl'&&has('pl',d))return{t:'br',s:W.pl.n,h:W.pl.h};return null}
+function langs(ls){return ls.filter(function(l,i){return l&&l!=='none'&&ls.indexOf(l)===i})}
+/* lugar da janela dentro da seção */
+function sec(ls,d,k,ui,ref){return langs(ls).map(function(l){var s=src(l,k,d);return s?'<div class="janp" data-l="'+l+'" data-k="'+k+'" data-d="'+d+'" data-t="'+s.t+'" data-r="'+e(ref||'')+'"><button type="button" class="janb" aria-expanded="false">'+IC+'<span>'+e(v(ui)[4])+': <span lang="'+l+'">'+NM[l]+' · '+e(s.s)+'</span></span></button></div>':''}).join('')}
+/* cartão no alto: abre ou fecha todas; links para as páginas inteiras */
+function card(ls,d,ui){var x=v(ui),L=langs(ls),h=[];L.forEach(function(l){['GSP','C'].forEach(function(k){var s=src(l,k,d);if(s&&h.indexOf(s.h)<0)h.push(s.h)})});
+ var big=pick(ls,d).map(function(l){return'<button type="button" class="janl" data-jan="'+l+'">'+e(x[5])+': <span lang="'+l+'">'+e(W[l].s)+'</span></button>'}).join('');
+ if(!h.length&&!big)return'';
+ return'<div class="jan">'+IC+'<div><b>'+e(x[0])+'</b>'+(h.length?'<span>'+e(x[1])+'</span><small>'+e(t(ui)[5].replace('%h',h.join(', ')))+'</small>':'')+(big?'<div class="jang">'+big+'</div>':'')+'</div>'+(h.length?'<button type="button" class="jana" aria-pressed="'+(all?'true':'false')+'">'+e(x[all?3:2])+'</button>':'')+'</div>'}
+var MEM={};function ev(l,k,d,ty){var q=FEED+'?date='+d.replace(/-/g,'')+'&type='+ty+'&lang='+EV[l]+'&content='+k;return MEM[q]||(MEM[q]=fetch(q).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(s){if(/^\s*<!doctype/i.test(s)||!s.trim())throw 0;return s}).catch(function(x){delete MEM[q];throw x}))}
+/* do que a fonte manda, só passam texto, quebras de linha e links */
+function clean(s){var b=new DOMParser().parseFromString(s,'text/html').body,f=D.createDocumentFragment();(function w(n,to){[].forEach.call(n.childNodes,function(c){if(c.nodeType===3)to.appendChild(D.createTextNode(c.nodeValue));else if(c.nodeType===1&&!/^(SCRIPT|STYLE|IFRAME|OBJECT)$/.test(c.tagName)){if(c.tagName==='BR')to.appendChild(D.createElement('br'));else if(c.tagName==='A'&&/^https?:$/.test(c.protocol)){var a=D.createElement('a');a.href=c.href;a.target='_blank';a.rel='noopener';w(c,a);to.appendChild(a)}else w(c,to)}})})(b,f);return f}
+function chap(s){s=String(s).replace(/<[^>]*>/g,'').replace(/^\s*[1-4I]+[_ .]+/,'');var m=s.match(/(\d+)\s*(?:\((\d+)\))?\s*,/);return m?[+m[1]].concat(m[2]?[+m[2]]:[]):[]}
+function fail(p,ui,u){p.innerHTML='<p>'+e(v(ui)[7])+(u?' <a href="'+e(u)+'" target="_blank" rel="noopener">'+e(t(ui)[6])+' ↗</a>':'')+'</p>'}
+function reading(p,o,ui){return Promise.all([ev(o.l,o.k,o.d,'reading_lt'),ev(o.l,o.k,o.d,'reading')]).then(function(r){p.textContent='';var h=D.createElement('p');h.className='jant';h.appendChild(clean(r[0]));p.appendChild(h);
+  var a=chap(o.r),b=chap(r[0].replace(/^.*?(?=\d+\s*(\(\d+\))?\s*,)/,''));if(a.length&&b.length&&!a.some(function(x){return b.some(function(y){return Math.abs(x-y)<=(o.k==='PS'?1:0)})})){var n=D.createElement('p');n.className='janm';n.textContent=v(ui)[8];p.appendChild(n)}
+  var i=r[1].search(/(<br\s*\/?>\s*){3}/i),x=D.createElement('div');x.className='janr';x.appendChild(clean(i>0?r[1].slice(0,i):r[1]));p.appendChild(x);if(i>0){var c=D.createElement('small');c.appendChild(clean(r[1].slice(i).replace(/^(<br\s*\/?>\s*)+/i,'')));p.appendChild(c)}})}
+/* recorte: moldura de largura fixa (lw), da qual se vê só o trecho */
+function crop(p,el,o){var b=D.createElement('div');b.className='janc';el.style.width=o.w+'px';el.style.height=o.H+'px';b.appendChild(el);p.textContent='';p.appendChild(b);
+ function fit(){var w=p.clientWidth;if(!w)return;var s=Math.min(w/o.cw,o.max);b.style.width=Math.round(o.cw*s)+'px';b.style.height=Math.round(o.h*s)+'px';el.style.transform='scale('+s+') translate('+(-o.x)+'px,'+(-o.y)+'px)'}fit();p._fit=fit;return fit}
+function foot(p,o,ui,note){var w=W[o.l],u=w.u(o.d),n=D.createElement('small');n.innerHTML=(note?e(note)+' · ':'')+e(w.c)+' · <a href="'+e(o.u||u)+'" target="_blank" rel="noopener">'+e(t(ui)[6])+' ↗</a>';p.parentNode.appendChild(n)}
+function schott(p,o,ui){return geo().then(function(g){var q=g&&g.d[o.d],a=q&&q[{C:0,O:1,A:1,D:1}[o.k]],r=a!=null&&g.p[a],m=r&&r[1][o.k];if(!m){var z=p.closest('.janp');if(z)z.remove();return}
+  var f=D.createElement('iframe'),y=m[0]-5,h=m[1]+10,u='https://'+W.de.h+r[0];f.src=u;f.title='Schott';f.lang='de';f.setAttribute('scrolling','no');f.tabIndex=-1;
+  crop(p,f,{w:360,cw:360,x:0,y:y,h:h,H:y+h+60,max:1.25});o.u=u;foot(p,o,ui,o.k!=='C'&&q[1]!==q[0]?v(ui)[10]:'')})}
+function brew(p,o,ui){var a={C:['kolek',128],O:['dary',112],A:['antk',96],D:['komun',112]}[o.k],b='https://brewiarz.pl/'+RO[+o.d.slice(5,7)-1]+'_'+o.d.slice(2,4)+'/'+o.d.slice(8)+o.d.slice(5,7),q='/czyt.php3?off=1#'+a[0];
+ /* a página do dia ou, quando há mais de uma celebração, a do dia com "p": se a primeira não existe, vale o conteúdo de reserva */
+ function ob(u,i){var x=D.createElement('object');x.type='text/html';x.data=u;x.style.cssText='width:800px;height:'+(a[1]+400)+'px';if(i)x.appendChild(i);return x}
+ var box=D.createElement('div'),o1={w:800,cw:440,x:246,y:0,h:a[1],H:a[1]+400,max:1.35};box.appendChild(ob(b+q,ob(b+'p'+q)));var fit=crop(p,box,o1);
+ var m=D.createElement('button');m.type='button';m.className='janl';m.textContent=v(ui)[9];m.onclick=function(){o1.h+=64;fit();if(o1.h>a[1]+250)m.remove()};p.appendChild(m);foot(p,o,ui,'');return Promise.resolve()}
+function show(z,ui){if(z.dataset.o)return;z.dataset.o='1';var o={l:z.dataset.l,k:z.dataset.k,d:z.dataset.d,r:z.dataset.r},b=z.querySelector('.janb');b.setAttribute('aria-expanded','true');var w=D.createElement('div');w.className='janf '+z.dataset.t;w.lang=o.l;var p=D.createElement('div');p.className='jani';p.innerHTML='<p>'+e(v(ui)[6])+'</p>';w.appendChild(p);z.appendChild(w);
+ (z.dataset.t==='ev'?reading(p,o,ui):z.dataset.t==='sc'?schott(p,o,ui):brew(p,o,ui)).catch(function(){fail(p,ui,z.dataset.t==='ev'?'':W[o.l].u(o.d))})}
+function hide(z){delete z.dataset.o;var w=z.querySelector('.janf');if(w)w.remove();z.querySelector('.janb').setAttribute('aria-expanded','false')}
+var IO=null;
+/* dia sem nenhuma janela: o cartão fica só com os links das páginas inteiras, ou some */
+function tidy(out){var c=out.querySelector('.jan');if(!c||out.querySelector('.janp'))return;if(!c.querySelector('.janl'))c.remove();else[].forEach.call(c.querySelectorAll('.jana,div>b~span,small'),function(x){x.remove()})}
+function start(out,ui){if(IO)IO.disconnect();IO=null;var P=[].slice.call(out.querySelectorAll('.janp')),g=P.filter(function(z){return z.dataset.t==='sc'});
+ tidy(out);
+ /* alemão: só ficam as janelas que têm trecho medido nesse dia */
+ if(g.length)geo().then(function(j){g.forEach(function(z){var q=j&&j.d[z.dataset.d],a=q&&q[z.dataset.k==='C'?0:1],r=a!=null&&j.p[a];if(!r||!r[1][z.dataset.k])z.remove()});tidy(out)});
+ P.forEach(function(z){z.querySelector('.janb').onclick=function(){z.dataset.o?hide(z):show(z,ui)}});
+ if(all)auto(P,ui);var b=out.querySelector('.jana');if(b)b.onclick=function(){all=all?0:1;try{all?localStorage.setItem('c2c-janelas','1'):localStorage.removeItem('c2c-janelas')}catch(x){}b.setAttribute('aria-pressed',all?'true':'false');b.textContent=v(ui)[all?3:2];P=P.filter(function(z){return z.isConnected});if(all)auto(P,ui);else{if(IO)IO.disconnect();P.forEach(function(z){if(z.dataset.o)hide(z)})}}}
+/* 'Abrir todas' abre uma janela por parte: a da língua principal ou, se ela não tem, a da tradução */
+function auto(P,ui){P=P.filter(function(z){var a=z.previousElementSibling;return!(a&&a.classList.contains('janp'))});if(!window.IntersectionObserver){P.forEach(function(z){show(z,ui)});return}IO=new IntersectionObserver(function(E){E.forEach(function(x){if(x.isIntersecting){IO.unobserve(x.target);show(x.target,ui)}})},{rootMargin:'900px 0px'});P.forEach(function(z){IO.observe(z)})}
+var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){[].forEach.call(D.querySelectorAll('.jani'),function(p){if(p._fit)p._fit()})},150)});
+/* ---------- página inteira ---------- */
 var dl;
 function open(l,d,ui){var w=W[l],x=t(ui),u=w.u(d),h=w.x?w.x(d):0;if(!dl){dl=D.createElement('dialog');dl.className='janw';D.body.appendChild(dl);
  dl.addEventListener('click',function(v){if(v.target===dl||v.target.closest('.janx'))dl.close()});dl.addEventListener('close',function(){if(!dl.open)dl.innerHTML=''})}
@@ -46,5 +125,7 @@ function open(l,d,ui){var w=W[l],x=t(ui),u=w.u(d),h=w.x?w.x(d):0;if(!dl){dl=D.cr
 var c=D.createElement('style');c.textContent='.jan{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 6px;padding:14px 16px;border:1px solid var(--line,#E2CDB0);border-radius:12px;background:var(--card,#F3E4CF);color:var(--ink,#2A1810)}.jan>svg{flex:none;color:var(--red,#8F2937)}.jan>div{flex:1 1 220px;min-width:0;line-height:1.3}.jan b{display:block;color:var(--bordo,#670009);font-size:calc(18px*var(--fs,1))}.jan span{display:block;font-size:calc(17px*var(--fs,1))}.jan small{display:block;margin-top:2px;font-size:calc(14px*var(--fs,1));color:var(--mute,#5E4632)}'+
 '.jan button,.janb{font:600 17px/1.25 "EB Garamond",Georgia,serif;min-height:46px;padding:8px 16px;border-radius:8px;border:1.5px solid var(--red,#8F2937);background:transparent;color:var(--red,#8F2937);cursor:pointer;touch-action:manipulation}.box .janb{display:flex;width:fit-content;max-width:100%;align-items:center;gap:9px;margin:10px 0 2px;text-align:left}.box .janb span{font-size:inherit;color:inherit}.janb svg{flex:none;width:17px;height:19px}@media(hover:hover){.jan button:hover,.janb:hover{background:#8F2937;color:#fff}}.jan button:focus-visible,.janb:focus-visible,.janw button:focus-visible,.janw a:focus-visible{outline:3px solid #EAB674;outline-offset:2px}'+
 '.janw{box-sizing:border-box;width:min(1100px,calc(100vw - 32px));height:calc(100dvh - 40px);max-width:none;max-height:none;padding:0;border:6px solid #670009;border-radius:16px;background:#FBF5EC;color:#2A1810;box-shadow:0 14px 60px rgba(0,0,0,.5);overflow:hidden;font:17px/1.4 "EB Garamond",Georgia,serif}.janw[open]{display:flex;flex-direction:column}.janw::backdrop{background:rgba(20,8,5,.7)}.janh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;background:#670009;color:#FBF5EC}.janh svg{flex:none;color:#EAB674}.janh b{flex:1 1 180px;font-size:19px;line-height:1.2}.janh a{color:#EAB674;padding:10px 4px}.janh button{font:600 17px/1.2 inherit;font-family:inherit;min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid #EAB674;background:transparent;color:#EAB674;cursor:pointer}.jann{margin:0;padding:8px 14px;border-bottom:1px solid #E2CDB0;font-size:15.5px;color:#5E4632}.jann strong{color:#670009}.janw iframe{flex:1;width:100%;min-height:0;border:0;background:#fff}'+
-'@media(max-width:600px){.janw{width:100vw;height:100dvh;margin:0;border-width:0;border-radius:0}.jan button{width:100%}.janh{gap:2px 12px;padding:8px 14px}.janh b{flex-basis:0}.janh a{order:3;flex-basis:100%;padding:6px 0}}@media print{.jan,.janb{display:none}}';D.head.appendChild(c);
-window.C2CJ={has:has,url:function(l,d){return has(l,d)?W[l].u(d):''},card:card,btn:btn,open:open}})();
+'@media(max-width:600px){.janw{width:100vw;height:100dvh;margin:0;border-width:0;border-radius:0}.jan button{width:100%}.janh{gap:2px 12px;padding:8px 14px}.janh b{flex-basis:0}.janh a{order:3;flex-basis:100%;padding:6px 0}}@media print{.jan,.janb{display:none}}'+
+'.jan>button{flex:none}.jang{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:2px}.jan .jang>button,.janl{font:17px/1.3 "EB Garamond",Georgia,serif;width:auto;min-height:44px;padding:6px 0;border:0;background:transparent;color:var(--red,#8F2937);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.jan .janl span{display:inline;font-size:inherit}@media(hover:hover){.jan .jang>button:hover,.janl:hover{background:transparent;color:var(--bordo,#670009)}}'+
+'.janp{display:inline-block;vertical-align:top;max-width:100%;margin:10px 10px 12px 0}.janp[data-o]{display:block;margin-right:0}.janp .janb{display:inline-flex;align-items:center;gap:9px;max-width:100%;text-align:left}.janp .janb[aria-expanded=true]{border-radius:8px 8px 0 0;background:#670009;border-color:#670009;color:#FBF5EC}.janf{border:2px solid #670009;border-radius:0 8px 8px 8px;overflow:hidden;background:var(--card,#F3E4CF);color:var(--ink,#2A1810)}.janf.ev .jani{padding:12px 16px 14px;font-size:calc(19px*var(--fs,1));line-height:1.5}.janf p{margin:0 0 8px;font-size:calc(18px*var(--fs,1))}.janf .jant{font-weight:600;color:var(--bordo,#670009)}.janf .janm{font-style:italic}.janf.sc .jani>p,.janf.br .jani>p{padding:12px 16px;margin:0}.janf small{display:block;font-size:calc(14.5px*var(--fs,1));line-height:1.4;color:var(--mute,#5E4632)}.janf.ev small{margin-top:12px;padding-top:8px;border-top:1px solid var(--line,#E2CDB0)}.janf.sc>small,.janf.br>small{padding:7px 14px 9px;border-top:1px solid var(--line,#E2CDB0)}.janf a{color:var(--red,#8F2937)}.janf.sc .jani{background:#F7F7F7}.janf.br .jani{background:#F1DFB9}.janf.br .janl{padding:0 14px;color:#670009}.janc{position:relative;overflow:hidden;margin:0 auto}.janc>*{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none}.janc object{display:block;border:0}';D.head.appendChild(c);
+window.C2CJ={has:has,url:function(l,d){return has(l,d)?W[l].u(d):''},part:part,sec:sec,card:card,start:start,open:open}})();
