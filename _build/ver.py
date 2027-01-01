@@ -29,7 +29,7 @@ R=md(['js/reg.js'],8);M=md(['js/mvar.js'],8)
 A=md(['js/arte.js'],8)
 s=re.sub(r'/js/arte\.js\?v=\w+','/js/arte.js?v='+A,s)
 s=re.sub(r'/js/reg\.js\?v=\w+','/js/reg.js?v='+R,s);wr('js/entry.js',s)
-X={'entry':md(['js/entry.js'],8),'reg':R,'mvar':M,'arte':A};n=0
+X={'entry':md(['js/entry.js'],8),'reg':R,'mvar':M,'arte':A,'janela':md(['js/janela.js'],8)};n=0
 for p in G('**/*.html'):
   if p.startswith('_build'): continue
   s=o=rd(p)

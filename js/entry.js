@@ -17,7 +17,7 @@ function add(p,t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.
 function X(l,s){return window.C2CR&&C2CR.pt?C2CR.pt(l,s):s}
 var ds=[];for(var i=0;i<7;i++){var d=new Date();d.setHours(12);d.setDate(d.getDate()+i);ds.push(d)}
 var D0=iso(ds[0]),ms={};ds.forEach(function(d){ms[iso(d).slice(0,7)]=1});
-var RG=NR?Promise.resolve():new Promise(function(ok){if(window.C2CR)return ok();var j=document.createElement("script");j.src="/js/reg.js?v=b18fcf46";j.onload=j.onerror=function(){ok()};document.head.appendChild(j)});
+var RG=NR?Promise.resolve():new Promise(function(ok){if(window.C2CR)return ok();var j=document.createElement("script");j.src="/js/reg.js?v=6c68a93e";j.onload=j.onerror=function(){ok()};document.head.appendChild(j)});
 /* a pintura da festa, acima dos cartões de hoje */
 var AG=new Promise(function(ok){if(window.C2CA)return ok();var j=document.createElement("script");j.src="/js/arte.js?v=37625c39";j.onload=j.onerror=function(){ok()};document.head.appendChild(j)});
 function art(x){AG.then(function(){if(!window.C2CA)return;var f=K==="office"?"EF":"OF",k=C2CA.id(D0,f,window.C2CR&&!NR&&K!=="office"&&C2CR.list(L).indexOf(C2CR.cc())>=0?C2CR.cc():""),e=document.getElementById("arte");if(!e){if(!k)return;e=document.createElement("section");e.id="arte";E.insertAdjacentElement("beforebegin",e)}C2CA.put(e,k,{l:L,date:ds[0].toLocaleDateString(LOC,{day:"numeric",month:"long"}),name:X(L,x[f][0]),txt:!NR&&L!=="tl"})})}
