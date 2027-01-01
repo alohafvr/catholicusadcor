@@ -24,13 +24,12 @@ for k,v in V.items():
 s=rd('js/entry.js')
 s=re.sub(r'(\.json\?v=)\w+("\)\.catch)',lambda m:m.group(1)+md(G('mass/cal/**/*.json'),8)+m.group(2),s,count=1)   # mass/cal
 for a,k in(('VM','mass'),('VO','office'),('VL','lectio')): s=re.sub(rf'\b{a}="[0-9a-f]+"',f'{a}="{V[k]}"',s)
-jn=rd('js/janela.js');wr('js/janela.js',re.sub(r'(/mass/jan/schott\.json\?v=)\w+',lambda m:m[1]+md(['mass/jan/schott.json'],8),jn))
 rg=rd('js/reg.js');wr('js/reg.js',re.sub(r'\bV="\w+"','V="'+md(G('mass/reg/**/*.json'),8)+'"',rg,count=1))
 R=md(['js/reg.js'],8);M=md(['js/mvar.js'],8)
 A=md(['js/arte.js'],8)
 s=re.sub(r'/js/arte\.js\?v=\w+','/js/arte.js?v='+A,s)
 s=re.sub(r'/js/reg\.js\?v=\w+','/js/reg.js?v='+R,s);wr('js/entry.js',s)
-X={'entry':md(['js/entry.js'],8),'reg':R,'mvar':M,'arte':A,'janela':md(['js/janela.js'],8)};n=0
+X={'entry':md(['js/entry.js'],8),'reg':R,'mvar':M,'arte':A};n=0
 for p in G('**/*.html'):
   if p.startswith('_build'): continue
   s=o=rd(p)
