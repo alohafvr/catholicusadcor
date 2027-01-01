@@ -1,6 +1,6 @@
 /* C2C: país (calendário próprio) e variantes da língua */
 window.C2CR=(function(){
-var L=["BR","PT","US","DE","AT","CH","FR","IT","ES","MX","PL","BE","CA","CM","TG","PH"],V="3bf390f5";
+var L=["BR","PT","US","DE","AT","CH","FR","IT","ES","MX","PL","BE","CA","CM","TG","PH"],V="1786f1df";
 var Z={PT:"Europe/Lisbon Atlantic/Azores Atlantic/Madeira",DE:"Europe/Berlin Europe/Busingen",AT:"Europe/Vienna",CH:"Europe/Zurich",FR:"Europe/Paris",IT:"Europe/Rome",ES:"Europe/Madrid Africa/Ceuta Atlantic/Canary",PL:"Europe/Warsaw",BE:"Europe/Brussels",CM:"Africa/Douala",TG:"Africa/Lome",PH:"Asia/Manila",
 CA:"America/Toronto America/Montreal America/Vancouver America/Edmonton America/Winnipeg America/Halifax America/St_Johns America/Regina America/Moncton America/Glace_Bay America/Goose_Bay America/Iqaluit America/Rankin_Inlet America/Resolute America/Swift_Current America/Thunder_Bay America/Nipigon America/Rainy_River America/Pangnirtung America/Cambridge_Bay America/Yellowknife America/Inuvik America/Whitehorse America/Dawson America/Dawson_Creek America/Fort_Nelson America/Creston America/Atikokan America/Coral_Harbour America/Blanc-Sablon",
 MX:"America/Mexico_City America/Cancun America/Merida America/Monterrey America/Matamoros America/Chihuahua America/Ciudad_Juarez America/Ojinaga America/Hermosillo America/Mazatlan America/Bahia_Banderas America/Tijuana",

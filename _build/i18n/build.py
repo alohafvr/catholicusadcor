@@ -50,6 +50,7 @@ def country(L, cc, tm, core, months):
         for g in gs:
             m = g['meta']; S += [m['title'], m.get('sub')] + (m.get('fer') or []) + list((g.get('q') or {}).values())
             for h in g['b']:
+                if h.startswith('or-'): continue
                 for i, w in blk(h)['rows']: S += row_strs(w)
         if any(s and tr(s, L, tm) is None for s in S): continue
         rec = {k: v for k, v in tgroup(gs[0], L, tm).items() if k != 'alt'}
@@ -69,7 +70,10 @@ def build(L):
     os.makedirs(out, exist_ok=True)
     for f in glob.glob(os.path.join(out, '*.json')): os.remove(f)
     oc = sorted(of_core_ids())
-    json.dump({h: tblock(core[h], L, tm) for h in oc}, open(os.path.join(out, 'core.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+    def cb(h):   # orações próprias ('or-…', ver _build/oracoes.py): sem tradução completa, fica a caixa 'ver o Missal'
+        b = tblock(core[h], L, tm)
+        return tblock(core[core[h]['base']], L, tm) if h.startswith('or-') and any(r.get('lat') for i, r in b['rows']) else b
+    json.dump({h: cb(h) for h in oc}, open(os.path.join(out, 'core.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     months = {}; done = []
     for d in dates():
         gs = of_groups(d)

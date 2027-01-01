@@ -39,7 +39,16 @@ def en_map(ds):
 ds = [d for d in dates() if a <= d <= b]
 strs = []
 for d in ds: strs += day_strs(d, with_core='--core' in sys.argv)
-EN = en_map(ds)
+# orações próprias da forma ordinária (blocos 'or-…', ver _build/oracoes.py) ainda sem tradução: até 24 por lote, no fim da lista
+core = la_core(); ec = json.load(open(os.path.join(DATA, 'en', 'core.json'))); OR = []; ORE = {}
+for h in core:
+    if not h.startswith('or-'): continue
+    for (i, r), (j, e) in zip(core[h]['rows'], ec[h]['rows']):
+        for s, t in zip(row_strs(r), row_strs(e)):
+            ORE[s] = t
+            if s not in OR and tr(s, L, tm) is None: OR.append(s)
+strs += OR[:24]
+EN = en_map(ds); EN.update(ORE)
 for s in strs:
     if s in seen or tr(s, L, tm) is not None: continue
     seen.add(s); todo.append({'i': len(todo), 'la': s, 'en': EN.get(s, '')})

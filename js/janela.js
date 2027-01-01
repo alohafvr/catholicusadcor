@@ -39,7 +39,7 @@ function card(ls,d,ui){var x=t(ui);return pick(ls,d).map(function(l){var w=W[l];
 function btn(ls,d,ui){var x=t(ui);return pick(ls,d,'m').map(function(l){return'<button type="button" class="janb" data-jan="'+l+'">'+IC+e(x[2])+': <span lang="'+l+'">'+e(W[l].s)+'</span></button>'}).join('')}
 var dl;
 function open(l,d,ui){var w=W[l],x=t(ui),u=w.u(d),h=w.x?w.x(d):0;if(!dl){dl=D.createElement('dialog');dl.className='janw';D.body.appendChild(dl);
- dl.addEventListener('click',function(v){if(v.target===dl||v.target.closest('.janx'))dl.close()});dl.addEventListener('close',function(){dl.innerHTML=''})}
+ dl.addEventListener('click',function(v){if(v.target===dl||v.target.closest('.janx'))dl.close()});dl.addEventListener('close',function(){if(!dl.open)dl.innerHTML=''})}
  dl.setAttribute('aria-label',x[3]+': '+w.s);
  dl.innerHTML='<div class="janh">'+IC+'<b>'+e(x[3])+': <span lang="'+l+'">'+e(w.s)+'</span></b><a href="'+e(u)+'" target="_blank" rel="noopener">'+e(x[6])+' ↗</a><button type="button" class="janx">'+e(x[7])+'</button></div><p class="jann">'+(h?'<strong>'+e(x[7+h])+'</strong> ':'')+e(fill(x[4],w))+'</p><iframe src="'+e(u)+'" title="'+e(w.s)+'" lang="'+l+'"></iframe>';
  if(dl.showModal)dl.showModal();else dl.setAttribute('open','')}
