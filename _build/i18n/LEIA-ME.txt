@@ -57,7 +57,9 @@ Fontes: tl, folheto da CBCP (Sínodo, 2021) e folhetos de paróquias; hr, Red mi
 uk, Deutsches Liturgisches Institut (folheto alemão-ucraniano, 2022) e ruscath.ru/liturgy/missa5.shtml.
 vi, Nghi thức Thánh Lễ em vigor no Vietnã (2005/2006: "Và ở cùng cha"); o Missal novo foi aprovado em 2025, mas até 02/01/2027 só se achou publicada a
 Instrução Geral: conferir de tempos em tempos e trocar as respostas quando entrar em vigor; ja, 新しい「ミサの式次第」(CBCJ, em vigor desde 27/11/2022);
-ko, 미사 통상문 (orderofmass.cbck.or.kr). No respostas.json só ficam as frases que mudam conforme o papel; as outras estão no tm.json.
+ko, 미사 통상문 (orderofmass.cbck.or.kr). Revisão de 02/01/2027: respostas conferidas em missale.cbck.or.kr (ko), mass2022wLM3.pdf da CBCJ (ja) e augustino.net / i-catholic.org (vi).
+Os textos dos santos (mass/saints) ainda não existem em tl/hr/uk/vi/ja/ko: o app mostra só a pintura e o título do dia, nunca o texto em inglês.
+No respostas.json só ficam as frases que mudam conforme o papel; as outras estão no tm.json.
 Nas leituras, conferir sempre se a frase traduzida do latim não repete a da Bíblia oficial do país; se repetir, reescrever.
 Por país nas outras línguas: js/mvar.js (Portugal, América Latina, Grã-Bretanha, Irlanda).
 
