@@ -70,12 +70,16 @@ def country(L, cc, tm, core, months):
     json.dump(out, open(os.path.join(ROOT, 'mass', 'reg', cc, L + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print(L, cc, 'dias do país', len(out), 'de', len(reg), 'faltam', [d for d in reg if d not in out][:20])
 
-COUNTRY = {'tl': ['PH']}   # língua: países com calendário próprio nela (ver também ON em js/reg.js)
+COUNTRY = {'tl': ['PH'], 'vi': ['VN'], 'ja': ['JP'], 'ko': ['KR']}   # língua: países com calendário próprio nela (ver também ON em js/reg.js)
 def build(L):
     tm = load_tm(L); core = la_core(); out = os.path.join(DATA, L)
     os.makedirs(out, exist_ok=True)
     for f in glob.glob(os.path.join(out, '*.json')): os.remove(f)
-    oc = sorted(of_core_ids())
+    oc = set(of_core_ids())
+    for cc in COUNTRY.get(L, []):   # blocos do core que só o calendário do país usa
+        for x in json.load(open(os.path.join(ROOT, 'mass', 'reg', cc, 'la.json'))).values():
+            for g in [x['r']] + (x['r'].get('alt') or []): oc |= {h for h in g['b'] if h in core}
+    oc = sorted(oc)
     def cb(h):   # orações próprias ('or-…', ver _build/oracoes.py): sem tradução completa, fica a caixa 'ver o Missal'
         b = tblock(core[h], L, tm)
         return tblock(core[core[h]['base']], L, tm) if h.startswith('or-') and any(r.get('lat') for i, r in b['rows']) else b

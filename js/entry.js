@@ -11,15 +11,18 @@ de:{mass:"Die Lesungen von heute",lectio:"Das Evangelium von heute",pad:"Die Kir
 pl:{mass:"Czytania na dziś",lectio:"Ewangelia na dziś",pad:"Ojcowie Kościoła o tej Ewangelii",ho:{LAU:"Laudesy",VES:"Nieszpory",COM:"Kompleta"},all:"Pokaż cały tekst",om:"Śledź całą Mszę, wers po wersie →",ol:"Przejdź dalej w Lectio divina →",oo:"Otwórz w czytniku, z łaciną →",own:"Tłumaczenie własne C2C, nieoficjalne.",off:"Tekst oficjalny:",R:"R."},
 tl:{mass:"Ang mga pagbasa ngayon",all:"Ipakita ang buong teksto",om:"Sundan ang buong Misa, linya bawat linya →",own:"Sariling salin ng C2C, hindi opisyal.",R:"T."},
 hr:{mass:"Današnja čitanja",all:"Prikaži cijeli tekst",om:"Pratite cijelu misu, redak po redak →",own:"Vlastiti prijevod C2C-a, nije služben.",R:"O."},
+vi:{mass:"Bài đọc hôm nay",all:"Xem toàn văn",om:"Theo dõi trọn Thánh Lễ, từng dòng một →",own:"Bản dịch riêng của C2C, không chính thức.",R:"Đ."},
+ja:{mass:"今日の朗読",all:"全文を表示",om:"ミサ全体を一行ずつ →",own:"C2Cによる非公式の翻訳です。",R:"答"},
+ko:{mass:"오늘의 독서",all:"전체 본문 보기",om:"미사 전체를 한 줄씩 따라가기 →",own:"C2C의 비공식 번역입니다.",R:"◎"},
 uk:{mass:"Читання на сьогодні",all:"Показати весь текст",om:"Стежити за всією Месою, рядок за рядком →",own:"Власний переклад C2C, неофіційний.",R:"В."}}[L];
 function iso(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
 function add(p,t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;p.appendChild(e);return e}
 function X(l,s){return window.C2CR&&C2CR.pt?C2CR.pt(l,s):s}
 var ds=[];for(var i=0;i<7;i++){var d=new Date();d.setHours(12);d.setDate(d.getDate()+i);ds.push(d)}
 var D0=iso(ds[0]),ms={};ds.forEach(function(d){ms[iso(d).slice(0,7)]=1});
-var RG=NR?Promise.resolve():new Promise(function(ok){if(window.C2CR)return ok();var j=document.createElement("script");j.src="/js/reg.js?v=b8de7f5d";j.onload=j.onerror=function(){ok()};document.head.appendChild(j)});
+var RG=NR?Promise.resolve():new Promise(function(ok){if(window.C2CR)return ok();var j=document.createElement("script");j.src="/js/reg.js?v=3e7f0dc1";j.onload=j.onerror=function(){ok()};document.head.appendChild(j)});
 /* a pintura da festa, acima dos cartões de hoje */
-var AG=new Promise(function(ok){if(window.C2CA)return ok();var j=document.createElement("script");j.src="/js/arte.js?v=37625c39";j.onload=j.onerror=function(){ok()};document.head.appendChild(j)});
+var AG=new Promise(function(ok){if(window.C2CA)return ok();var j=document.createElement("script");j.src="/js/arte.js?v=9af153c2";j.onload=j.onerror=function(){ok()};document.head.appendChild(j)});
 function art(x){AG.then(function(){if(!window.C2CA)return;var f=K==="office"?"EF":"OF",k=C2CA.id(D0,f,window.C2CR&&!NR&&K!=="office"&&C2CR.list(L).indexOf(C2CR.cc())>=0?C2CR.cc():""),e=document.getElementById("arte");if(!e){if(!k)return;e=document.createElement("section");e.id="arte";E.insertAdjacentElement("beforebegin",e)}C2CA.put(e,k,{l:L,date:ds[0].toLocaleDateString(LOC,{day:"numeric",month:"long"}),name:X(L,x[f][0]),txt:!NR&&L!=="tl"})})}
 var mem={};function get(u){if(!mem[u]){mem[u]=fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()});mem[u].catch(function(){delete mem[u]})}return mem[u]}
 /* --- texto de hoje --- */
@@ -27,7 +30,7 @@ var T0=document.createElement("section");T0.id="e-today";T0.className="wrap";T0.
 var W0=document.getElementById("entry-w");if(W0){var s0=document.createElement("section");s0.className="wrap e-nx";s0.hidden=true;T0.insertAdjacentElement("afterend",s0);var b0=add(s0,"div","e-box");W0.style.marginTop="0";W0.hidden=false;b0.appendChild(W0)}
 function pool(k,l,ids,own){var ym={};var core=0;ids.forEach(function(h){if(h.length>9)ym["20"+h.slice(0,2)+"-"+h.slice(2,4)]=1;else core=1});
  return Promise.all([own||{},k==="office"&&core?get("/office/data/"+l+"/core.json?v="+VO):{}].concat(Object.keys(ym).map(function(m){return get("/"+k+"/data/"+l+"/"+m+".json?v="+(k==="office"?VO:VM)).then(function(j){return j.blocks})}))).then(function(a){return Object.assign.apply(null,[{}].concat(a))})}
-var VM="ea90ab9c6c",VO="6b4dbf48dc",VL="aa40613ddc";
+var VM="c3c8662f84",VO="6b4dbf48dc",VL="aa40613ddc";
 function txt(l,r){return(r.s||[]).filter(function(g){return!g.r}).map(function(g){return X(l,g.t)}).join(" ")}
 function head(b,t,c,r){var h=add(b,"h3","e-th",t);if(r)add(h,"span","e-tr",r);return h}
 function fold(box){if(box.scrollHeight<1150)return;box.classList.add("fold");var b=add(box.parentNode,"button","e-more",U.all);b.type="button";box.insertAdjacentElement("afterend",b);b.onclick=function(){box.classList.remove("fold");b.remove()}}
@@ -57,7 +60,7 @@ var HR=null;function office(){var h=new Date().getHours();if(!HR)HR=h>=20||h<4?"
  foot(box,"/office/?hora="+HR+"&p="+L+"#"+D0,U.oo);T0.hidden=false;fold(t)})})}
 function today(g){return(K==="office"?office():K==="lectio"?lectio(g):mass(g)).catch(function(){T0.hidden=true})}
 /* --- hoje e os próximos dias --- */
-function go(){return Promise.all(Object.keys(ms).map(function(m){return get("/mass/cal/"+L+"/"+m+".json?v=1b211947").catch(function(){return{}})})).then(function(a){return RG.then(function(){return window.C2CR&&!NR&&K!=="office"?C2CR.load(L):{}}).then(function(g){
+function go(){return Promise.all(Object.keys(ms).map(function(m){return get("/mass/cal/"+L+"/"+m+".json?v=02e7f50f").catch(function(){return{}})})).then(function(a){return RG.then(function(){return window.C2CR&&!NR&&K!=="office"?C2CR.load(L):{}}).then(function(g){
 var c=Object.assign.apply(null,[{}].concat(a)),x;Object.keys(g||{}).forEach(function(d){if(c[d]&&g[d].c)c[d]=Object.assign({},c[d],{OF:g[d].c})});x=c[D0];if(!x)return;art(x);
 E.querySelectorAll(".e-n,.e-r").forEach(function(e){e.remove()});var u=document.getElementById("entry-week");if(u)u.textContent="";
 if(window.C2CR&&!NR&&K!=="office"&&!E.querySelector(".e-c")){var lb=document.createElement("label");lb.className="e-c";lb.style.cssText="display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 16px;font-size:16px";

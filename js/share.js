@@ -12,6 +12,9 @@ de:["Per WhatsApp senden","Diese Messe per WhatsApp senden","Messe","die Lesunge
 pl:["Wyślij przez WhatsApp","Wyślij tę Mszę przez WhatsApp","Msza","czytania, Ewangelia i cała Msza, wers po wersie"],
 tl:["Ibahagi sa WhatsApp","Ibahagi sa WhatsApp ang Misang ito","Misa","ang mga pagbasa, ang Ebanghelyo at ang buong Misa, linya por linya"],
 hr:["Pošalji WhatsAppom","Pošalji ovu misu preko WhatsAppa","Misa","čitanja, evanđelje i cijela misa, redak po redak"],
+vi:["Gửi qua WhatsApp","Gửi Thánh Lễ này qua WhatsApp","Thánh Lễ","các bài đọc, Tin Mừng và trọn Thánh Lễ, từng dòng một"],
+ja:["WhatsAppで送る","このミサをWhatsAppで送る","ミサ","朗読、福音、ミサ全体を一行ずつ"],
+ko:["WhatsApp으로 보내기","이 미사를 WhatsApp으로 보내기","미사","독서와 복음, 미사 전체를 한 줄씩"],
 uk:["Надіслати у WhatsApp","Надіслати цю Месу у WhatsApp","Меса","читання, Євангеліє і вся Меса, рядок за рядком"]};
 var LOC={en:"en-GB",pt:"pt-BR",tl:"fil"};
 function val(i){var e=D.getElementById(i);return e&&e.value||""}

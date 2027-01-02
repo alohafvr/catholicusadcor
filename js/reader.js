@@ -11,6 +11,9 @@ de:["Vorheriger Teil","Nächster Teil","Teile der Messe","Schrift und Farben","S
 pl:["Poprzednia część","Następna część","Części Mszy","Tekst i kolory","Wielkość liter","Zmniejsz litery","Powiększ litery","Tło","Automatyczne","Jasne","Ciemne","Wróć na górę"],
 tl:["Nakaraang bahagi","Susunod na bahagi","Mga bahagi ng Misa","Teksto at kulay","Laki ng titik","Paliitin ang titik","Palakihin ang titik","Likuran","Awtomatiko","Maliwanag","Madilim","Bumalik sa itaas"],
 hr:["Prethodni dio","Sljedeći dio","Dijelovi mise","Tekst i boje","Veličina slova","Smanji slova","Povećaj slova","Pozadina","Automatski","Svijetlo","Tamno","Natrag na vrh"],
+vi:["Phần trước","Phần sau","Các phần Thánh Lễ","Chữ và màu","Cỡ chữ","Giảm cỡ chữ","Tăng cỡ chữ","Nền","Tự động","Sáng","Tối","Lên đầu trang"],
+ja:["前の部分","次の部分","ミサの各部分","文字と色","文字の大きさ","文字を小さく","文字を大きく","背景","自動","明るい","暗い","上へ戻る"],
+ko:["이전 부분","다음 부분","미사의 부분","글자와 색","글자 크기","글자 작게","글자 크게","배경","자동","밝게","어둡게","맨 위로"],
 uk:["Попередня частина","Наступна частина","Частини Меси","Текст і кольори","Розмір літер","Зменшити літери","Збільшити літери","Тло","Автоматично","Світле","Темне","Угору"],
 la:["Pars prior","Pars sequens","Partes Missæ","Litteræ et colores","Magnitudo litterarum","Litteras minue","Litteras auge","Color paginæ","Sponte","Clarus","Obscurus","Ad summam paginam"],
 el:["Προηγούμενο μέρος","Επόμενο μέρος","Μέρη","Γράμματα και χρώματα","Μέγεθος γραμμάτων","Μικρότερα γράμματα","Μεγαλύτερα γράμματα","Φόντο","Αυτόματο","Φωτεινό","Σκούρο","Επιστροφή στην κορυφή"]};

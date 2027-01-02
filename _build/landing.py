@@ -39,6 +39,7 @@ def cal(l):
   while str(d+D.timedelta(1)) in days: d+=D.timedelta(1)
   return d
 UNTIL={l:cal(l) for l in('tl','hr','uk')}
+for l in('vi','ja','ko'): cal(l)   # línguas novas: a página não diz 'pronto até'
 MTL='Enero Pebrero Marso Abril Mayo Hunyo Hulyo Agosto Setyembre Oktubre Nobyembre Disyembre'.split()
 MHR='siječnja veljače ožujka travnja svibnja lipnja srpnja kolovoza rujna listopada studenoga prosinca'.split()
 utl=UNTIL['tl'];uhr=UNTIL['hr'];utl=f'ika-{utl.day} ng {MTL[utl.month-1]} {utl.year}';uhr=f'{uhr.day}. {MHR[uhr.month-1]} {uhr.year}.'
@@ -63,10 +64,10 @@ CSS='<style>.rsp{list-style:none;margin:6px 0 0;padding:0}.rsp li{display:grid;g
 ES=rd('es/misa-de-hoy/index.html')
 def part(s,a,b): i=s.index(a);return s[i:s.index(b,i)+len(b)]
 BASE={'es':'es/misa-de-hoy/index.html','pt':'pt/missa-diaria/index.html','en':'daily-mass/index.html'}
-ALL=[('en','/daily-mass/','English'),('pt','/pt/missa-diaria/','Português (Brasil)'),('es','/es/misa-de-hoy/','Español'),('it','/it/messa-del-giorno/','Italiano'),('fr','/fr/messe-du-jour/','Français'),('de','/de/messe-des-tages/','Deutsch'),('pl','/pl/msza-dnia/','Polski'),('tl','/tl/misa-ngayon/','Tagalog'),('hr','/hr/danasnja-misa/','Hrvatski'),('uk','/uk/mesa-sohodni/','Українська')]
+ALL=[('en','/daily-mass/','English'),('pt','/pt/missa-diaria/','Português (Brasil)'),('es','/es/misa-de-hoy/','Español'),('it','/it/messa-del-giorno/','Italiano'),('fr','/fr/messe-du-jour/','Français'),('de','/de/messe-des-tages/','Deutsch'),('pl','/pl/msza-dnia/','Polski'),('tl','/tl/misa-ngayon/','Tagalog'),('hr','/hr/danasnja-misa/','Hrvatski'),('uk','/uk/mesa-sohodni/','Українська'),('vi','/vi/thanh-le-hom-nay/','Tiếng Việt'),('ja','/ja/kyou-no-misa/','日本語'),('ko','/ko/oneul-misa/','한국어')]
 HL={'pt':'pt'}
 ALT=''.join(f'<link rel="alternate" hreflang="{HL.get(l,l)}" href="{S}{u}">\n' for l,u,_ in ALL)+f'<link rel="alternate" hreflang="x-default" href="{S}/daily-mass/">\n'
-LOC={'pt':'pt_BR','en':'en_US','es':'es_ES','tl':'tl_PH','hr':'hr_HR','uk':'uk_UA'}
+LOC={'pt':'pt_BR','en':'en_US','es':'es_ES','tl':'tl_PH','hr':'hr_HR','uk':'uk_UA','vi':'vi_VN','ja':'ja_JP','ko':'ko_KR'}
 def chips(v): return '<div style="display:flex;flex-wrap:wrap;gap:8px">'+''.join(f'<a href="{e(u)}" style="padding:8px 14px;border:1px solid #875B39;border-radius:999px;background:#fff;color:#2A1810;font-size:17px;line-height:1.2;text-decoration:none">{e(n)}</a>' for u,n in v)+'</div>'
 def page(path,l,x,head,foot,alt=''):
   url=S+path;s=ES;h=s[:s.index('<body>')]
@@ -80,6 +81,8 @@ def page(path,l,x,head,foot,alt=''):
   ld=[{"@context":"https://schema.org","@type":"WebPage","name":x['title'],"url":url,"description":x['desc'],"inLanguage":l,"isPartOf":{"@type":"WebSite","@id":S+"/#website","name":"Catholic to the Core","url":S+"/"}}]
   h=re.sub(r'<script type="application/ld\+json">.*?</script>',lambda m:'<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>',h)
   if l=='uk': h=h.replace('</head>','<style>.c2c h1,.c2c h2,.c2c .lbl{font-family:"EB Garamond",Georgia,serif;font-weight:600;text-transform:none;letter-spacing:0}</style></head>')
+  if l=='vi': h=h.replace('</head>','<style>.c2c h1,.c2c h2{line-height:1.3!important}</style></head>')
+  if l in('ja','ko'): h=h.replace('</head>','<style>.c2c h1,.c2c h2,.c2c h3,.c2c .lbl{font-family:"EB Garamond","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","AppleMyungjo","Nanum Myeongjo","Noto Serif KR",serif;font-weight:700;text-transform:none;letter-spacing:0}.c2c i,.c2c em,.c2c p,.c2c span{font-style:normal!important}'+('.c2c{word-break:keep-all;overflow-wrap:anywhere}' if l=='ko' else '')+'</style></head>')
   h=h.replace('</head>',CSS+'</head>')
   go=e(x['go'])
   b=f'''<body>
@@ -148,7 +151,26 @@ XUK=dict(title='Меса сьогодні українською: читання
  faqh='Запитання',faq=[('Це Божественна Літургія греко-католиків?','Ні. Українською тут подано Месу римського обряду, у звичайній формі. Божественна Літургія святого Йоана Золотоустого за календарем УГКЦ також є на C2C, але поки що грецькою та іншими мовами, без української.'),('Чи це офіційний переклад?','Ні. Українські тексти — це переклад C2C з латини. У церкві ви почуєте дещо інші слова. Його замінить офіційний переклад, коли це дозволить Церква.'),('Які дні готові?',f'Українською готовий кожен день до {uuk} Інші дні додаємо поступово.'),('Чи треба платити?','Ні. C2C безкоштовний і відкривається в браузері, без реєстрації.')],
  also=('Також на C2C (англійською):',[('/divine-office/','Lauds, Vespers and Compline for today',en),('/lectio-divina/','Today’s Gospel with the Fathers of the Church',en)]),ol='Іншими мовами:')
 NUK=dict(main='Головне меню',exp='Досліджуйте',about='Про C2C',contact='Контакт',nav=[('/mass/?form=OF&amp;p=uk','Меса сьогодні',0),('/divine-office/','Часослов',1),('/lectio-divina/','Lectio Divina',1),('/rites/','Обряди',1),('/contact/','Контакт',1)])
-for l,u,x,n in(('tl','/tl/misa-ngayon/',XTL,NTL),('hr','/hr/danasnja-misa/',XHR,NHR),('uk','/uk/mesa-sohodni/',XUK,NUK)):
+# --- vietnamita, japonês e coreano
+XVI=dict(title='Thánh Lễ hôm nay: bài đọc và Tin Mừng trong ngày · C2C',desc='Miễn phí, trên điện thoại: Thánh Lễ hôm nay bằng tiếng Việt, từng dòng một, với các bài đọc, Tin Mừng trong ngày và bản dịch sang ngôn ngữ khác.',kick='Thánh Lễ hằng ngày · Tiếng Việt',h1='Thánh Lễ hôm nay bằng tiếng Việt',lead='Dù ở nơi đâu, bạn vẫn luôn ở nhà: một Hội Thánh, một đức tin',go='/mass/?form=OF&p=vi',btn='Mở Thánh Lễ hôm nay →',today='Hôm nay',of='Hình thức thông thường →',next='Những ngày tới',
+ secs=[('Bạn đang sống ở nước ngoài?',P('Bạn có thể theo dõi Thánh Lễ bằng ngôn ngữ của nước bạn đang sống, với bản dịch tiếng Việt dưới mỗi dòng. Hãy chọn ngôn ngữ của Thánh Lễ:')+chips([(g('en','vi'),'Tiếng Anh + tiếng Việt'),(g('ja','vi'),'Tiếng Nhật + tiếng Việt'),(g('ko','vi'),'Tiếng Hàn + tiếng Việt'),(g('de','vi'),'Tiếng Đức + tiếng Việt'),(g('fr','vi'),'Tiếng Pháp + tiếng Việt'),(g('pl','vi'),'Tiếng Ba Lan + tiếng Việt')])),
+  ('Trọn Thánh Lễ, không chỉ các bài đọc',P('Trước mắt bạn là từng dòng của Thánh Lễ, từ dấu thánh giá đến lời chúc bình an ra về, cùng với trọn các bài đọc trong ngày. Xin tắt chuông điện thoại trước Thánh Lễ.'))],
+ faqh='Câu hỏi',faq=[('Đây có phải là bản dịch chính thức không?','Không. Các câu thưa của cộng đoàn theo cách đọc đang dùng tại Việt Nam, nhưng các bài đọc và nhiều lời nguyện là bản dịch của C2C từ tiếng Latinh. Ở nhà thờ, bạn sẽ nghe những lời hơi khác. Bản chính thức sẽ thay thế khi Hội Thánh cho phép.'),('Những ngày nào đã có?','Tiếng Việt mới được thêm vào và chúng tôi đang bổ sung dần từng ngày. Ngày nào chưa có, trang Thánh Lễ sẽ báo cho bạn biết.'),('Lịch phụng vụ là của nước nào?','Ứng dụng gợi ý quốc gia theo múi giờ của thiết bị, và bạn có thể đổi trên trang Thánh Lễ. Lịch Việt Nam mừng lễ Hiển Linh, lễ Thăng Thiên và lễ Mình Máu Thánh Chúa vào Chúa Nhật; các lễ riêng của Việt Nam chưa được thêm vào.'),('Có phải trả tiền không?','Không. C2C miễn phí và mở ngay trong trình duyệt, không cần đăng ký.')],
+ also=('Cũng có trên C2C (tiếng Anh):',[('/divine-office/','Lauds, Vespers and Compline for today',en),('/lectio-divina/','Today’s Gospel with the Fathers of the Church',en)]),ol='Ngôn ngữ khác:')
+NVI=dict(main='Trình đơn chính',exp='Khám phá',about='Giới thiệu C2C',contact='Liên hệ',nav=[('/mass/?form=OF&amp;p=vi','Thánh Lễ hôm nay',0),('/divine-office/','Kinh Phụng Vụ',1),('/lectio-divina/','Lectio Divina',1),('/rites/','Các nghi lễ',1),('/contact/','Liên hệ',1)])
+XJA=dict(title='今日のミサ：朗読と福音 · C2C',desc='無料でスマートフォンから。今日のミサを日本語で一行ずつ、その日の朗読と福音、ほかの言語の翻訳とともに。',kick='毎日のミサ · 日本語',h1='今日のミサを日本語で',lead='どこにいても、あなたの家がある。一つの教会、一つの信仰',go='/mass/?form=OF&p=ja',btn='今日のミサを開く →',today='今日',of='通常形式 →',next='これからの日々',
+ secs=[('日本で外国語のミサに、または海外でミサにあずかる方へ',P('ミサのことばの一行ごとに、日本語の訳を下に表示できます。ミサの言語を選んでください。')+chips([(g('en','ja'),'英語＋日本語'),(g('pt','ja'),'ポルトガル語＋日本語'),(g('es','ja'),'スペイン語＋日本語'),(g('tl','ja'),'タガログ語＋日本語'),(g('vi','ja'),'ベトナム語＋日本語'),(g('it','ja'),'イタリア語＋日本語')])),
+  ('朗読だけでなく、ミサ全体を',P('十字架のしるしから派遣まで、ミサのすべての行と、その日の朗読の全文が表示されます。ミサの前に、携帯電話の音をお切りください。'))],
+ faqh='よくある質問',faq=[('公式の翻訳ですか。','いいえ。会衆の応答は日本の教会で用いられていることばに従っていますが、朗読と多くの祈りはC2Cがラテン語から訳したものです。教会で聞くことばとは少し異なります。教会の許可が得られれば、公式の訳に替えます。'),('どの日が用意されていますか。','日本語は加わったばかりで、少しずつ日を増やしています。まだない日は、ミサのページでお知らせします。'),('どの国の典礼暦ですか。','端末の時間帯から国を推定し、ミサのページで変更できます。日本の暦では、主の公現、主の昇天、キリストの聖体を主日に祝います。日本固有の祝日・記念日はまだ含まれていません。'),('料金はかかりますか。','いいえ。C2Cは無料で、登録なしにブラウザで開けます。')],
+ also=('C2Cのほかのページ（英語）：',[('/divine-office/','Lauds, Vespers and Compline for today',en),('/lectio-divina/','Today’s Gospel with the Fathers of the Church',en)]),ol='ほかの言語：')
+NJA=dict(main='メインメニュー',exp='見る',about='C2Cについて',contact='お問い合わせ',nav=[('/mass/?form=OF&amp;p=ja','今日のミサ',0),('/divine-office/','教会の祈り',1),('/lectio-divina/','Lectio Divina',1),('/rites/','典礼様式',1),('/contact/','お問い合わせ',1)])
+XKO=dict(title='오늘의 미사: 독서와 복음 · C2C',desc='휴대 전화에서 무료로. 오늘의 미사를 한국어로 한 줄씩, 그날의 독서와 복음, 다른 언어 번역과 함께 따라가세요.',kick='매일 미사 · 한국어',h1='한국어로 드리는 오늘의 미사',lead='어디에 있든 당신은 언제나 집에 있습니다. 하나인 교회, 하나인 신앙',go='/mass/?form=OF&p=ko',btn='오늘의 미사 열기 →',today='오늘',of='통상 양식 →',next='다가오는 날들',
+ secs=[('외국에 살고 계신가요?',P('지금 사는 나라의 언어로 미사를 따라가면서, 줄마다 아래에 한국어 번역을 볼 수 있습니다. 미사의 언어를 고르세요.')+chips([(g('en','ko'),'영어 + 한국어'),(g('ja','ko'),'일본어 + 한국어'),(g('vi','ko'),'베트남어 + 한국어'),(g('de','ko'),'독일어 + 한국어'),(g('es','ko'),'스페인어 + 한국어'),(g('pt','ko'),'포르투갈어 + 한국어')])),
+  ('독서만이 아니라 미사 전체를',P('십자 성호부터 파견까지 미사의 모든 줄이 그날 독서 전문과 함께 나옵니다. 미사 전에 휴대 전화를 무음으로 해 주십시오.'))],
+ faqh='자주 묻는 질문',faq=[('공식 번역인가요?','아닙니다. 교우들의 응답은 한국 교회에서 쓰는 말을 따르지만, 독서와 많은 기도는 C2C가 라틴어에서 옮긴 것입니다. 성당에서 듣는 말과 조금 다릅니다. 교회가 허락하면 공식 번역으로 바꾸겠습니다.'),('어느 날이 준비되어 있나요?','한국어는 이제 막 더해졌으며, 날마다 조금씩 늘려 가고 있습니다. 아직 없는 날은 미사 페이지에서 알려 드립니다.'),('어느 나라의 전례력인가요?','기기의 시간대로 나라를 제안하며, 미사 페이지에서 바꿀 수 있습니다. 한국 전례력에서는 주님 공현, 주님 승천, 성체 성혈 대축일을 주일에 지냅니다. 한국 고유 축일은 아직 들어 있지 않습니다.'),('돈을 내야 하나요?','아닙니다. C2C는 무료이며 가입 없이 브라우저에서 열립니다.')],
+ also=('C2C의 다른 페이지(영어):',[('/divine-office/','Lauds, Vespers and Compline for today',en),('/lectio-divina/','Today’s Gospel with the Fathers of the Church',en)]),ol='다른 언어:')
+NKO=dict(main='주 메뉴',exp='둘러보기',about='C2C 소개',contact='연락처',nav=[('/mass/?form=OF&amp;p=ko','오늘의 미사',0),('/divine-office/','성무일도',1),('/lectio-divina/','Lectio Divina',1),('/rites/','예법',1),('/contact/','연락처',1)])
+for l,u,x,n in(('tl','/tl/misa-ngayon/',XTL,NTL),('hr','/hr/danasnja-misa/',XHR,NHR),('uk','/uk/mesa-sohodni/',XUK,NUK),('vi','/vi/thanh-le-hom-nay/',XVI,NVI),('ja','/ja/kyou-no-misa/',XJA,NJA),('ko','/ko/oneul-misa/',XKO,NKO)):
   page(u,l,x,*hf(l,u,n),alt=ALT)
   wr(f'{l}/index.html',f'<!DOCTYPE html>\n<html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(x["h1"])} · C2C</title><link rel="canonical" href="{S}{u}"><meta http-equiv="refresh" content="0;url={u}"></head><body><p><a href="{u}">{e(x["h1"])} →</a></p></body></html>\n')
 # --- /s/<língua>/: prévia do WhatsApp na língua certa, e segue para a Missa
@@ -161,12 +183,14 @@ for l,u,_ in ALL:
 <script>location.replace("/mass/"+(location.search||"?form=OF&p={l}")+location.hash)</script></head><body style="background:#FBF5EC;font-family:Georgia,serif;padding:24px"><p><a href="/mass/?form=OF&amp;p={l}">{t} →</a></p></body></html>
 ''')
 # --- ligações nas páginas que já existem
-FILES=['index.html','pt/index.html']+[u.strip('/')+'/index.html' for l,u,_ in ALL if l not in('tl','hr','uk')]
+FILES=['index.html','pt/index.html']+[u.strip('/')+'/index.html' for l,u,_ in ALL if l not in('tl','hr','uk','vi','ja','ko')]
 PL={'en':[('/polish-mass-in-english/','Polish Mass with English translation')],'pt':[('/pt/missa-em-alemao/','Missa em alemão com tradução')],'es':[('/es/misa-en-ingles/','Misa en inglés con traducción')]}
 for f in FILES:
   s=rd(f);l=re.search(r'<html lang="(..)',s)[1]
   if 'href="/uk/mesa-sohodni/"' not in s: s=re.sub(r'(<a href="/hr/danasnja-misa/" hreflang="hr" lang="hr"([^>]*)>Hrvatski(: Današnja misa)?</a>)',lambda m:m[1]+f'<a href="/uk/mesa-sohodni/" hreflang="uk" lang="uk"{m[2]}>Українська'+(': Меса сьогодні' if m[3] else '')+'</a>',s)
-  for c,u in(('tl','/tl/misa-ngayon/'),('hr','/hr/danasnja-misa/'),('uk','/uk/mesa-sohodni/')):
+  for a,c,u,n,t in(('uk','vi','/vi/thanh-le-hom-nay/','Tiếng Việt','Thánh Lễ hôm nay'),('vi','ja','/ja/kyou-no-misa/','日本語','今日のミサ'),('ja','ko','/ko/oneul-misa/','한국어','오늘의 미사')):
+    if f'lang="{c}"' not in s: s=re.sub(rf'(<a href="/{a}/[^"]*" hreflang="{a}" lang="{a}"([^>]*)>[^<:]*(:[^<]*)?</a>)',lambda m:m[1]+f'<a href="{u}" hreflang="{c}" lang="{c}"{m[2]}>{n}'+(f': {t}' if m[3] else '')+'</a>',s)
+  for c,u in(('tl','/tl/misa-ngayon/'),('hr','/hr/danasnja-misa/'),('uk','/uk/mesa-sohodni/'),('vi','/vi/thanh-le-hom-nay/'),('ja','/ja/kyou-no-misa/'),('ko','/ko/oneul-misa/')):
     s=s.replace(f'href="/mass/?form=OF&amp;p={c}" hreflang="{c}"',f'href="{u}" hreflang="{c}"')
     if f not in('index.html','pt/index.html') and f'rel="alternate" hreflang="{c}"' not in s: s=s.replace('<link rel="alternate" hreflang="x-default"',f'<link rel="alternate" hreflang="{c}" href="{S}{u}">\n<link rel="alternate" hreflang="x-default"',1)
   s=re.sub(r'/js/entry\.js\?v=\w+','/js/entry.js?v='+EV,s)
@@ -179,7 +203,7 @@ s=rd('mass/index.html')
 if '/js/share.js' not in s: s=s.replace('<footer><div class="wrap" id="foot">','<script src="/js/share.js?v=4"></script>\n<footer><div class="wrap" id="foot">',1);wr('./mass/index.html',s)
 # --- sitemap
 s=rd('sitemap.xml')
-for u,p in[('/tl/misa-ngayon/','0.8'),('/hr/danasnja-misa/','0.8'),('/uk/mesa-sohodni/','0.8')]+[(p,'0.8') for p,_,_ in PAIR]:
+for u,p in[(f'/{x}/','0.8') for x in('tl/misa-ngayon','hr/danasnja-misa','uk/mesa-sohodni','vi/thanh-le-hom-nay','ja/kyou-no-misa','ko/oneul-misa')]+[(p,'0.8') for p,_,_ in PAIR]:
   s=re.sub(rf'<url><loc>{re.escape(S+u)}</loc>.*?</url>\n?','',s,flags=re.S)
   s=s.replace('</urlset>',f'<url><loc>{S}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n</urlset>')
 wr('./sitemap.xml',s);print('pronto até',UNTIL)

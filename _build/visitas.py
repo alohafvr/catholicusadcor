@@ -1,7 +1,7 @@
 # Põe em todas as páginas o js/visitas.js (estatística de visitas, invisível) e o link de privacidade no rodapé.
 # Roda dentro do ver.py; pode repetir à vontade. Páginas de redirecionamento ficam de fora.
 import glob,hashlib,re
-LB={'en':'Privacy','pt':'Privacidade','es':'Privacidad','it':'Privacy','fr':'Confidentialité','de':'Datenschutz','pl':'Prywatność','tl':'Privacy','hr':'Privatnost','uk':'Конфіденційність'}
+LB={'en':'Privacy','pt':'Privacidade','es':'Privacidad','it':'Privacy','fr':'Confidentialité','de':'Datenschutz','pl':'Prywatność','tl':'Privacy','hr':'Privatnost','uk':'Конфіденційність','vi':'Quyền riêng tư','ja':'プライバシー','ko':'개인정보'}
 APP='<footer><div class="wrap" id="foot"></div></footer>'
 APN='<footer><div class="wrap" id="foot"></div><div class="wrap" style="margin-top:12px"><a id="pv" href="/privacy/">Privacy</a></div></footer>'
 def run():

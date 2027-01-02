@@ -5,7 +5,7 @@ import json, os, re, glob, datetime as dt
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 DATA = os.path.join(ROOT, 'mass', 'data')
 HERE = os.path.dirname(os.path.abspath(__file__))
-LANGS = ('tl', 'hr', 'uk')
+LANGS = ('tl', 'hr', 'uk', 'vi', 'ja', 'ko')
 
 BOOKS = {  # latim: (tagalo, croata)
 'Genesis':('Genesis','Postanak'),'Exodus':('Exodo','Izlazak'),'Leviticus':('Levitico','Levitski zakonik'),'Numeri':('Mga Bilang','Brojevi'),
@@ -41,11 +41,15 @@ UK = {  # nomes dos livros em ucraniano (uso católico)
 '1 Ioannis':'1 Йоана','2 Ioannis':'2 Йоана','3 Ioannis':'3 Йоана','Iudæ':'Юди','Apocalypsis':'Одкровення',
 }
 assert set(UK) == set(BOOKS)
+# vietnamita, japonês e coreano (uso católico), na mesma ordem de UK
+MORE = {'vi': dict(zip(UK, 'Sáng Thế|Xuất Hành|Lêvi|Dân Số|Đệ Nhị Luật|Giôsuê|Thủ Lãnh|Rút|1 Samuen|2 Samuen|1 Các Vua|2 Các Vua|1 Sử Biên|2 Sử Biên|Étra|Nơkhemia|Tôbia|Giuđitha|Étte|1 Macabê|2 Macabê|Gióp|Thánh Vịnh|Châm Ngôn|Giảng Viên|Diễm Ca|Khôn Ngoan|Huấn Ca|Isaia|Giêrêmia|Ai Ca|Barúc|Êdêkien|Đanien|Hôsê|Giôen|Amốt|Ôvađia|Giôna|Mikha|Nakhum|Khabacúc|Xôphônia|Khácgai|Dacaria|Malakhi|Mátthêu|Máccô|Luca|Gioan|Công vụ Tông Đồ|Rôma|1 Côrintô|2 Côrintô|Galát|Êphêsô|Philípphê|Côlôsê|1 Thêxalônica|2 Thêxalônica|1 Timôthê|2 Timôthê|Titô|Philêmon|Do Thái|Giacôbê|1 Phêrô|2 Phêrô|1 Gioan|2 Gioan|3 Gioan|Giuđa|Khải Huyền'.split('|'))),
+'ja': dict(zip(UK, '創世記|出エジプト記|レビ記|民数記|申命記|ヨシュア記|士師記|ルツ記|サムエル記上|サムエル記下|列王記上|列王記下|歴代誌上|歴代誌下|エズラ記|ネヘミヤ記|トビト記|ユディト記|エステル記|マカバイ記一|マカバイ記二|ヨブ記|詩編|箴言|コヘレトの言葉|雅歌|知恵の書|シラ書|イザヤ書|エレミヤ書|哀歌|バルク書|エゼキエル書|ダニエル書|ホセア書|ヨエル書|アモス書|オバデヤ書|ヨナ書|ミカ書|ナホム書|ハバクク書|ゼファニヤ書|ハガイ書|ゼカリヤ書|マラキ書|マタイ|マルコ|ルカ|ヨハネ|使徒言行録|ローマ|一コリント|二コリント|ガラテヤ|エフェソ|フィリピ|コロサイ|一テサロニケ|二テサロニケ|一テモテ|二テモテ|テトス|フィレモン|ヘブライ|ヤコブ|一ペトロ|二ペトロ|一ヨハネ|二ヨハネ|三ヨハネ|ユダ|黙示録'.split('|'))),
+'ko': dict(zip(UK, '창세기|탈출기|레위기|민수기|신명기|여호수아기|판관기|룻기|사무엘기 상권|사무엘기 하권|열왕기 상권|열왕기 하권|역대기 상권|역대기 하권|에즈라기|느헤미야기|토빗기|유딧기|에스테르기|마카베오기 상권|마카베오기 하권|욥기|시편|잠언|코헬렛|아가|지혜서|집회서|이사야서|예레미야서|애가|바룩서|에제키엘서|다니엘서|호세아서|요엘서|아모스서|오바드야서|요나서|미카서|나훔서|하바쿡서|스바니야서|하까이서|즈카르야서|말라키서|마태오|마르코|루카|요한|사도행전|로마서|1 코린토|2 코린토|갈라티아서|에페소서|필리피서|콜로새서|1 테살로니카|2 테살로니카|1 티모테오|2 티모테오|티토서|필레몬서|히브리서|야고보서|1 베드로|2 베드로|1 요한|2 요한|3 요한|유다서|묵시록'.split('|')))}
 _BK = sorted(BOOKS, key=len, reverse=True)
-LECT = {'tl': 'Leksiyonaryo', 'hr': 'Lekcionar', 'uk': 'Лекціонарій'}
+LECT = {'tl': 'Leksiyonaryo', 'hr': 'Lekcionar', 'uk': 'Лекціонарій', 'vi': 'Sách Bài Đọc', 'ja': '朗読聖書', 'ko': '미사 독서'}
 def ref(s, L):
     """'1 Ioannis 2, 3-11' -> '1 Juan 2, 3-11'; None se não for referência."""
-    name = (lambda b: UK[b]) if L == 'uk' else (lambda b: BOOKS[b][0 if L == 'tl' else 1])
+    name = (lambda b: MORE[L][b]) if L in MORE else (lambda b: UK[b]) if L == 'uk' else (lambda b: BOOKS[b][0 if L == 'tl' else 1])
     for b in _BK:
         if s == b or re.match(re.escape(b) + r' (C,)?\d', s):   # nome do livro seguido de número; 'Sapientia laudabit...' é texto
             return name(b) + s[len(b):]

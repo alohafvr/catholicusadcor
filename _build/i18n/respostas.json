@@ -58,5 +58,10 @@
   "P|Corpus Christi.": "Тіло Христа.",
   "P|Ite, missa est.": "Ідіть з миром Христовим.",
   "P|Ite, missa est, allelúia, allelúia.": "Ідіть з миром Христовим, алилуя, алилуя."
+ },
+ "ja": {
+  "P|Verbum Dómini.": "主のみことば。",
+  "A|Kýrie, eléison.": "主よ、いつくしみをわたしたちに。",
+  "A|Christe, eléison.": "キリスト、いつくしみをわたしたちに。"
  }
 }

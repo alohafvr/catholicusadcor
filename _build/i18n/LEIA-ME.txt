@@ -1,15 +1,16 @@
-C2C — Missa (forma ordinária) em tagalo (tl) e croata (hr)
+C2C — Missa (forma ordinária) em tagalo (tl), croata (hr), ucraniano (uk), vietnamita (vi), japonês (ja) e coreano (ko)
 ==========================================================
 
 Tradução própria do C2C, a partir do latim (Vulgata Clementina e Missal Romano),
 não oficial, até chegar a licença da CBCP (Filipinas), do HILP (Croácia) e da Conferência dos Bispos da Ucrânia (rito latino).
-Só a forma ordinária. O app esconde tl/hr/uk na forma extraordinária e no rito bizantino.
+Só a forma ordinária. O app esconde tl/hr/uk/vi/ja/ko na forma extraordinária e no rito bizantino.
 
 Arquivos
 - lib.py      regras comuns: nomes dos livros bíblicos (BOOKS), linha "Lectionarium", leitura dos dados em latim
 - tl/tm.json  memória de tradução do tagalo  {texto latino: tradução}
 - hr/tm.json  memória de tradução do croata
 - uk/tm.json  memória de tradução do ucraniano (nomes dos livros em lib.py, UK)
+- vi, ja, ko/tm.json  vietnamita, japonês, coreano (desde 02/01/2027; livros em lib.py, MORE)
 - */ready.json dias que já estão completos (o build só publica dia 100 % traduzido)
 - */todo.json  lista gerada pelo todo.py (índices usados pelo add.py)
 
@@ -39,6 +40,12 @@ Croata: Gospodin, Bog, Isus Krist, Duh Sveti, Djevica Marija, sveti Josip; "Psal
 Ucraniano: Господь, Бог, Ісус Христос, Святий Дух, Діва Марія, святий Йосиф; Матей, Марко, Лука, Йоан; "Меса", "Євангеліє", "священник";
   "Ти/Твій" com maiúscula para Deus; Адвент, Різдвяний період, Звичайний період, Великий піст, Пасхальний період;
   "Понеділок 1-го тижня Звичайного періоду", "2-га Неділя Звичайного періоду"; Урочистість / Свято / Спогад / необов’язковий спогад.
+Vietnamita: Thiên Chúa, Chúa Cha, Đức Giêsu / Chúa Giêsu Kitô, Chúa Thánh Thần (Thần Khí na Escritura), Đức Trinh Nữ Maria, thánh Giuse; "Thánh Vịnh", "Tin Mừng",
+  "Thánh Lễ"; Mùa Vọng, Mùa Giáng Sinh, Mùa Thường Niên, Mùa Chay, Mùa Phục Sinh; Lễ trọng / Lễ kính / Lễ nhớ / tuỳ chọn.
+Japonês: 神, 主, 父, 御子 ou 子, 聖霊 (霊 na Escritura), おとめマリア, 聖ヨセフ; 詩編, 福音, ミサ; あなた para Deus; 待降節, 降誕節, 年間, 四旬節, 復活節; 祭日 / 祝日 / 記念日 / 任意.
+  Estilo である na narração e nas cartas; です/ます nas orações. Sem espaço entre frases.
+Coreano: 하느님, 주님, 아버지, 성자 ou 아드님, 성령, 동정 마리아, 성 요셉; 시편, 복음, 미사; 대림/성탄/연중/사순/부활 시기; 대축일 / 축일 / 기념일 / 선택.
+  Estilo -나이다/-소서 nas orações; -습니다 nas cartas; -다 na narração.
 Nunca copiar traduções oficiais (Bíblias, lecionários, missais): traduzir sempre do latim.
 Exceção (pedido de 02/01/2027): respostas curtas do povo e deixas do sacerdote, que seguem o uso de cada país.
 
@@ -48,7 +55,15 @@ de tradução (tm.json), então os lotes novos já saem certos. Não trocar essa
 Confiteor, Glória e Credo continuam em tradução própria, até chegarem as licenças.
 Fontes: tl, folheto da CBCP (Sínodo, 2021) e folhetos de paróquias; hr, Red mise (ddoworks.com, svetipetar.com, vjeronauk.net);
 uk, Deutsches Liturgisches Institut (folheto alemão-ucraniano, 2022) e ruscath.ru/liturgy/missa5.shtml.
+vi, Nghi thức Thánh Lễ em vigor no Vietnã (2005/2006: "Và ở cùng cha"); o Missal novo foi aprovado em 2025, mas até 02/01/2027 só se achou publicada a
+Instrução Geral: conferir de tempos em tempos e trocar as respostas quando entrar em vigor; ja, 新しい「ミサの式次第」(CBCJ, em vigor desde 27/11/2022);
+ko, 미사 통상문 (orderofmass.cbck.or.kr). No respostas.json só ficam as frases que mudam conforme o papel; as outras estão no tm.json.
+Nas leituras, conferir sempre se a frase traduzida do latim não repete a da Bíblia oficial do país; se repetir, reescrever.
 Por país nas outras línguas: js/mvar.js (Portugal, América Latina, Grã-Bretanha, Irlanda).
+
+Calendários do Vietnã, Japão e Coreia (mass/reg/VN, JP, KR)
+Geral, com Epifania, Ascensão e Corpus Christi no domingo. As festas próprias de cada país ainda não entraram.
+Primeiro traduzir os dias do calendário do país da língua (o build.py mostra os que faltam), depois os do calendário geral.
 
 Anúncio da Páscoa (Noveritis)
 O _build/feasts.py põe nas páginas da Epifania o anúncio das festas móveis, a partir do _build/pascha.py (latim do Pontifical
