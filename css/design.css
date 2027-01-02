@@ -5,7 +5,7 @@
 :root[data-theme=dark]{--pv:#35211A;--pvl:#F08A8F}
 
 /* --- cabeçalho único: faixa da cor do dia, logo liso, menu --- */
-html body header.top,html body .c2c .hd{background:#670009;border:0;border-top:7px solid var(--lit)}
+html body header.top,html body .c2c .hd{background:#2A1810;border:0;border-top:7px solid var(--lit)}
 html body header.top .wrap,html body .c2c .hd .wrap{max-width:1200px;min-height:60px;padding-top:6px;padding-bottom:6px}
 html body header.top img{height:46px;width:67px}
 html body .c2c .hd .brand{gap:12px;min-height:44px}
