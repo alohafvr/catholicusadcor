@@ -37,10 +37,19 @@ es419:{
 "¿Creéis en Dios, Padre todopoderoso, creador del cielo y de la tierra?":"¿Creen ustedes en Dios, Padre todopoderoso, creador del cielo y de la tierra?",
 "¿Creéis en Jesucristo, su único Hijo, nuestro Señor, que nació de la Virgen María, padeció y fue sepultado, resucitó de entre los muertos y está sentado a la derecha del Padre?":"¿Creen ustedes en Jesucristo, su único Hijo, nuestro Señor, que nació de la Virgen María, padeció y fue sepultado, resucitó de entre los muertos y está sentado a la derecha del Padre?",
 "¿Creéis en el Espíritu Santo, en la santa Iglesia católica, en la comunión de los santos, en el perdón de los pecados, en la resurrección de la carne y en la vida eterna?":"¿Creen ustedes en el Espíritu Santo, en la santa Iglesia católica, en la comunión de los santos, en el perdón de los pecados, en la resurrección de la carne y en la vida eterna?",
-"Podéis ir en paz.":"Pueden ir en paz."}};
+"Podéis ir en paz.":"Pueden ir en paz."},
+/* oração dos fiéis na Grã-Bretanha e na Irlanda */
+enGB:{"Lord, hear our prayer.":"Lord, graciously hear us."},
+enIE:{"Lord, hear our prayer.":"Lord, graciously hear us."}};
 function tv(l,s){return window.C2CR&&C2CR.pt?C2CR.pt(l,tv0(l,s)):tv0(l,s)}
 function tv0(l,s){var v=window.C2CR?C2CR.vr(l):"";if(!v)return s;var m=M[l+v];if(m&&m[s])return m[s];
- if(l==="pt"&&s.indexOf("Proclamação do Evangelho de Jesus Cristo ✠ segundo ")===0)return s.replace("Proclamação do Evangelho de Jesus Cristo ✠ segundo ","Evangelho de Nosso Senhor Jesus Cristo ✠ segundo São ");return s}
+ if(l==="pt"&&s.indexOf("Proclamação do Evangelho de Jesus Cristo ✠ segundo ")===0)return s.replace("Proclamação do Evangelho de Jesus Cristo ✠ segundo ","Evangelho de Nosso Senhor Jesus Cristo ✠ segundo São ");
+ if(l==="es"&&/^(MX|US)$/.test(C2CR.cc()))return s.replace("✠ Lectura del santo Evangelio según san ","✠ Del santo Evangelio según san ");return s}
+/* Irlanda: quarta aclamação, própria do país */
+function ie(l,p,t){if(l!=="en"||!window.C2CR||C2CR.vr("en")!=="IE"||!p.has(21))return;
+ var x=function(w,s){return{k:"txt",w:w,c:"m4",s:[{t:s,r:false}]}},r=p.get(18);
+ if(r)p.set(18,Object.assign({},r,{t:r.t.replace("one of three","one of four")}));
+ p.set(22,{k:"tab",c:"m4",t:"My Lord and my God",l:"Acclamation"});p.set(29,x("P","The mystery of faith."));p.set(30,x("A","My Lord and my God."));[22,29,30].forEach(function(i){t.delete(i)})}
 /* roteiro das Orações eucarísticas II, III e IV, em palavras do C2C */
 var Q={
 pt:{h:"O sacerdote louva o Pai pela história da salvação: a criação, os profetas e a vinda de Jesus.",e:"Com as mãos sobre o pão e o vinho, o sacerdote pede ao Pai que envie o Espírito Santo.",a:"O sacerdote recorda a morte e a ressurreição do Senhor e oferece o sacrifício.",u:"Pede que o Espírito Santo reúna num só corpo os que vão comungar.",i:"Reza pela Igreja, pelo Papa e pelo Bispo.",m:"Reza pelos falecidos.",s:"Pede que cheguemos ao céu com a Virgem Maria, São José e todos os santos."},
@@ -65,4 +74,4 @@ function br(l){return l==="pt"&&!(window.C2CR&&C2CR.vr("pt"))}
 function cue(l,t,w){var q=Q[l]||Q.en,out=[];O[t][w].split("").forEach(function(k){out.push([k,q[k],br(l)?(B[t][k]||""):""])});return out}
 /* Missa vespertina */
 var E={pt:["Vai à Missa hoje à tarde ou à noite?","A Missa de sábado à tarde já é a do domingo.","Na véspera, a Missa da tarde já é a da solenidade.","Abrir"],en:["Going to Mass this evening?","Saturday evening Mass is already the Sunday Mass.","On the eve, the evening Mass is already that of the solemnity.","Open"],es:["¿Vas a Misa esta tarde?","La Misa del sábado por la tarde ya es la del domingo.","En la víspera, la Misa de la tarde ya es la de la solemnidad.","Abrir"],it:["Vai a Messa stasera?","La Messa del sabato sera è già quella della domenica.","Alla vigilia, la Messa della sera è già quella della solennità.","Apri"],fr:["Vous allez à la messe ce soir ?","La messe du samedi soir est déjà celle du dimanche.","La veille, la messe du soir est déjà celle de la solennité.","Ouvrir"],de:["Gehst du heute Abend zur Messe?","Die Messe am Samstagabend ist schon die Sonntagsmesse.","Am Vorabend ist die Abendmesse schon die des Hochfestes.","Öffnen"],pl:["Idziesz na Mszę dziś wieczorem?","Msza w sobotę wieczorem jest już Mszą niedzielną.","W wigilię Msza wieczorna jest już Mszą uroczystości.","Otwórz"],tl:["Magsisimba ka ba ngayong hapon o gabi?","Ang Misa sa Sabado ng hapon ay Misa na ng Linggo.","Sa bisperas, ang Misa sa hapon ay Misa na ng dakilang kapistahan.","Buksan"],hr:["Idete li na misu večeras?","Subotnja večernja misa već je nedjeljna misa.","Uoči svetkovine večernja je misa već misa svetkovine.","Otvori"],uk:["Ідете на Месу сьогодні ввечері?","Суботня вечірня Меса — це вже недільна Меса.","Напередодні вечірня Меса — це вже Меса урочистості.","Відкрити"],la:["Hodie vespere Missam adibis?","Missa sabbati vespere iam est de dominica.","Pridie vespere Missa iam est de sollemnitate.","Aperi"]};
-return{tv:tv,cue:cue,e1:function(l){return br(l)?B.e1:{}},eve:function(l){return E[l]||E.en}}})();
+return{tv:tv,ie:ie,cue:cue,e1:function(l){return br(l)?B.e1:{}},eve:function(l){return E[l]||E.en}}})();

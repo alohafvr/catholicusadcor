@@ -28,8 +28,10 @@ function name(c,l){if(l==="la")return LA[c];try{return new Intl.DisplayNames([l]
 function load(l){var c=cc();if(!c||l==="el"||list(l).indexOf(c)<0)return Promise.resolve({});var u="/mass/reg/"+c+"/"+l+".json?v="+V;
  if(!mem[u]){mem[u]=fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()});mem[u].catch(function(){delete mem[u]})}return mem[u].catch(function(){return{}})}
 function opts(l,m){var t=T[l]||T.en,c=cc(),o=list(l);if(m)o=o.filter(function(x){return list(m).indexOf(x)>=0});if(o.indexOf(c)<0)c="";return o.map(function(x){return[x,name(x,l)]}).sort(function(a,b){return a[1].localeCompare(b[1])}).concat([["",t[1]]]).map(function(x){return'<option value="'+x[0]+'"'+(x[0]===c?" selected":"")+">"+x[1]+"</option>"}).join("")}
-/* variante da língua: português de Portugal, espanhol da América Latina */
-function vr(l){if(l!=="pt"&&l!=="es")return"";var s={};try{s=JSON.parse(localStorage.getItem("c2c-var")||"{}")}catch(e){}if(s[l]!==undefined)return s[l];
+/* variante da língua: português de Portugal, espanhol da América Latina, inglês da Grã-Bretanha e da Irlanda */
+function vr(l){if(l!=="pt"&&l!=="es"&&l!=="en")return"";var s={};try{s=JSON.parse(localStorage.getItem("c2c-var")||"{}")}catch(e){}if(s[l]!==undefined)return s[l];
+ if(l==="en"){var z="";try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+  return cc()?"":/^Europe\/(London|Belfast)$/.test(z)?"GB":z==="Europe/Dublin"?"IE":""}
  var c=cc(),n=(navigator.languages||[navigator.language||""]).map(String).filter(function(x){return x.slice(0,2)===l})[0]||"";
  if(l==="pt")return c==="PT"||(c!=="BR"&&/^pt-(PT|AO|MZ|CV|GW|ST|TL)/i.test(n))?"PT":"";
  return c==="MX"||c==="US"||(c!=="ES"&&/^es-(?!ES)/i.test(n))?"419":""}

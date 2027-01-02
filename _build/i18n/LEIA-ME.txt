@@ -40,6 +40,15 @@ Ucraniano: Господь, Бог, Ісус Христос, Святий Дух,
   "Ти/Твій" com maiúscula para Deus; Адвент, Різдвяний період, Звичайний період, Великий піст, Пасхальний період;
   "Понеділок 1-го тижня Звичайного періоду", "2-га Неділя Звичайного періоду"; Урочистість / Свято / Спогад / необов’язковий спогад.
 Nunca copiar traduções oficiais (Bíblias, lecionários, missais): traduzir sempre do latim.
+Exceção (pedido de 02/01/2027): respostas curtas do povo e deixas do sacerdote, que seguem o uso de cada país.
+
+Respostas do povo (respostas.json)
+Chave "papel|latim" (A povo, P sacerdote, L leitor, tab rótulo da aclamação). O build.py usa este arquivo antes da memória
+de tradução (tm.json), então os lotes novos já saem certos. Não trocar essas frases no tm.json nem aqui pela versão literal.
+Confiteor, Glória e Credo continuam em tradução própria, até chegarem as licenças.
+Fontes: tl, folheto da CBCP (Sínodo, 2021) e folhetos de paróquias; hr, Red mise (ddoworks.com, svetipetar.com, vjeronauk.net);
+uk, Deutsches Liturgisches Institut (folheto alemão-ucraniano, 2022) e ruscath.ru/liturgy/missa5.shtml.
+Por país nas outras línguas: js/mvar.js (Portugal, América Latina, Grã-Bretanha, Irlanda).
 
 Anúncio da Páscoa (Noveritis)
 O _build/feasts.py põe nas páginas da Epifania o anúncio das festas móveis, a partir do _build/pascha.py (latim do Pontifical

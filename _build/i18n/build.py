@@ -5,6 +5,12 @@ import sys, json, os, copy, glob
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import *
 
+# respostas do povo (e as deixas do sacerdote) como se usam em cada país: "papel|latim" -> texto; valem antes da memória de tradução
+RESP = json.load(open(os.path.join(HERE, 'respostas.json')))
+def usual(s, w, L):
+    a = (s or '').strip(); t = RESP.get(L, {}).get(f'{w}|{a}') if a else None
+    return None if t is None else s.replace(a, t)
+
 def tblock(b, L, tm):
     b = copy.deepcopy(b)
     for i, r in b['rows']:
@@ -12,14 +18,14 @@ def tblock(b, L, tm):
         if k == 'txt':
             miss = False
             for s in r['s']:
-                t = tr(s['t'], L, tm)
+                t = usual(s['t'], r.get('w'), L) or tr(s['t'], L, tm)
                 if t is None: miss = True
                 else: s['t'] = t
             if miss: r['lat'] = True
         else:
             for f in ('t', 'l', 'n'):
                 if r.get(f) and (f != 'l' or k == 'tab') and (f != 'n' or k in ('proper', 'link')):
-                    t = tr(r[f], L, tm)
+                    t = usual(r[f], k, L) or tr(r[f], L, tm)
                     if t is None: r['lat'] = True
                     else: r[f] = t
     return b

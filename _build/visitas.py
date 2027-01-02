@@ -14,8 +14,10 @@ def run():
     else:
       i=s.rindex('</body>');s=s[:i]+tag+'\n'+s[i:]
     s=s.replace(APP,APN)
-    if 'href="/privacy/' not in s[s.rindex('<footer'):]:
-      l=re.search(r'<html[^>]*\blang="(\w\w)',s).group(1);l=l if l in LB else 'en'
+    l=re.search(r'<html[^>]*\blang="(\w\w)',s).group(1);l=l if l in LB else 'en';i=s.rindex('<footer')
+    # páginas geradas a partir do rodapé de outra língua: o link vai para a língua da página
+    s=s[:i]+re.sub(r'<a href="/privacy/#\w\w">[^<]*</a>',lambda m:f'<a href="/privacy/#{l}">{LB[l]}</a>',s[i:])
+    if 'href="/privacy/' not in s[i:]:
       i=s.rindex('<footer');j=s.find('<span class="lang">',i)
       if j<0:raise SystemExit('rodapé sem lugar para o link: '+p)
       s=s[:j]+f'<a href="/privacy/#{l}">{LB[l]}</a>'+s[j:]
