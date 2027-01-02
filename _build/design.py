@@ -52,7 +52,7 @@ def run():
     s=re.sub(r'<link rel="stylesheet" href="/css/design\.css[^>]*>\n?','',s)
     s=s.replace('</head>',f'<link rel="stylesheet" href="/css/design.css?v={V["css/design.css"]}">\n</head>',1)
     for f,v in V.items():s=re.sub(rf'/{re.escape(f)}(?:\?v=\w+)?"',f'/{f}?v={v}"',s)
-    s=s.replace('<img src="c2c.png" alt="C2C">','<img src="/img/c2c-flat.svg" alt="C2C" width="56" height="36">')
+    s=s.replace('<img src="c2c.png" alt="C2C">','<img src="/img/c2c-mono.png" alt="C2C" width="67" height="46">')
     wr(p,o,nav(s,l))
   return n
 if __name__=='__main__':print('páginas e arquivos alterados:',run())
