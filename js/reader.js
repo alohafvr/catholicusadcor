@@ -58,8 +58,6 @@ wh.onclick=function(){open(pl)};aa.onclick=function(){open(pt)};
 D.addEventListener("click",function(e){if(!bar.contains(e.target))open(null)});
 D.addEventListener("keydown",function(e){if(e.key==="Escape"&&(!pl.hidden||!pt.hidden)){var b=pl.hidden?aa:wh;open(null);b.focus()}});
 function build(){var t=T[R.lang.slice(0,2)]||T.en,pn=chips.getAttribute("aria-label")||t[2];S=[];ls.textContent="";
- var hs=[].slice.call(out.querySelectorAll("h2"));out.querySelectorAll(".blk,.step").forEach(function(k){if(k.querySelector("h2"))return;var h=k.querySelector("h3")||(k.id&&k.firstElementChild);if(h)hs.push(h)});
- hs.forEach(function(h){if(h.previousElementSibling&&h.previousElementSibling.className==="rb-up")return;var b=D.createElement("button");b.type="button";b.className="rb-up";b.textContent="↑";b.title=t[11];b.setAttribute("aria-label",t[11]);b.onclick=top;h.before(b)});
  var ub=E("button","rb-top",E("li","",ls));ub.textContent="↑ "+t[11];ub.onclick=top;
  chips.querySelectorAll('a[href^="#"]').forEach(function(a){var e=D.getElementById(a.getAttribute("href").slice(1));if(!e)return;var i=S.length;S.push({e:e,n:a.textContent});
   var b=E("button","",E("li","",ls));b.textContent=a.textContent;b.onclick=function(){open(null);go(i);wh.focus({preventScroll:true})}});

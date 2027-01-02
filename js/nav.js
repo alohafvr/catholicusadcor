@@ -4,6 +4,7 @@ var D=document,H=D.querySelector("header.top");if(!H)return;
 var W=location.pathname.split("/")[1],F={mass:"c2c-missa"};
 var T={en:["Mass","Office","Lectio","Rites","Home","Go to","Choose a date"],pt:["Missa","Ofício","Lectio","Ritos","Início","Ir para","Escolher a data"],es:["Misa","Oficio","Lectio","Ritos","Inicio","Ir a","Elegir la fecha"],it:["Messa","Ufficio","Lectio","Riti","Home","Vai a","Scegli la data"],fr:["Messe","Office","Lectio","Rites","Accueil","Aller à","Choisir la date"],de:["Messe","Stundengebet","Lectio","Riten","Start","Gehe zu","Datum wählen"],pl:["Msza","Brewiarz","Lectio","Obrządki","Start","Przejdź do","Wybierz datę"],la:["Missa","Officium","Lectio","Ritus","Initium","I ad","Elige diem"],tl:["Misa","Opisyo","Lectio","Mga Ritu","Simula","Pumunta sa","Pumili ng petsa"],hr:["Misa","Časoslov","Lectio","Obredi","Početna","Idi na","Odaberi datum"],vi:["Thánh Lễ","Kinh Phụng Vụ","Lectio","Nghi lễ","Trang đầu","Đi tới","Chọn ngày"],ja:["ミサ","教会の祈り","Lectio","典礼様式","ホーム","移動","日付を選ぶ"],ko:["미사","성무일도","Lectio","예법","처음","이동","날짜 선택"],uk:["Меса","Часослов","Lectio","Обряди","Головна","Перейти до","Вибрати дату"],el:["Λειτουργία","Office","Lectio","Rites","Home","Go to","Choose a date"]};
 var RT={en:"/rites/",pt:"/pt/ritos/",es:"/es/ritos/",it:"/it/riti/",fr:"/fr/rites/",de:"/de/riten/",pl:"/pl/obrzadki/"};
+var LY={en:["Year","/liturgical-year/"],pt:["Ano","/pt/ano-liturgico/"],es:["Año"],it:["Anno"],fr:["Année"],de:["Jahr"],pl:["Rok"]};
 var HM={en:"/",pt:"/pt/",es:"/es/misa-de-hoy/",it:"/it/messa-del-giorno/",fr:"/fr/messe-du-jour/",de:"/de/messe-des-tages/",pl:"/pl/msza-dnia/"};
 var nv=(navigator.languages||["en"]).map(function(x){return String(x).slice(0,2).toLowerCase()}).filter(function(x){return RT[x]})[0]||"en";
 function val(i){var e=D.getElementById(i);return e&&e.value||""}
@@ -13,7 +14,7 @@ var top=D.createElement("nav"),foot=D.createElement("nav");top.className="an";fo
 D.documentElement.classList.add("c2c-w");
 function links(p,home){var L=RT[p]?p:nv,t=T[p]||T.en,q=p==="el"?"":"?p="+p,d=/^#\d{4}-\d\d-\d\d$/.test(location.hash)?location.hash:"";
  var x=RT[p]||p==="la"||p==="el"?"":" ("+nv.toUpperCase()+")";var mp=p;if(W!=="mass"&&p===nv)try{if(JSON.parse(localStorage.getItem("c2c-missa")||"{}").p==="el")mp="el"}catch(e){}
- var a=[["mass",t[0],"/mass/?p="+mp+(mp==="el"?"&form=BYZ":"")+d],["office",t[1]+x,"/office/"+q+d],["lectio",t[2]+x,"/lectio/"+q+d],["rites",t[3]+x,RT[L]]];if(home)a.push(["home",t[4],HM[L]]);
+ var a=[["mass",t[0],"/mass/?p="+mp+(mp==="el"?"&form=BYZ":"")+d],["office",t[1]+x,"/office/"+q+d],["lectio",t[2]+x,"/lectio/"+q+d],["rites",t[3]+x,RT[L]]];if(LY[p])a.splice(3,0,["year",LY[p][0],LY[p][1]||"/liturgical-year/"]);if(home)a.push(["home",t[4],HM[L]]);
  return '<div class="wrap">'+a.map(function(x){return '<a href="'+x[2]+'"'+(x[0]===W?' aria-current="page"':"")+">"+x[1]+"</a>"}).join("")+"</div>"}
 var inp;
 function upd(){var p=lang(),L=RT[p]?p:nv,t=T[p]||T.en;top.setAttribute("aria-label",t[5]);foot.setAttribute("aria-label",t[5]);top.innerHTML=links(p);foot.innerHTML=links(p,1);

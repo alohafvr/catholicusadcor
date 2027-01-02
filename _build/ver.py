@@ -9,7 +9,7 @@ def md(fs,n=10):
   for f in sorted(fs): h.update(open(f,'rb').read())
   return h.hexdigest()[:n]
 G=lambda p:glob.glob(p,recursive=True)
-import os,sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import days
+import os,sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import design;print('desenho (arquivos alterados):',design.run());import days
 print('arquivos por dia (Missa e Ofício) alterados:',days.run())
 import cal;print('calendário curto (arquivos, Evangelhos):',cal.run())
 import lectio_sync;print('Lectio igualada à Missa (arquivos alterados):',{l:r[0] for l,r in lectio_sync.run().items()})

@@ -61,9 +61,9 @@ var HR=null;function office(){var h=new Date().getHours();if(!HR)HR=h>=20||h<4?"
 function today(g){return(K==="office"?office():K==="lectio"?lectio(g):mass(g)).catch(function(){T0.hidden=true})}
 /* --- hoje e os próximos dias --- */
 function go(){return Promise.all(Object.keys(ms).map(function(m){return get("/mass/cal/"+L+"/"+m+".json?v=02e7f50f").catch(function(){return{}})})).then(function(a){return RG.then(function(){return window.C2CR&&!NR&&K!=="office"?C2CR.load(L):{}}).then(function(g){
-var c=Object.assign.apply(null,[{}].concat(a)),x;Object.keys(g||{}).forEach(function(d){if(c[d]&&g[d].c)c[d]=Object.assign({},c[d],{OF:g[d].c})});x=c[D0];if(!x)return;art(x);
+var c=Object.assign.apply(null,[{}].concat(a)),x;Object.keys(g||{}).forEach(function(d){if(c[d]&&g[d].c)c[d]=Object.assign({},c[d],{OF:g[d].c})});x=c[D0];if(!x)return;var lt=(x[K==="office"?"EF":"OF"]||[])[2];if(lt)document.documentElement.style.setProperty("--lit",lt);art(x);
 E.querySelectorAll(".e-n,.e-r").forEach(function(e){e.remove()});var u=document.getElementById("entry-week");if(u)u.textContent="";
-if(window.C2CR&&!NR&&K!=="office"&&!E.querySelector(".e-c")){var lb=document.createElement("label");lb.className="e-c";lb.style.cssText="display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 16px;font-size:16px";
+if(window.C2CR&&!NR&&K!=="office"&&!E.querySelector(".e-c")){var lb=document.createElement("label");lb.className="e-c";lb.style.cssText="display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 16px;font-size:17px";
  lb.innerHTML="<span>"+C2CR.label(L)+"</span><select style=\"font:inherit;min-height:46px;max-width:100%;padding:6px 10px;border:1px solid #C9B9A0;border-radius:8px;background:#FBF4EA;color:#2A1810\">"+C2CR.opts(L)+"</select>";
  E.querySelector(".e-date").insertAdjacentElement("afterend",lb);lb.lastChild.onchange=function(){C2CR.set(this.value);go()}}
 E.querySelector(".e-date").textContent=ds[0].toLocaleDateString(LOC,{weekday:"long",day:"numeric",month:"long",year:"numeric"});

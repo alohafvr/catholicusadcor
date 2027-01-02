@@ -7,13 +7,13 @@
 .rb button:disabled{opacity:.35;cursor:default}
 .rb .rb-w{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;padding:0 6px}
 .rb-w b,.rb-w span{max-width:100%;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rb-w b{font-weight:600;font-size:18px;color:var(--ink)}
+.rb-w b{font-weight:600;font-size:19px;color:var(--ink)}
 .rb-w span{font-size:14px;color:var(--mute)}
-.rb .rb-t{border-color:var(--line);background:var(--bg);font-size:21px;font-weight:600}
+.rb .rb-t{border-color:var(--line);background:var(--bg);font-size:23px;font-weight:600}
 .rb button[aria-expanded=true]{border-color:var(--red)}
 .rb-pn{max-width:760px;margin:0 auto;padding:12px 14px;border-bottom:1px solid var(--line);max-height:min(62vh,460px);overflow-y:auto;overscroll-behavior:contain}
 .rb-ls{list-style:none;margin:0;padding:0}
-.rb-ls button{width:100%;text-align:left;padding:8px 12px;font-size:18px;color:var(--ink)}
+.rb-ls button{width:100%;text-align:left;padding:8px 12px;font-size:19px;color:var(--ink)}
 .rb-ls button[aria-current]{background:var(--bordo);color:var(--bg);font-weight:600}
 .rb-r{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0;flex-wrap:wrap}
 .rb-r>span{font-size:17px}
@@ -24,7 +24,5 @@
 html.has-rb body{padding-bottom:calc(63px + env(safe-area-inset-bottom,0px))}
 #out .blk,#out .step{scroll-margin-top:4px;overflow-wrap:break-word}
 @media(min-width:900px){#out .blk,#out .step{scroll-margin-top:66px}}
-.rb-up{float:right;width:44px;height:44px;margin:0 0 4px 10px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--red);font:600 20px/1 Georgia,serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.rb-up:hover{border-color:var(--red)}
 .rb .rb-ls .rb-top{color:var(--red);font-weight:600;border-bottom:1px solid var(--line);border-radius:0}
-@media print{.rb,.rb-up{display:none}html.has-rb body{padding-bottom:0}}
+@media print{.rb,html.has-rb body{padding-bottom:0}}
